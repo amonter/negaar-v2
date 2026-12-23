@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Studio — NEGAAR Carpet AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wool:#FAF5EC;--madder:#7A1F2B;--brass:#C59A4E;--walnut:#3E2B1E;--ink:#241A10;
+--panel:#141F33;--line:#26364F;--gold:#D8A85A;--muted:#8A7A66;--card:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0F1826;color:#E8EDF5}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--gold);margin-bottom:36px}
+.brand span{color:#fff}
+.nav{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.nav a{padding:11px 14px;border-radius:10px;color:#9FB0C8;transition:.2s}
+.nav a:hover{color:#fff}
+.nav a.active{background:rgba(216,168,90,.14);color:var(--gold);font-weight:600}
+.sidebar img{margin-top:auto;width:100%;border-radius:14px;object-fit:cover;height:150px}
+.lang{margin-top:14px;font-size:12px;color:#9FB0C8;text-align:center}
+.main{padding:32px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.pill{background:rgba(216,168,90,.12);color:var(--gold);font-size:12px;font-weight:600;padding:7px 14px;border-radius:99px}
+.avatar{width:38px;height:38px;border-radius:99px;background:var(--gold);color:#141F33;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:28px}
+.card h3{font-size:17px;margin-bottom:18px;color:#fff}
+.stage{border-radius:14px;overflow:hidden;position:relative}
+.stage img{width:100%;display:block}
+.caption{margin-top:12px;font-size:12px;color:#9FB0C8}
+.ring{width:110px;height:110px;border-radius:99px;background:conic-gradient(var(--gold) 0 92%, #26364F 92% 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.ring div{width:88px;height:88px;border-radius:99px;background:var(--panel);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ring b{font-size:26px;color:var(--gold)}
+.ring span{font-size:10px;color:#9FB0C8;letter-spacing:.1em}
+.stats{display:flex;justify-content:space-between;text-align:center;margin-bottom:20px}
+.stats b{display:block;font-size:15px;color:#fff}
+.stats span{font-size:11px;color:#9FB0C8}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row span{color:#9FB0C8}
+.variations{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.var{border-radius:12px;overflow:hidden;background:#1B2940}
+.var img{width:100%;height:90px;object-fit:cover}
+.var div{padding:10px 12px;font-size:12px}
+.var b{color:var(--gold)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:52px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+.btn-gold{display:block;width:100%;background:var(--gold);color:#141F33;text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:14px;margin-bottom:12px;transition:.2s}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-outline{display:block;width:100%;border:1.5px solid var(--line);color:#E8EDF5;text-align:center;padding:13px;border-radius:12px;font-weight:600;font-size:14px}
+.note{font-size:11px;color:#9FB0C8;margin-top:12px;text-align:center}
+a{text-decoration:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap}.sidebar img{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">NEGAAR<span>·AI</span></div>
+    <nav class="nav">
+      <a href="#">Dashboard</a><a href="#" class="active">Design Studio</a><a href="#">Analysis</a>
+      <a href="#">Archive</a><a href="#">Weavers</a><a href="#">Settings</a>
+    </nav>
+    <img src="/assets/sidebar-heritage.jpg" alt="Heritage">
+    <div class="lang">EN · دری</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <span class="pill">● Auto Save — on</span>
+      <div class="avatar">AM</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Carpet Preview</h3>
+          <div class="stage"><img src="/assets/carpet-studio-main.jpg" alt="Carpet"></div>
+          <div class="caption">AI analysis complete · 0.42s</div>
+        </div>
+        <div class="card">
+          <h3>Similar Designs</h3>
+          <div class="variations">
+            <a class="var" href="#"><img src="/assets/variation-1.jpg"><div><b>94% match</b> · Herati</div></a>
+            <a class="var" href="#"><img src="/assets/variation-2.jpg"><div><b>89% match</b> · Mahi</div></a>
+            <a class="var" href="#"><img src="/assets/variation-3.jpg"><div><b>84% match</b> · Gul</div></a>
+            <a class="var" href="#"><img src="/assets/variation-4.jpg"><div><b>79% match</b> · Tribal</div></a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Detected Color Palette</h3>
+          <div class="swatches">
+            <div class="swatch" style="background:#7A1F2B" title="#7A1F2B"></div>
+            <div class="swatch" style="background:#C59A4E" title="#C59A4E"></div>
+            <div class="swatch" style="background:#FAF5EC" title="#FAF5EC"></div>
+            <div class="swatch" style="background:#3E2B1E" title="#3E2B1E"></div>
+            <div class="swatch" style="background:#1E2A44" title="#1E2A44"></div>
+            <div class="swatch" style="background:#A8552F" title="#A8552F"></div>
+            <div class="swatch" style="background:#5C7052" title="#5C7052"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>AI Prediction</h3>
+          <div style="background:rgba(216,168,90,.08);border:1px solid var(--line);border-radius:14px;padding:20px">
+            <div class="ring"><div><b>92</b><span>SCORE</span></div></div>
+            <div class="stats">
+              <div><b>92%</b><span>Confidence</span></div>
+              <div><b>High</b><span>Reliability</span></div>
+              <div><b>0.42s</b><span>Analysis</span></div>
+            </div>
+            <div class="row"><span>Pattern</span><b>Herati Medallion</b></div>
+            <div class="row"><span>Region</span><b>Herat Province</b></div>
+            <div class="row"><span>Technique</span><b>Hand-knotted</b></div>
+            <div class="row" style="border:none"><span>Knot Density</span><b>~180 KPSI</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Additional Info</h3>
+          <div class="row"><span>Age Estimate</span><b>25–35 years</b></div>
+          <div class="row"><span>Wool Origin</span><b>Highland sheep</b></div>
+          <div class="row"><span>Dye Type</span><b>Natural · Madder root</b></div>
+          <div class="row"><span>Dimensions</span><b>120 × 180 cm</b></div>
+          <div class="row" style="border:none"><span>Condition</span><b>Excellent</b></div>
+        </div>
+        <div class="card">
+          <h3>Report</h3>
+          <a class="btn-gold" href="#">⬇ Download Heritage Report</a>
+          <a class="btn-outline" href="#">Export Weaving Map</a>
+          <div class="note">Includes pattern lineage & regional context</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
