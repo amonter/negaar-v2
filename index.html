@@ -45,10 +45,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0
 .sample div{padding:16px}
 .sample b{font-size:14px}
 .sample span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-.dropzone{margin-top:56px;border:2px dashed var(--brass);border-radius:20px;background:#fff;padding:64px;text-align:center}
-.dropzone .icon{font-size:40px;margin-bottom:12px}
-.dropzone h3{font-size:24px;margin-bottom:8px}
-.dropzone p{color:var(--muted);font-size:14px}
+.quickstart{margin-top:56px;border:1px solid #E6DCC8;border-radius:20px;background:#fff;padding:40px;text-align:center}
+.quickstart h3{font-size:24px;margin-bottom:8px;color:var(--ink)}
+.quickstart p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.quickstart form{display:flex;gap:12px;max-width:640px;margin:0 auto}
+.quickstart input{flex:1;font:inherit;font-size:15px;padding:14px 16px;border:1px solid #DCCFBA;border-radius:10px;background:var(--wool);color:var(--text)}
+@media(max-width:640px){.quickstart form{flex-direction:column}}
 .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{background:#fff;border:1px solid #EAE0CD;border-radius:16px;padding:28px}
 .step .num{width:40px;height:40px;border-radius:12px;background:var(--madder);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px}
@@ -73,56 +75,59 @@ footer{border-top:1px solid #E6DCC8;margin-top:88px;padding:40px 0;display:flex;
 
   <section class="hero">
     <div>
-      <span class="eyebrow">✦ Afghan Heritage · AI Carpet Identification</span>
-      <h1>Every carpet tells a story. <em>Now AI can read it.</em></h1>
-      <p>Upload a photo of any Afghan carpet and NEGAAR identifies its pattern, weaving region, knot density, and heritage — in under a second.</p>
+      <span class="eyebrow">✦ Afghan Heritage · Carpet Design &amp; Weaving Maps</span>
+      <h1>Every carpet starts with a story. <em>Now design yours.</em></h1>
+      <p>Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.</p>
       <div style="display:flex;gap:16px">
-        <a href="#samples" class="btn btn-gold">Try a Sample Carpet</a>
-        <a href="/studio.html" class="btn btn-outline">View AI Studio</a>
+        <a href="/studio.html" class="btn btn-gold">Open Design Studio</a>
+        <a href="#workflow" class="btn btn-outline">How it works</a>
       </div>
     </div>
     <div class="hero-img">
       <img src="/assets/hero-rolled-carpets.jpg" alt="Rolled Afghan carpets">
-      <div class="badge"><b>92%</b>Herati Pattern Match</div>
+      <div class="badge"><b>1 knot</b>per map cell</div>
     </div>
   </section>
 
   <section class="section" id="samples">
-    <h2 class="section-title">Sample Carpets</h2>
-    <p class="section-sub">Click a sample to preview an instant AI analysis — no upload required.</p>
+    <h2 class="section-title">Pattern Traditions</h2>
+    <p class="section-sub">Start from a documented Afghan carpet motif — click any card to open it in the Design Studio.</p>
     <div class="samples">
-      <a class="sample" href="/studio.html"><img src="/assets/sample-herati.jpg"><div><b>Herati Medallion</b><span>Herat Province · 92%</span></div></a>
-      <a class="sample" href="/studio.html"><img src="/assets/sample-bokhara.jpg"><div><b>Bokhara Gul</b><span>Northern Afghanistan · 88%</span></div></a>
-      <a class="sample" href="/studio.html"><img src="/assets/sample-baluchi.jpg"><div><b>Baluchi Geometric</b><span>West Afghanistan · 85%</span></div></a>
-      <a class="sample" href="/studio.html"><img src="/assets/sample-turkmen.jpg"><div><b>Turkmen Tribal</b><span>North-West · 81%</span></div></a>
+      <a class="sample" href="/studio.html?style=herati"><img src="/assets/sample-herati.jpg" alt="Herati pattern"><div><b>Herati (Mahi)</b><span>Vines, leaves &amp; diamonds</span></div></a>
+      <a class="sample" href="/studio.html?style=gul"><img src="/assets/sample-bokhara.jpg" alt="Gul pattern"><div><b>Gul Medallions</b><span>Repeating medallion rows</span></div></a>
+      <a class="sample" href="/studio.html?style=geometric"><img src="/assets/sample-baluchi.jpg" alt="Geometric pattern"><div><b>Geometric Lattice</b><span>Stepped &amp; hooked forms</span></div></a>
+      <a class="sample" href="/studio.html?style=filpai"><img src="/assets/sample-turkmen.jpg" alt="Filpai pattern"><div><b>Filpai</b><span>Stepped elephant-foot diamonds</span></div></a>
     </div>
-    <div class="dropzone">
-      <div class="icon">⬆</div>
-      <h3>Drag & drop your carpet photo</h3>
-      <p>or click to browse — JPG, PNG up to 20MB</p>
+    <div class="quickstart">
+      <h3>Start from an idea</h3>
+      <p>Write your carpet idea in English or Dari and continue in the Design Studio.</p>
+      <form action="/studio.html" method="get">
+        <input type="text" name="desc" placeholder="e.g. Red Herati carpet with a dark blue border, 120 × 180 cm" aria-label="Describe your carpet">
+        <button type="submit" class="btn btn-gold">Generate designs</button>
+      </form>
     </div>
   </section>
 
   <section class="section" id="workflow">
-    <h2 class="section-title">How the AI Works</h2>
-    <p class="section-sub">Four steps from photo to heritage report.</p>
+    <h2 class="section-title">From Idea to Weaving Map</h2>
+    <p class="section-sub">A practical workflow for weavers, designers and workshops.</p>
     <div class="workflow">
-      <div class="step"><div class="num">1</div><b>Upload</b><p>Drop a photo of your carpet from any angle.</p></div>
-      <div class="step"><div class="num">2</div><b>AI Analysis</b><p>The model examines knots, dyes, and structure.</p></div>
-      <div class="step"><div class="num">3</div><b>Pattern Detection</b><p>Matches against regional pattern signatures.</p></div>
-      <div class="step"><div class="num">4</div><b>Results</b><p>Receive identification with a confidence score.</p></div>
+      <div class="step"><div class="num">1</div><b>Describe</b><p>Write your idea in English or Dari and set dimensions, palette and knot density.</p></div>
+      <div class="step"><div class="num">2</div><b>Generate</b><p>Create multiple distinct designs with the built-in offline design engine.</p></div>
+      <div class="step"><div class="num">3</div><b>Customize</b><p>Refine motifs, adjust yarn colors, save colorways and compare variations.</p></div>
+      <div class="step"><div class="num">4</div><b>Weaving Map</b><p>Export a numbered knot grid as PNG or CSV, ready for the loom.</p></div>
     </div>
   </section>
 
   <section class="section">
     <div class="band">
-      <h2>Preserving Afghan weaving heritage, one carpet at a time.</h2>
-      <p>Our dataset is growing — every identification helps train the model.</p>
-      <a href="/studio.html" class="btn btn-gold">Open the AI Studio</a>
+      <h2>Crafted for Afghan weavers, designers &amp; workshops.</h2>
+      <p>Turn an idea into a precise, countable plan — with no account or upload required.</p>
+      <a href="/studio.html" class="btn btn-gold">Open the Design Studio</a>
     </div>
   </section>
 
-  <footer><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span>Crafted with heritage</span></footer>
+  <footer><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span>Carpet identification is planned as a secondary feature</span></footer>
 </div>
 </body>
 </html>

@@ -70,4 +70,19 @@ Pure static site, no build step, no backend/DB, no external API calls:
 7. Add design editor controls (border style, undo/redo, variations that preserve the original).
 8. Clean heritage descriptions to documented, non-attributional language and fix Dari typo.
 
-*No code changes have been made after consolidation; awaiting direction on implementation scope.*
+## 8. Quick fixes implemented & verified (2026-12-25)
+| Ref | Fix |
+|---|---|
+| D1 | Re-oriented `index.html` to the design-generation journey (hero, workflow, CTA, "Sample Pattern Traditions", quick-start idea form); identification noted as a planned secondary feature |
+| D2 | Removed fake identification dropzone; replaced with a working quick-start form that forwards `?desc=` to the studio |
+| D3 | Wired `#navStudio` / `#navMap` to tabs; active state syncs; studio dead links now 0 |
+| D4 | Honest labeling: topbar badge "● Offline design engine", i18n `describeHint`, `resultsEmpty`, `aiNote`, `autoStyle`, landing copy — no false AI-service claims |
+| D10 | Moved `#btnRestore` (Continue last design) into the Design view so it is visible on load |
+| D11 | Neutralized undocumented regional attributions in EN + Dari `d_*` descriptions; fixed corrupted Dari `d_herati` string |
+| D12/D13 | Ruler font `Manrope` → `Inter`; removed no-op in `drawBorders`; fixed stale colorways comment |
+| — | Landing pattern cards now pass `?style=` and prefill the studio form |
+
+**Post-fix browser test**: 0 console errors, 0 failed requests, 0 dead links on both pages, all images load, nav + query prefill + generate/refine/redraw + weaving map + PNG/CSV + Dari RTL + restore-on-load + mobile layout all passed.
+
+## 9. Still open (deferred larger work)
+D5 (exact full knot-grid export + validation), D6 (My Designs library: save/open/delete/continue), D7 (Production Cost Estimator), D8 (design editor: border editing, undo/redo, variation preserving original), D9 (theme switching), plus studio image upload. Awaiting direction on this scope.

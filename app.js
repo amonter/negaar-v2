@@ -17,7 +17,7 @@
     mapColors: null,    // recolored yarn palette (null = original)
     origin: [],
     roles: null,        // D2: semantic color groups for the current design
-    colorways: [],      // D3: saved colorways of the CURRENT design (session-only)
+    colorways: [],      // D3: saved colorways of the CURRENT design (persisted per design)
     cwSeq: 0,           // D3: auto-name counter per design
     activeCw: 'origin', // D3: 'origin' | colorway id | null (unsaved edits)
     fromRefine: false,
@@ -43,6 +43,7 @@
       if (I18N[S.lang][k]) el.placeholder = I18N[S.lang][k];
     });
     buildSelects();
+    if ($('btnRestore')) $('btnRestore').textContent = T().restoreDesign;
     if (S.map) openMap(S.map, { keepView: true });
   }
 
@@ -66,7 +67,7 @@
     const t = T();
     const st = $('inStyle');
     st.innerHTML = STYLES.map(([v, k]) =>
-      `<option value="${v}">${v ? t['d_' + v].split('—')[0].split(':')[0] : (S.lang === 'fa' ? 'هوش مصنوعی انتخاب می‌کند' : 'AI picks the best fit')}</option>`).join('');
+      `<option value="${v}">${v ? t['d_' + v].split('—')[0].split(':')[0] : (t.autoStyle || 'Engine picks the best fit')}</option>`).join('');
     st.value = S.style;
 
     const pa = $('inPalette');
@@ -195,10 +196,17 @@
     $('view-map').hidden = design;
     $('tab-design').classList.toggle('active', design);
     $('tab-map').classList.toggle('active', !design);
+    $('navStudio').classList.toggle('active', design);
+    $('navMap').classList.toggle('active', !design);
     window.scrollTo({ top: 0 });
   }
   $('tab-design').addEventListener('click', () => showTab('design'));
   $('tab-map').addEventListener('click', () => {
+    if (S.map) openMap(S.map, { keepView: true }); else showTab('map');
+  });
+  $('navStudio').addEventListener('click', (e) => { e.preventDefault(); showTab('design'); });
+  $('navMap').addEventListener('click', (e) => {
+    e.preventDefault();
     if (S.map) openMap(S.map, { keepView: true }); else showTab('map');
   });
   $('btnGoDesign').addEventListener('click', () => showTab('design'));
@@ -368,15 +376,16 @@
 
   function offerRestore() {
     const last = loadLastDesign();
-    if (!last) return;
-    const box = $('mapEmpty');
+    if (!last || $('btnRestore')) return;
     const rb = document.createElement('button');
     rb.type = 'button';
     rb.id = 'btnRestore';
     rb.className = 'primary';
+    rb.style.marginTop = '16px';
     rb.textContent = T().restoreDesign;
     rb.addEventListener('click', () => openMap(last));
-    box.appendChild(rb);
+    /* visible on the default Design tab, not hidden inside the map view */
+    $('design-form').after(rb);
   }
 
   /* ================= weaving map ================= */
@@ -810,8 +819,20 @@
   }
 
   /* ================= init ================= */
+  /* Landing quick-start / pattern cards pass ?desc= and/or ?style= */
+  const qs = new URLSearchParams(window.location.search);
+  const qDesc = (qs.get('desc') || '').slice(0, 400);
+  if (qDesc) {
+    $('inDesc').value = qDesc;
+    $('inDesc').dispatchEvent(new Event('input'));
+  }
+  const qStyle = qs.get('style') || '';
+  if (qStyle && STYLES.some(([v]) => v === qStyle)) {
+    S.style = qStyle;
+    $('inStyle').value = qStyle;
+  }
   buildSelects();
   applyLang();
   showTab('design');
-  offerRestore();           /* D4: optional restore of the last design */
+  offerRestore();           /* D4: restore CTA visible on the Design tab */
 })();

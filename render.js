@@ -44,7 +44,6 @@ function drawBorders(m, rng) {
   for (let x = 0; x < W; x++) {
     for (let t = 0; t < 2; t++) {
       m.set(x, t, 6); m.set(x, H - 1 - t, 6);
-      m.set(t, x < H ? t : t, 6); // noop guard
     }
   }
   for (let y = 0; y < H; y++) {
@@ -236,7 +235,7 @@ function renderWeavingMap(canvas, state, cell) {
   // numbers (suppressed at very small cell sizes — they would overlap)
   if (cell >= 3) {
     g.fillStyle = '#1b1b1e';
-    g.font = '10px Manrope, sans-serif';
+    g.font = '10px Inter, sans-serif';
     g.textAlign = 'center';
     for (let x = 10; x < W; x += 10) g.fillText(String(x), marginL + x * cell, marginT - 5);
     g.textAlign = 'right';
