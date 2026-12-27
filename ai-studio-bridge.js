@@ -8,7 +8,9 @@
 (function () {
   'use strict';
 
-  const API = window.NEGAAR_API_URL || 'http://127.0.0.1:8000';
+  // Offline by default on static hosting. Opt in with ?api=http://127.0.0.1:8000
+  // (or window.NEGAAR_API_URL) when running ai/api/server.py locally.
+  const API = window.NEGAAR_API_URL || new URLSearchParams(location.search).get('api') || '';
   const KEY_HISTORY = 'negaar-history-v2';
   const KEY_PRESETS = 'negaar-presets-v2';
   const KEY_FAVS = 'negaar-favorites-v2';
@@ -26,6 +28,7 @@
   };
 
   async function api(path, body) {
+    if (!API) return null;
     try {
       const r = await fetch(API + path, {
         method: body ? 'POST' : 'GET',
@@ -186,7 +189,12 @@
 
   renderMemory();
   addSpecExport();
-  $('langEn').addEventListener('click', () => { renderMemory(); addSpecExport(); });
-  $('langFa').addEventListener('click', () => { renderMemory(); addSpecExport(); });
-  console.info('[NEGAAR] Studio bridge ready — offline procedural + optional AI API', API);
+  function refreshLabels() {
+    renderMemory(); addSpecExport();
+    if ($('btnSpec')) $('btnSpec').textContent = fa()
+      ? '⬇ دانلود مشخصات طرح (JSON)' : '⬇ Download design spec (JSON)';
+  }
+  $('langEn').addEventListener('click', refreshLabels);
+  $('langFa').addEventListener('click', refreshLabels);
+  console.info('[NEGAAR] Studio bridge ready — offline procedural' + (API ? ' + AI API ' + API : ''));
 })();
