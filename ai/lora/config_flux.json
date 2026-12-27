@@ -1,0 +1,35 @@
+{
+  "model": "black-forest-labs/FLUX.1-dev",
+  "method": "lora",
+  "rank": 32,
+  "lora_alpha": 64,
+  "target_modules": ["to_q", "to_k", "to_v", "to_out.0", "proj_in", "proj_out"],
+  "learning_rate": 8e-5,
+  "lr_scheduler": "cosine_with_restarts",
+  "lr_warmup_steps": 10,
+  "resolution": 1024,
+  "mixed_precision": "bf16",
+  "gradient_checkpointing": true,
+  "gradient_accumulation_steps": 4,
+  "train_batch_size": 1,
+  "max_train_steps": 400,
+  "validation_steps": 100,
+  "save_steps": 100,
+  "early_stopping": {
+    "enabled": true,
+    "metric": "val_loss",
+    "patience": 3,
+    "min_delta": 0.002
+  },
+  "ema": { "enabled": true, "decay": 0.995 },
+  "best_checkpoint": { "enabled": true, "metric": "val_loss", "mode": "min" },
+  "color_policy": {
+    "color_augmentation": false,
+    "forbidden": ["ColorJitter", "HueShift", "SaturationShift"],
+    "reason": "preserve authentic natural vegetable dye identity"
+  },
+  "geometry_augmentations": ["horizontal_flip", "rot180", "small_scale", "border_safe_crop"],
+  "originality": { "threshold": 0.86, "backend": "clip_vit_b_32" },
+  "output_dir": "checkpoints/flux-negaar-lora",
+  "notes": "Small dataset (96 images): low rank + short schedule + early stopping to favour visual grammar over memorisation."
+}

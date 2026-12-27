@@ -1,0 +1,1482 @@
+{
+  "schema_version": "2.0",
+  "name": "NEGAAR Afghan Carpet Knowledge Base",
+  "sources": {
+    "single_source_of_truth": "afghan_carpet_image_backed_dataset_v5.json",
+    "unified_records": 96,
+    "verified_labeled_records": 56,
+    "unlabeled_inferred_records": 40
+  },
+  "heritage_policy": {
+    "no_invented_history": true,
+    "no_pixel_based_region_claims": true,
+    "separate_motif_from_provenance": true,
+    "note": "Regional and historical references are limited to documented v5 metadata."
+  },
+  "motif_taxonomy": [
+    "abstract_brushstrokes",
+    "abstract_color_blocking",
+    "afghan_kazak_bold_medallions",
+    "all_over_boteh_paisley",
+    "all_over_paisley_repeat",
+    "andarab_valley_kilim",
+    "angular_sun_wheels",
+    "architectural_geometric_blocks",
+    "architectural_stepped_diamonds",
+    "arrow_and_star_motifs",
+    "asymmetric_pa_fili_shards",
+    "asymmetrical_floral_arrangement",
+    "badakhshan_pamir_kilim",
+    "balochi_border",
+    "balochi_striped_bands",
+    "band_e_amir_water_waves",
+    "bold_geometric_squares",
+    "bold_pa_fili",
+    "bold_palmettes",
+    "botanical_dye_wash",
+    "botanical_repeat",
+    "broken_balochi_stripes",
+    "calligraphic_strokes",
+    "carved_pile_organic_contours",
+    "cascading_pomegranates",
+    "central_stepped_diamond_medallion",
+    "chain_stitch_pomegranates",
+    "chechak_blossom_lattice",
+    "chobi_botanical_boteh",
+    "chobi_diagonal_flowers",
+    "chobi_lachak_toranj",
+    "corner_pa_fili_guls",
+    "corner_spandrels",
+    "daulatabad_pa_fili",
+    "deconstructed_guls",
+    "delicate_rosettes",
+    "diagonal_floral_medallions",
+    "diagonal_geometric_florals",
+    "dove_of_peace",
+    "elem_end_panels",
+    "elephant_foot_frames",
+    "elephant_foot_pa_fili",
+    "elongated_octagons",
+    "erased_diamond_echoes",
+    "erased_vintage_abrash",
+    "faded_traditional_diamonds",
+    "floral_arabesque_medallion",
+    "fluid_watercolor_marbling",
+    "geometric_bands",
+    "geometric_lachak_toranj",
+    "geometric_rosettes",
+    "geometric_tribal_boteh_miri",
+    "ghostly_herati_boteh",
+    "hazaragi_diamonds",
+    "hazaragi_geometric_borders",
+    "helicopters",
+    "herati_lachak_toranj",
+    "horizontal_stripes",
+    "illumination_gold_leaf",
+    "inner_stepped_diamonds",
+    "interconnected_stepped_lattice",
+    "iridescent_silk_sheen",
+    "kandahari_gol_chaharqad",
+    "khal_mohammadi_deep_red_guls",
+    "kilim_skirts",
+    "kunduz_geometric_floral",
+    "lapis_and_ruby_diamonds",
+    "lapis_lazuli_abstract",
+    "lattice_rows",
+    "luminous_stepped_diamonds",
+    "maimana_soumak_varni",
+    "mauri_jaldar_diamond_grid",
+    "mazar_pure_silk_bokhara",
+    "minimalist_highland_bands",
+    "minimalist_tribal_diamonds",
+    "misty_abrash_field",
+    "misty_gradient",
+    "misty_mountain_silhouettes",
+    "misty_veil_abrash",
+    "modern_abrash",
+    "modern_floral_medallion",
+    "modern_pa_fili",
+    "monochrome_botanicals",
+    "monochrome_waves",
+    "multi_layered_floral_borders",
+    "multicolor_stepped_bands",
+    "nested_stepped_diamonds",
+    "nuristani_woodcarving_geometrics",
+    "organic_color_washes",
+    "ornate_lachak_toranj",
+    "oversized_botanical_blossoms",
+    "oversized_diagonal_floral_medallions",
+    "oversized_organic_boteh",
+    "oversized_stepped_diamonds",
+    "pa_fili_medallions",
+    "qarqin_khamyab_turkmen_guls",
+    "rams_horn",
+    "s_motifs",
+    "salor_rose_guls",
+    "samangan_suzani_kilim",
+    "scalloped_medallion",
+    "sculptural_relief_leaves",
+    "sculptural_undyed_bands",
+    "secondary_star_guls",
+    "shah_abbasi_border",
+    "shah_abbasi_rosettes",
+    "soumak_brocade_stripes",
+    "staggered_rows",
+    "stepped_diamonds",
+    "stepped_octagonal_medallion",
+    "stone_washed_patina",
+    "subtle_arabesque_vines",
+    "subtle_hazaragi_geometrics",
+    "tekke_bokhara_guls",
+    "twin_column_pa_fili",
+    "undyed_wool_stripes",
+    "vegetable_dye_pa_fili",
+    "weft_wrapped_relief",
+    "world_map"
+  ],
+  "color_lexicon": [
+    "alabaster",
+    "antique_gold",
+    "blush_pink",
+    "brushed_gold",
+    "burgundy",
+    "burgundy_red",
+    "burnt_orange",
+    "burnt_rust",
+    "burnt_terracotta",
+    "camel_tan",
+    "champagne_ivory",
+    "charcoal",
+    "charcoal_black",
+    "charcoal_navy",
+    "charcoal_slate",
+    "cool_mist_gray",
+    "cream",
+    "crimson",
+    "crimson_red",
+    "dark_indigo",
+    "dark_navy",
+    "deep_burgundy",
+    "deep_crimson",
+    "deep_madder_red",
+    "deep_oxblood_red",
+    "deep_teal",
+    "dusty_rose",
+    "dusty_taupe",
+    "dusty_teal",
+    "emerald_green",
+    "espresso_brown",
+    "eucalyptus_green",
+    "faded_rust",
+    "foggy_silver_gray",
+    "forest_green",
+    "gold",
+    "golden_ochre",
+    "indigo",
+    "indigo_blue",
+    "ivory",
+    "lapis_blue",
+    "lapis_indigo",
+    "madder_red",
+    "midnight_blue",
+    "midnight_indigo",
+    "midnight_navy",
+    "mineral_teal",
+    "misty_gray",
+    "misty_turquoise",
+    "mustard_ochre",
+    "muted_sage",
+    "natural_cream",
+    "navy_blue",
+    "oatmeal",
+    "ochre",
+    "pale_slate_blue",
+    "pearl_gray",
+    "pomegranate_crimson",
+    "pomegranate_madder_red",
+    "ruby_crimson",
+    "ruby_red",
+    "saffron",
+    "saffron_gold",
+    "saffron_yellow",
+    "sage_green",
+    "sand",
+    "sandstone",
+    "sandy_beige",
+    "slate",
+    "slate_gray",
+    "slate_teal",
+    "snow_white",
+    "soft_ochre",
+    "soft_terracotta",
+    "taupe",
+    "terracotta",
+    "terracotta_red",
+    "terracotta_rust",
+    "turquoise",
+    "turquoise_blue",
+    "undyed_cream",
+    "undyed_ivory",
+    "undyed_yak_brown",
+    "walnut_brown",
+    "warm_cream",
+    "yak_brown"
+  ],
+  "styles": [
+    {
+      "class_label": "AFGHAN_KAZAK_KUNDUZ_MODERN",
+      "style_name_fa": "فرش قزاق افغانی پتینه‌دار",
+      "region": "Ghazni / Northern Afghanistan",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "150",
+      "motif_taxonomy": [
+        "abstract_brushstrokes",
+        "abstract_color_blocking",
+        "afghan_kazak_bold_medallions",
+        "architectural_geometric_blocks",
+        "asymmetric_pa_fili_shards",
+        "asymmetrical_floral_arrangement",
+        "bold_palmettes",
+        "botanical_dye_wash",
+        "calligraphic_strokes",
+        "carved_pile_organic_contours",
+        "cascading_pomegranates",
+        "deconstructed_guls",
+        "erased_diamond_echoes",
+        "fluid_watercolor_marbling",
+        "ghostly_herati_boteh",
+        "illumination_gold_leaf",
+        "kunduz_geometric_floral",
+        "lapis_lazuli_abstract",
+        "misty_abrash_field",
+        "modern_abrash",
+        "monochrome_botanicals",
+        "monochrome_waves",
+        "organic_color_washes",
+        "oversized_diagonal_floral_medallions",
+        "oversized_organic_boteh",
+        "sculptural_relief_leaves",
+        "stone_washed_patina"
+      ],
+      "color_palette": [
+        "alabaster",
+        "brushed_gold",
+        "burnt_rust",
+        "burnt_terracotta",
+        "charcoal",
+        "charcoal_slate",
+        "cream",
+        "crimson",
+        "deep_teal",
+        "dusty_rose",
+        "emerald_green",
+        "espresso_brown",
+        "eucalyptus_green",
+        "forest_green",
+        "indigo",
+        "indigo_blue",
+        "ivory",
+        "lapis_blue",
+        "madder_red",
+        "midnight_indigo",
+        "mineral_teal",
+        "misty_gray",
+        "mustard_ochre",
+        "navy_blue",
+        "ochre",
+        "pearl_gray",
+        "pomegranate_crimson",
+        "pomegranate_madder_red",
+        "saffron_gold",
+        "sand",
+        "sandy_beige",
+        "slate",
+        "slate_teal",
+        "taupe",
+        "terracotta",
+        "turquoise",
+        "warm_cream"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#a0a060",
+        "#e0a0a0",
+        "#a06060",
+        "#602020",
+        "#a0a0a0",
+        "#a0a060",
+        "#606020",
+        "#a06060",
+        "#606060",
+        "#a0a0a0",
+        "#a0a060",
+        "#a06060",
+        "#606020",
+        "#a0a0a0",
+        "#a0a060",
+        "#e0a0a0",
+        "#e0e0a0",
+        "#a06060",
+        "#606060",
+        "#a0a0a0",
+        "#a06060",
+        "#a0a060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2471,
+        "avg_border_contrast": 28.19,
+        "visual_complexity": 0.7529
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "alabaster",
+          "brushed_gold",
+          "burnt_rust",
+          "burnt_terracotta",
+          "charcoal"
+        ],
+        "motif_repertoire": [
+          "abstract_brushstrokes",
+          "abstract_color_blocking",
+          "afghan_kazak_bold_medallions",
+          "architectural_geometric_blocks",
+          "asymmetric_pa_fili_shards",
+          "asymmetrical_floral_arrangement"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 13,
+        "sample_ids": [
+          "MOD_01",
+          "MOD_02",
+          "MOD_07",
+          "MOD_08",
+          "MOD_09",
+          "MOD_10",
+          "MOD_11",
+          "MOD_05",
+          "MOD_12",
+          "MOD_03",
+          "MOD_04",
+          "MOD_13",
+          "MOD_06"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "AFGHAN_WAR_RUG",
+      "style_name_fa": "فرش جنگی و صلح افغانستان",
+      "region": "Herat / Balochi / Kabul",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "140",
+      "motif_taxonomy": [
+        "balochi_border",
+        "dove_of_peace",
+        "helicopters",
+        "world_map"
+      ],
+      "color_palette": [
+        "ivory",
+        "madder_red",
+        "midnight_navy",
+        "ochre"
+      ],
+      "measured_dominant_colors": [
+        "#e0e0e0",
+        "#e0e0a0",
+        "#a06060",
+        "#a02020",
+        "#a0a060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2904,
+        "avg_border_contrast": 33.02,
+        "visual_complexity": 0.7096
+      },
+      "composition_rules": {
+        "palette_limit": 4,
+        "palette_hint": [
+          "ivory",
+          "madder_red",
+          "midnight_navy",
+          "ochre"
+        ],
+        "motif_repertoire": [
+          "balochi_border",
+          "dove_of_peace",
+          "helicopters",
+          "world_map"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 1,
+        "sample_ids": [
+          "WAR_01"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "BADAKHSHAN_TAKHAR_ANDARAB",
+      "style_name_fa": "گلیم پامیر بدخشان",
+      "region": "Badakhshan",
+      "weave_type": "flatweave_kilim",
+      "knot_density_kpsi": "120",
+      "motif_taxonomy": [
+        "andarab_valley_kilim",
+        "badakhshan_pamir_kilim",
+        "lapis_and_ruby_diamonds",
+        "multicolor_stepped_bands",
+        "rams_horn"
+      ],
+      "color_palette": [
+        "crimson",
+        "emerald_green",
+        "indigo",
+        "ivory",
+        "lapis_indigo",
+        "ruby_red",
+        "saffron_gold"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#e0a0a0",
+        "#a0a060",
+        "#606020",
+        "#a06060",
+        "#a0a060",
+        "#a0a0a0",
+        "#606020",
+        "#e0a060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2019,
+        "avg_border_contrast": 33.88,
+        "visual_complexity": 0.7982
+      },
+      "composition_rules": {
+        "palette_limit": 7,
+        "palette_hint": [
+          "crimson",
+          "emerald_green",
+          "indigo",
+          "ivory",
+          "lapis_indigo"
+        ],
+        "motif_repertoire": [
+          "andarab_valley_kilim",
+          "badakhshan_pamir_kilim",
+          "lapis_and_ruby_diamonds",
+          "multicolor_stepped_bands",
+          "rams_horn"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 2,
+        "sample_ids": [
+          "BDK_01",
+          "BDK_03"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "BALOCHI_WESTERN",
+      "style_name_fa": "گلیم راه‌راه بلوچی و غرب",
+      "region": "Herat / Nimruz (Balochi)",
+      "weave_type": "flatweave_kilim",
+      "knot_density_kpsi": "115",
+      "motif_taxonomy": [
+        "arrow_and_star_motifs",
+        "balochi_striped_bands",
+        "broken_balochi_stripes",
+        "geometric_tribal_boteh_miri",
+        "hazaragi_diamonds",
+        "sculptural_undyed_bands",
+        "staggered_rows"
+      ],
+      "color_palette": [
+        "burgundy",
+        "burnt_orange",
+        "cream",
+        "golden_ochre",
+        "ivory",
+        "midnight_blue",
+        "navy_blue",
+        "pomegranate_crimson",
+        "slate_gray",
+        "turquoise",
+        "undyed_yak_brown"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#202020",
+        "#606060",
+        "#a0a060",
+        "#a0a0a0",
+        "#a0a060",
+        "#a06060",
+        "#e0a0a0",
+        "#e0e0a0",
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#606060",
+        "#606020"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2999,
+        "avg_border_contrast": 45.37,
+        "visual_complexity": 0.7001
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "burgundy",
+          "burnt_orange",
+          "cream",
+          "golden_ochre",
+          "ivory"
+        ],
+        "motif_repertoire": [
+          "arrow_and_star_motifs",
+          "balochi_striped_bands",
+          "broken_balochi_stripes",
+          "geometric_tribal_boteh_miri",
+          "hazaragi_diamonds",
+          "sculptural_undyed_bands"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 3,
+        "sample_ids": [
+          "BLC_01",
+          "BLC_06",
+          "BLC_07"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "CHECHAK_BALKH",
+      "style_name_fa": "فرش چچک بلخ",
+      "region": "Balkh / Chimtal",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "160",
+      "motif_taxonomy": [
+        "chechak_blossom_lattice",
+        "diagonal_geometric_florals",
+        "geometric_rosettes",
+        "lattice_rows"
+      ],
+      "color_palette": [
+        "antique_gold",
+        "cream",
+        "ivory",
+        "madder_red",
+        "midnight_navy",
+        "navy_blue",
+        "pomegranate_crimson",
+        "turquoise"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#e0e0e0",
+        "#a06060",
+        "#e0e0a0",
+        "#202020",
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#606020",
+        "#a0a060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.3056,
+        "avg_border_contrast": 68.97,
+        "visual_complexity": 0.6944
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "antique_gold",
+          "cream",
+          "ivory",
+          "madder_red",
+          "midnight_navy"
+        ],
+        "motif_repertoire": [
+          "chechak_blossom_lattice",
+          "diagonal_geometric_florals",
+          "geometric_rosettes",
+          "lattice_rows"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 2,
+        "sample_ids": [
+          "CHK_01",
+          "CHK_07"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "CHOBI_VEGETABLE_DYE",
+      "style_name_fa": "لچک و ترنج چوبی (رنگ گیاهی)",
+      "region": "Balkh / Ghazni",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "180",
+      "motif_taxonomy": [
+        "all_over_paisley_repeat",
+        "botanical_repeat",
+        "chobi_botanical_boteh",
+        "chobi_diagonal_flowers",
+        "chobi_lachak_toranj",
+        "erased_vintage_abrash",
+        "floral_arabesque_medallion",
+        "modern_floral_medallion",
+        "oversized_botanical_blossoms",
+        "oversized_stepped_diamonds",
+        "subtle_arabesque_vines",
+        "vegetable_dye_pa_fili"
+      ],
+      "color_palette": [
+        "antique_gold",
+        "blush_pink",
+        "dusty_rose",
+        "dusty_teal",
+        "eucalyptus_green",
+        "faded_rust",
+        "midnight_indigo",
+        "oatmeal",
+        "saffron",
+        "sage_green",
+        "soft_terracotta",
+        "undyed_ivory"
+      ],
+      "measured_dominant_colors": [
+        "#a0a060",
+        "#a06060",
+        "#e0a0a0",
+        "#a0a0a0",
+        "#e0e0a0",
+        "#e0e0a0",
+        "#a0a0a0",
+        "#e0e0e0",
+        "#e0a0a0",
+        "#a0a060",
+        "#a0a0a0",
+        "#e0a0a0",
+        "#a0a060",
+        "#a06060",
+        "#606060",
+        "#a06060",
+        "#a0a060",
+        "#606020",
+        "#a0a0a0",
+        "#e0a0a0",
+        "#a0a060",
+        "#e0a0a0",
+        "#a06060",
+        "#a0a0a0"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.1496,
+        "avg_border_contrast": 10.72,
+        "visual_complexity": 0.8504
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "antique_gold",
+          "blush_pink",
+          "dusty_rose",
+          "dusty_teal",
+          "eucalyptus_green"
+        ],
+        "motif_repertoire": [
+          "all_over_paisley_repeat",
+          "botanical_repeat",
+          "chobi_botanical_boteh",
+          "chobi_diagonal_flowers",
+          "chobi_lachak_toranj",
+          "erased_vintage_abrash"
+        ],
+        "border_emphasis": "moderate",
+        "field_ratio": "field_dominant",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 6,
+        "sample_ids": [
+          "CHB_01",
+          "CHB_04",
+          "CHB_07",
+          "CHB_05",
+          "CHB_03",
+          "CHB_02"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "HAZARAGI_BAMIAN",
+      "style_name_fa": "طرح کوهستان مه‌آلود بامیان",
+      "region": "Bamian",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "160",
+      "motif_taxonomy": [
+        "band_e_amir_water_waves",
+        "central_stepped_diamond_medallion",
+        "corner_pa_fili_guls",
+        "elephant_foot_frames",
+        "faded_traditional_diamonds",
+        "hazaragi_geometric_borders",
+        "horizontal_stripes",
+        "minimalist_highland_bands",
+        "minimalist_tribal_diamonds",
+        "misty_gradient",
+        "misty_mountain_silhouettes",
+        "misty_veil_abrash",
+        "nested_stepped_diamonds",
+        "rams_horn",
+        "stepped_diamonds",
+        "subtle_hazaragi_geometrics",
+        "undyed_wool_stripes"
+      ],
+      "color_palette": [
+        "alabaster",
+        "camel_tan",
+        "charcoal",
+        "cool_mist_gray",
+        "dusty_taupe",
+        "espresso_brown",
+        "foggy_silver_gray",
+        "forest_green",
+        "indigo",
+        "ivory",
+        "madder_red",
+        "midnight_blue",
+        "mineral_teal",
+        "misty_turquoise",
+        "muted_sage",
+        "natural_cream",
+        "oatmeal",
+        "pale_slate_blue",
+        "pearl_gray",
+        "saffron_gold",
+        "sandstone",
+        "snow_white",
+        "soft_ochre",
+        "taupe",
+        "terracotta",
+        "turquoise",
+        "undyed_cream",
+        "walnut_brown",
+        "warm_cream",
+        "yak_brown"
+      ],
+      "measured_dominant_colors": [
+        "#e0e0e0",
+        "#a0a0a0",
+        "#e0e0a0",
+        "#e0a0a0",
+        "#a0e0e0",
+        "#a0a0a0",
+        "#606060",
+        "#60a0a0",
+        "#e0e0a0",
+        "#a0a060",
+        "#a0a0a0",
+        "#e0a0a0",
+        "#e0e0a0",
+        "#a0a060",
+        "#e0e0e0",
+        "#a0a0a0",
+        "#e0e0e0",
+        "#e0a0a0",
+        "#e0e0a0",
+        "#a0a060",
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#606020"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.1899,
+        "avg_border_contrast": 25.28,
+        "visual_complexity": 0.8101
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "alabaster",
+          "camel_tan",
+          "charcoal",
+          "cool_mist_gray",
+          "dusty_taupe"
+        ],
+        "motif_repertoire": [
+          "band_e_amir_water_waves",
+          "central_stepped_diamond_medallion",
+          "corner_pa_fili_guls",
+          "elephant_foot_frames",
+          "faded_traditional_diamonds",
+          "hazaragi_geometric_borders"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 8,
+        "sample_ids": [
+          "HZR_05",
+          "HZR_06",
+          "HZR_07",
+          "HZR_08",
+          "HZR_03",
+          "HZR_04",
+          "HZR_01",
+          "HZR_02"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "HERATI_MAHI_CLASSIC",
+      "style_name_fa": "لچک و ترنج کلاسیک هراتی",
+      "region": "Herat",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "240",
+      "motif_taxonomy": [
+        "all_over_boteh_paisley",
+        "corner_spandrels",
+        "diagonal_floral_medallions",
+        "herati_lachak_toranj",
+        "multi_layered_floral_borders",
+        "ornate_lachak_toranj",
+        "scalloped_medallion",
+        "shah_abbasi_border",
+        "shah_abbasi_rosettes"
+      ],
+      "color_palette": [
+        "crimson",
+        "dark_navy",
+        "golden_ochre",
+        "ivory",
+        "madder_red",
+        "midnight_indigo",
+        "saffron_gold",
+        "turquoise"
+      ],
+      "measured_dominant_colors": [
+        "#a06060",
+        "#606060",
+        "#602020",
+        "#e0e0e0",
+        "#e0e0a0",
+        "#606060",
+        "#a0a0a0",
+        "#202020",
+        "#a06060",
+        "#602020",
+        "#606060",
+        "#a06060",
+        "#e0e0e0",
+        "#202020",
+        "#e0e0a0",
+        "#606060",
+        "#e0e0e0",
+        "#202020",
+        "#a06060",
+        "#e0e0a0"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.3133,
+        "avg_border_contrast": 64.74,
+        "visual_complexity": 0.6867
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "crimson",
+          "dark_navy",
+          "golden_ochre",
+          "ivory",
+          "madder_red"
+        ],
+        "motif_repertoire": [
+          "all_over_boteh_paisley",
+          "corner_spandrels",
+          "diagonal_floral_medallions",
+          "herati_lachak_toranj",
+          "multi_layered_floral_borders",
+          "ornate_lachak_toranj"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 4,
+        "sample_ids": [
+          "HRT_03",
+          "HRT_06",
+          "HRT_04",
+          "HRT_05"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "KANDAHARI_SOUTHERN",
+      "style_name_fa": "قالین قندهار (نقش گل‌چهارقد)",
+      "region": "Kandahar / Helmand",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "110",
+      "motif_taxonomy": [
+        "bold_geometric_squares",
+        "kandahari_gol_chaharqad"
+      ],
+      "color_palette": [
+        "dark_indigo",
+        "ivory",
+        "madder_red",
+        "saffron_yellow"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#e0e0e0",
+        "#606060",
+        "#e0e0a0",
+        "#202020"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.3127,
+        "avg_border_contrast": 67.78,
+        "visual_complexity": 0.6873
+      },
+      "composition_rules": {
+        "palette_limit": 4,
+        "palette_hint": [
+          "dark_indigo",
+          "ivory",
+          "madder_red",
+          "saffron_yellow"
+        ],
+        "motif_repertoire": [
+          "bold_geometric_squares",
+          "kandahari_gol_chaharqad"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 1,
+        "sample_ids": [
+          "KND_01"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "KHAL_MOHAMMADI_PAFILI",
+      "style_name_fa": "قالین خالمحمدی",
+      "region": "Kunduz / Northern Afghanistan",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "200",
+      "motif_taxonomy": [
+        "architectural_stepped_diamonds",
+        "daulatabad_pa_fili",
+        "elephant_foot_pa_fili",
+        "geometric_lachak_toranj",
+        "inner_stepped_diamonds",
+        "khal_mohammadi_deep_red_guls",
+        "kilim_skirts",
+        "luminous_stepped_diamonds",
+        "modern_pa_fili",
+        "pa_fili_medallions",
+        "stepped_diamonds",
+        "stepped_octagonal_medallion",
+        "twin_column_pa_fili"
+      ],
+      "color_palette": [
+        "alabaster",
+        "brushed_gold",
+        "burnt_orange",
+        "charcoal_black",
+        "crimson",
+        "dark_indigo",
+        "dark_navy",
+        "deep_oxblood_red",
+        "deep_teal",
+        "ivory",
+        "madder_red",
+        "midnight_indigo",
+        "navy_blue",
+        "pomegranate_crimson",
+        "saffron_gold",
+        "terracotta_rust",
+        "turquoise_blue"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#202020",
+        "#a0a060",
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#a0a060",
+        "#606020",
+        "#602020",
+        "#e0e0e0",
+        "#a06060",
+        "#e0e0a0",
+        "#606060",
+        "#602020",
+        "#a0a0a0",
+        "#202020",
+        "#a06060",
+        "#606060",
+        "#602020",
+        "#606060",
+        "#e0e0e0",
+        "#a06060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2844,
+        "avg_border_contrast": 58.75,
+        "visual_complexity": 0.7156
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "alabaster",
+          "brushed_gold",
+          "burnt_orange",
+          "charcoal_black",
+          "crimson"
+        ],
+        "motif_repertoire": [
+          "architectural_stepped_diamonds",
+          "daulatabad_pa_fili",
+          "elephant_foot_pa_fili",
+          "geometric_lachak_toranj",
+          "inner_stepped_diamonds",
+          "khal_mohammadi_deep_red_guls"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 6,
+        "sample_ids": [
+          "KHM_01",
+          "KHM_07",
+          "KHM_02",
+          "KHM_05",
+          "KHM_03",
+          "KHM_06"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "MAURI_FINE_AFGHAN",
+      "style_name_fa": "فرش موری ریزبافت (جالدار)",
+      "region": "Herat / Kabul",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "320",
+      "motif_taxonomy": [
+        "delicate_rosettes",
+        "mauri_jaldar_diamond_grid"
+      ],
+      "color_palette": [
+        "charcoal_navy",
+        "gold",
+        "ivory",
+        "ruby_red"
+      ],
+      "measured_dominant_colors": [
+        "#a06060",
+        "#a0a0a0",
+        "#606020",
+        "#a0a060",
+        "#606060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.1625,
+        "avg_border_contrast": 31.62,
+        "visual_complexity": 0.8375
+      },
+      "composition_rules": {
+        "palette_limit": 4,
+        "palette_hint": [
+          "charcoal_navy",
+          "gold",
+          "ivory",
+          "ruby_red"
+        ],
+        "motif_repertoire": [
+          "delicate_rosettes",
+          "mauri_jaldar_diamond_grid"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 1,
+        "sample_ids": [
+          "MAU_01"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "NURISTANI_EASTERN",
+      "style_name_fa": "گلیم نورستان (نقوش چوب‌تراشی)",
+      "region": "Nuristan / Kunar",
+      "weave_type": "flatweave_kilim",
+      "knot_density_kpsi": "95",
+      "motif_taxonomy": [
+        "angular_sun_wheels",
+        "nuristani_woodcarving_geometrics"
+      ],
+      "color_palette": [
+        "charcoal_black",
+        "madder_red",
+        "ochre",
+        "undyed_ivory"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#606020",
+        "#202020",
+        "#e0a0a0"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2532,
+        "avg_border_contrast": 56.09,
+        "visual_complexity": 0.7468
+      },
+      "composition_rules": {
+        "palette_limit": 4,
+        "palette_hint": [
+          "charcoal_black",
+          "madder_red",
+          "ochre",
+          "undyed_ivory"
+        ],
+        "motif_repertoire": [
+          "angular_sun_wheels",
+          "nuristani_woodcarving_geometrics"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 1,
+        "sample_ids": [
+          "NUR_01"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "PURE_SILK_NORTH_HERAT",
+      "style_name_fa": "قالین تمام ابریشم مزارشریف",
+      "region": "Mazar-i-Sharif (Balkh)",
+      "weave_type": "pure_silk_carpet",
+      "knot_density_kpsi": "550",
+      "motif_taxonomy": [
+        "iridescent_silk_sheen",
+        "mazar_pure_silk_bokhara"
+      ],
+      "color_palette": [
+        "champagne_ivory",
+        "gold",
+        "midnight_navy",
+        "ruby_crimson"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#202020",
+        "#a0a0a0",
+        "#a0a060",
+        "#606020"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.231,
+        "avg_border_contrast": 56.77,
+        "visual_complexity": 0.769
+      },
+      "composition_rules": {
+        "palette_limit": 4,
+        "palette_hint": [
+          "champagne_ivory",
+          "gold",
+          "midnight_navy",
+          "ruby_crimson"
+        ],
+        "motif_repertoire": [
+          "iridescent_silk_sheen",
+          "mazar_pure_silk_bokhara"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 1,
+        "sample_ids": [
+          "SLK_01"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "QARQIN_SOUMAK_SUZANI",
+      "style_name_fa": "قالین قرقین و خمیاب جوزجان",
+      "region": "Qarqin & Khamyab (Jowzjan)",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "180",
+      "motif_taxonomy": [
+        "chain_stitch_pomegranates",
+        "elongated_octagons",
+        "geometric_bands",
+        "maimana_soumak_varni",
+        "qarqin_khamyab_turkmen_guls",
+        "s_motifs",
+        "samangan_suzani_kilim",
+        "soumak_brocade_stripes",
+        "weft_wrapped_relief"
+      ],
+      "color_palette": [
+        "crimson_red",
+        "deep_madder_red",
+        "emerald_green",
+        "forest_green",
+        "gold",
+        "indigo",
+        "ivory",
+        "midnight_indigo",
+        "ochre",
+        "terracotta",
+        "terracotta_red",
+        "undyed_cream",
+        "walnut_brown"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#e0e0e0",
+        "#e0e0a0",
+        "#a06060",
+        "#606060",
+        "#602020",
+        "#a0a060",
+        "#202020",
+        "#a06060",
+        "#e0a0a0",
+        "#602020",
+        "#606020",
+        "#a06060",
+        "#a0a060",
+        "#606060",
+        "#a0a0a0",
+        "#602020",
+        "#606020",
+        "#a06060",
+        "#606060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.273,
+        "avg_border_contrast": 55.35,
+        "visual_complexity": 0.727
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "crimson_red",
+          "deep_madder_red",
+          "emerald_green",
+          "forest_green",
+          "gold"
+        ],
+        "motif_repertoire": [
+          "chain_stitch_pomegranates",
+          "elongated_octagons",
+          "geometric_bands",
+          "maimana_soumak_varni",
+          "qarqin_khamyab_turkmen_guls",
+          "s_motifs"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 4,
+        "sample_ids": [
+          "QSS_01",
+          "QSS_03",
+          "QSS_04",
+          "QSS_06"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    },
+    {
+      "class_label": "TURKMEN_NORTH",
+      "style_name_fa": "فرش ترکمنی بخارا / تکه",
+      "region": "Aqcha / Jowzjan",
+      "weave_type": "pile_carpet",
+      "knot_density_kpsi": "210",
+      "motif_taxonomy": [
+        "bold_pa_fili",
+        "elem_end_panels",
+        "interconnected_stepped_lattice",
+        "salor_rose_guls",
+        "secondary_star_guls",
+        "tekke_bokhara_guls"
+      ],
+      "color_palette": [
+        "burgundy_red",
+        "burnt_orange",
+        "charcoal_black",
+        "deep_burgundy",
+        "deep_crimson",
+        "indigo",
+        "ivory",
+        "midnight_indigo",
+        "turquoise"
+      ],
+      "measured_dominant_colors": [
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#e0a0a0",
+        "#a0a060",
+        "#a0a0a0",
+        "#e0a0a0",
+        "#a06060",
+        "#a0a060",
+        "#606020",
+        "#602020",
+        "#a0a0a0",
+        "#a06060",
+        "#202020",
+        "#606060"
+      ],
+      "geometry": {
+        "avg_bilateral_symmetry_error": 0.2369,
+        "avg_border_contrast": 45.51,
+        "visual_complexity": 0.7631
+      },
+      "composition_rules": {
+        "palette_limit": 8,
+        "palette_hint": [
+          "burgundy_red",
+          "burnt_orange",
+          "charcoal_black",
+          "deep_burgundy",
+          "deep_crimson"
+        ],
+        "motif_repertoire": [
+          "bold_pa_fili",
+          "elem_end_panels",
+          "interconnected_stepped_lattice",
+          "salor_rose_guls",
+          "secondary_star_guls",
+          "tekke_bokhara_guls"
+        ],
+        "border_emphasis": "high",
+        "field_ratio": "balanced",
+        "preserve_natural_dye_identity": true
+      },
+      "cultural_identity": {
+        "source": "afghan_carpet_image_backed_dataset_v5.json",
+        "verified_samples": 3,
+        "sample_ids": [
+          "TRK_01",
+          "TRK_02",
+          "TRK_03"
+        ],
+        "attribution_policy": "region recorded only as stated in v5; never inferred from pixels"
+      },
+      "confidence": "verified"
+    }
+  ],
+  "composition_rules_global": {
+    "border_hierarchy": [
+      "outer_guard",
+      "main_border",
+      "inner_guard",
+      "field"
+    ],
+    "symmetry_default": "bilateral_or_rotational",
+    "weaving_constraints": [
+      "flat_orthographic_top_down",
+      "border_to_border_framing",
+      "no_perspective_no_shadows",
+      "palette_quantizable_to_yarn_colors"
+    ],
+    "color_fidelity": "natural_vegetable_dye_preserved_no_color_augmentation"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "method": "lora",
+  "rank": 64,
+  "lora_alpha": 128,
+  "target_modules": ["to_q", "to_k", "to_v", "to_out.0"],
+  "learning_rate": 1e-4,
+  "lr_scheduler": "cosine",
+  "lr_warmup_steps": 10,
+  "resolution": 1024,
+  "mixed_precision": "fp16",
+  "gradient_checkpointing": true,
+  "gradient_accumulation_steps": 4,
+  "train_batch_size": 1,
+  "max_train_steps": 500,
+  "validation_steps": 100,
+  "save_steps": 100,
+  "early_stopping": { "enabled": true, "metric": "val_loss", "patience": 3, "min_delta": 0.002 },
+  "ema": { "enabled": true, "decay": 0.995 },
+  "best_checkpoint": { "enabled": true, "metric": "val_loss", "mode": "min" },
+  "color_policy": {
+    "color_augmentation": false,
+    "forbidden": ["ColorJitter", "HueShift", "SaturationShift"]
+  },
+  "geometry_augmentations": ["horizontal_flip", "rot180", "small_scale", "border_safe_crop"],
+  "originality": { "threshold": 0.86, "backend": "clip_vit_b_32" },
+  "output_dir": "checkpoints/sdxl-negaar-lora",
+  "notes": "SDXL alternative for 24GB GPUs; lower VRAM than Flux.1-dev."
+}

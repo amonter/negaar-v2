@@ -1,0 +1,76 @@
+{
+  "consistency": {
+    "total": 96,
+    "splits": {
+      "train": 65,
+      "val": 18,
+      "test": 13
+    },
+    "sources": {
+      "v5_labeled": 56,
+      "drive_archive": 40
+    },
+    "classes": {
+      "CHECHAK_BALKH": 2,
+      "KHAL_MOHAMMADI_PAFILI": 6,
+      "TURKMEN_NORTH": 3,
+      "MAURI_FINE_AFGHAN": 1,
+      "AFGHAN_WAR_RUG": 1,
+      "AFGHAN_KAZAK_KUNDUZ_MODERN": 13,
+      "KANDAHARI_SOUTHERN": 1,
+      "NURISTANI_EASTERN": 1,
+      "BADAKHSHAN_TAKHAR_ANDARAB": 2,
+      "PURE_SILK_NORTH_HERAT": 1,
+      "QARQIN_SOUMAK_SUZANI": 4,
+      "HERATI_MAHI_CLASSIC": 4,
+      "CHOBI_VEGETABLE_DYE": 6,
+      "HAZARAGI_BAMIAN": 8,
+      "BALOCHI_WESTERN": 3
+    },
+    "errors": [],
+    "ok": true
+  },
+  "sheet_mapping": {
+    "image__6MFgD.png": "pdf_sheet_00.jpeg",
+    "image_zrDqO8.png": "pdf_sheet_01.jpeg",
+    "image_qaybT5.png": "pdf_sheet_02.jpeg",
+    "image_TR7jFT.png": "pdf_sheet_03.jpeg",
+    "image_Z77jHd.png": "pdf_sheet_04.jpeg",
+    "image_0af9wN.png": "pdf_sheet_05.jpeg",
+    "image_OI5FBi.png": "pdf_sheet_06.jpeg",
+    "image_5qn5M9.png": "pdf_sheet_07.jpeg",
+    "image_DMKku_.png": "pdf_sheet_08.jpeg",
+    "image_AdGA9P.png": "pdf_sheet_09.jpeg",
+    "BATCH_NEW_01": "image_effe7d02.jpg",
+    "BATCH_NEW_02": "image_14b86192.jpg",
+    "BATCH_NEW_03": "image_efb0fdc8.jpg",
+    "BATCH_NEW_04": "image_d89a7261.jpg"
+  },
+  "removed_duplicates": [
+    {
+      "record_id": "ARC_20250715_171204-500x500__1",
+      "duplicate_of": "ARC_20250715_171204-500x500",
+      "image": "archive_ARC_20250715_171204-500x500__1.jpg"
+    },
+    {
+      "record_id": "ARC_20250715_171204",
+      "duplicate_of": "ARC_20250715_171204-500x500",
+      "image": "archive_ARC_20250715_171204.jpg"
+    },
+    {
+      "record_id": "ARC_952-2-1000x1000",
+      "duplicate_of": "ARC_952-2-1000x1000-1",
+      "image": "archive_ARC_952-2-1000x1000.jpg"
+    },
+    {
+      "record_id": "ARC_Arias-5562-min",
+      "duplicate_of": "ARC_Arias-5562-min-500x500",
+      "image": "archive_ARC_Arias-5562-min.jpg"
+    }
+  ],
+  "archive_inference_summary": {
+    "total": 44,
+    "with_style_suggestion": 0,
+    "regions_invented": 0
+  }
+}
