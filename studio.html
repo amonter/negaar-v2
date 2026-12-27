@@ -319,6 +319,26 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
           <div id="paletteSwatches" class="swatches"></div>
         </div>
 
+        <div class="row">
+          <div class="field grow">
+            <label for="inBorderStyle" data-i18n="borderStyle">Border style</label>
+            <select id="inBorderStyle"></select>
+          </div>
+          <div class="field grow">
+            <label for="inCorner" data-i18n="cornerSolution">Corner solution</label>
+            <select id="inCorner"></select>
+          </div>
+          <div class="field grow">
+            <label for="inBorderWidth"><span data-i18n="borderWidth">Border width</span>: <b id="borderWidthVal">14%</b></label>
+            <input type="range" id="inBorderWidth" min="6" max="22" value="14">
+          </div>
+        </div>
+
+        <div class="cw-actions" style="margin-bottom:14px">
+          <button type="button" id="btnUndo" class="btn2 cw-btn" title="Ctrl+Z" data-i18n="undo">↶ Undo</button>
+          <button type="button" id="btnRedo" class="btn2 cw-btn" title="Ctrl+Y" data-i18n="redo">↷ Redo</button>
+        </div>
+
         <button type="button" id="btnGenerate" class="primary big">
           <span aria-hidden="true">✦</span> <span data-i18n="generate">Generate designs</span>
         </button>
@@ -329,6 +349,19 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
         <p data-i18n="resultsEmpty">Describe your dream carpet above, then press Generate. The AI will weave 4–6 original designs for you.</p>
       </div>
       <div id="results" class="results" hidden></div>
+
+      <section id="myDesignsPanel" class="panel" style="margin-top:22px">
+        <div class="map-head">
+          <h2 data-i18n="myDesigns">My Designs</h2>
+          <div class="cw-actions" style="margin:0">
+            <button type="button" id="btnSaveDesign" class="btn2 cw-btn" data-i18n="saveDesign">Save current design</button>
+            <button type="button" id="btnExportProject" class="btn2 cw-btn" data-i18n="exportJson">Export .json</button>
+            <button type="button" id="btnImportProject" class="btn2 cw-btn" data-i18n="importJson">Import .json</button>
+            <input type="file" id="inImportProject" accept="application/json,.json" class="hidden">
+          </div>
+        </div>
+        <div id="myDesignsList" class="cw-chips"></div>
+      </section>
     </section>
 
     <!-- ============ WEAVING MAP ============ -->
@@ -371,6 +404,46 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
             <button type="button" id="btnPng" class="primary"><span aria-hidden="true">⬇</span> <span data-i18n="dlPng">Download map (PNG)</span></button>
             <button type="button" id="btnCsv" class="btn2"><span aria-hidden="true">⬇</span> <span data-i18n="dlCsv">Download chart (CSV)</span></button>
           </div>
+
+          <div class="field" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px">
+            <h2 id="estimatorTitle" data-i18n="estimatorTitle">Production Estimator</h2>
+            <div class="row">
+              <div class="field grow">
+                <label for="estYarn" data-i18n="estYarn">Yarn type</label>
+                <select id="estYarn">
+                  <option value="wool">Wool</option>
+                  <option value="silk">Silk</option>
+                  <option value="wool_silk">Wool + Silk</option>
+                </select>
+              </div>
+              <div class="field grow">
+                <label for="estCurrency" data-i18n="estCurrency">Currency</label>
+                <select id="estCurrency"><option value="AFN">AFN</option><option value="USD">USD</option></select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field grow">
+                <label for="estGramsPer1k" data-i18n="estGramsPer1k">Yarn grams per 1,000 knots</label>
+                <input type="number" id="estGramsPer1k" min="1" max="500" step="1" placeholder="Workshop value">
+              </div>
+              <div class="field grow">
+                <label for="estKnotsPerDay" data-i18n="estKnotsPerDay">Knots per weaver-day</label>
+                <input type="number" id="estKnotsPerDay" min="100" max="30000" step="100" value="3000">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field grow">
+                <label for="estYarnRate" data-i18n="estYarnRate">Yarn price per kg</label>
+                <input type="number" id="estYarnRate" min="0" step="0.01" placeholder="Enter rate">
+              </div>
+              <div class="field grow">
+                <label for="estLaborRate" data-i18n="estLaborRate">Labor per weaver-day</label>
+                <input type="number" id="estLaborRate" min="0" step="0.01" placeholder="Enter rate">
+              </div>
+            </div>
+            <div id="estOutput" class="legend" style="max-height:none"></div>
+            <p class="hint" data-i18n="estNote">Estimates only — not verified measurements. Yarn weight is calculated only after you enter your workshop's grams per 1,000 knots.</p>
+          </div>
         </aside>
         <div class="panel map-view">
           <div class="map-head">
@@ -408,5 +481,6 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 <script src="render.js"></script>
 <script src="app.js"></script>
 <script src="ai-studio-bridge.js"></script>
+<script src="p1-workflow.js"></script>
 </body>
 </html>

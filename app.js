@@ -25,7 +25,15 @@
     textilePreview: true, // P0: woven textile preview vs flat weaving grid
     loupeOn: false,       // P0: 1:1 knot inspection mode
     loupeAt: [0, 0],
+    border: { borderStyle: 'hashieh_rosette', borderWidthRatio: 0.14, cornerSolution: 'square_rosette' },
   };
+  const BORDER_STYLES = [
+    ['hashieh_rosette', 'borderHashieh'], ['zanjireh_chain', 'borderZanjireh'],
+    ['hooked_diamonds', 'borderHooked'], ['plain', 'borderPlain'],
+  ];
+  const CORNER_SOLUTIONS = [
+    ['square_rosette', 'cornerSquare'], ['stepped_l', 'cornerStepped'], ['plain', 'cornerPlain'],
+  ];
 
   const $ = (id) => document.getElementById(id);
   const T = () => I18N[S.lang];
@@ -92,6 +100,21 @@
       b.classList.toggle('active', +b.dataset.n === S.count);
     });
     $('complexityVal').textContent = Math.round(S.complexity * 100) + '%';
+    // P1: border controls
+    const bs = $('inBorderStyle');
+    if (bs) {
+      bs.innerHTML = BORDER_STYLES.map(([v, k]) => `<option value="${v}">${t[k] || v}</option>`).join('');
+      bs.value = S.border.borderStyle;
+    }
+    const cs = $('inCorner');
+    if (cs) {
+      cs.innerHTML = CORNER_SOLUTIONS.map(([v, k]) => `<option value="${v}">${t[k] || v}</option>`).join('');
+      cs.value = S.border.cornerSolution;
+    }
+    if ($('inBorderWidth')) {
+      $('inBorderWidth').value = Math.round(S.border.borderWidthRatio * 100);
+      $('borderWidthVal').textContent = Math.round(S.border.borderWidthRatio * 100) + '%';
+    }
     buildDensitySelect();
     renderSwatches();
   }
@@ -192,6 +215,13 @@
   document.querySelectorAll('#inCount button').forEach((b) => {
     b.addEventListener('click', () => { S.count = +b.dataset.n; buildSelects(); });
   });
+  /* P1: border controls */
+  $('inBorderStyle').addEventListener('change', (e) => { S.border.borderStyle = e.target.value; });
+  $('inCorner').addEventListener('change', (e) => { S.border.cornerSolution = e.target.value; });
+  $('inBorderWidth').addEventListener('input', (e) => {
+    S.border.borderWidthRatio = +e.target.value / 100;
+    $('borderWidthVal').textContent = e.target.value + '%';
+  });
 
   /* ================= tabs ================= */
   function showTab(which) {
@@ -242,6 +272,7 @@
         desc,
         style: parsed.style || S.style || null,
         densityKpsi: S.densityKpsi,
+        border: { ...S.border },
       }), S.count);
       // user-edited colors override the generated palette (legacy behavior)
       designs.forEach((d) => {
@@ -275,7 +306,7 @@
     S.designs.forEach((d, i) => {
       const card = document.createElement('div');
       card.className = 'card';
-      const trad = ['gul', 'filpai', 'boteh', 'lachak', 'herati', 'geometric'].includes(d.style);
+      const trad = ['gul', 'filpai', 'boteh', 'lachak', 'herati', 'baluchi', 'geometric'].includes(d.style);
       card.innerHTML = `
         <canvas></canvas>
         <div class="card-body">
@@ -436,6 +467,7 @@
     drawMap();
     renderPreviewCard();
     saveLastDesign();       /* D4: remember this design for optional restore */
+    window.dispatchEvent(new Event('negaar:mapopen'));
   }
 
   function renderPreviewCard() {
@@ -948,4 +980,11 @@
   applyLang();
   showTab('design');
   offerRestore();           /* D4: restore CTA visible on the Design tab */
+
+  /* Controlled integration surface for P1 workflow modules */
+  window.NEGAAR_STUDIO = {
+    S, toast, T, buildSelects, renderCards, renderMapColors, drawMap,
+    renderPreviewCard, openMap, showTab, saveLastDesign,
+    generateDesign: (overrides) => generateDesign({ ...overrides }),
+  };
 })();

@@ -12,6 +12,13 @@ Date: 2026-12-27 · Source of truth: `github.com/amonter/negaar-v2` · Live: `ht
    - Added **1:1 Loupe / Zoom Inspection** mode to inspect exact individual knots on hover/tap.
    - Verified: exact PNG `5318×6108` with legend, exact CSV `1200` data rows, 0 console errors, EN + Dari RTL labels.
 
+## P1 Upgrade — Production Workflow Features (completed & verified)
+1. **My Designs local library** (`p1-workflow.js`, `studio.html`): persistent `localStorage` manager — Save current design, Open, Rename, Duplicate, Delete, Export/Import `.json` project files. Projects store deterministic recipes (seed + parameters + palette) so full exact knot matrices are reproduced losslessly without quota bloat.
+2. **Production Cost & Material Estimator** (`p1-workflow.js`, `studio.html`): synced to the active carpet's exact knot grid; outputs total knot count, exact W×H grid, estimated weaving time in weaver-days/weeks from an editable daily knot rate, yarn weight in kg **only after the workshop supplies grams per 1,000 knots**, per-color yarn weight measured from the actual knot matrix, material & labor costs in AFN/USD from editable unit rates, with an explicit "estimates only" label.
+3. **Undo / Redo & Border Controls** (`app.js`, `p1-workflow.js`, `render.js`, `studio.html`, `i18n.js`): 25-step state history with `Ctrl+Z` / `Ctrl+Y` (and `Cmd+Z` / `Cmd+Shift+Z`) for motif, palette, border, color and dimension edits; dedicated Border Style (hashieh rosette / zanjireh chain / hooked diamonds / plain), Corner Solution, and Border Width Ratio (6–22%) controls passed into `generateDesign` → `drawBorders`.
+4. **Bilingual EN + Dari RTL**: 177 translation keys per language (parity verified); all new panels, buttons, estimator labels, dialogs and tooltips translated.
+5. **Verified**: save/rename/duplicate/delete/export/import, undo/redo, estimator math (114,955 knots → 28.74 kg yarn from 250g/1k knots, per-color kg, AFN costs), mobile 390px no overflow, 0 console errors.
+
 ## 1. Data foundation (Phase 1)
 - Recovered the second image archive (50 files) from the author's public Google Drive link embedded in `Downloads/neegar_carpet/نگااار - Google Drive`.
 - `ai/data/ingest.py`: uses v5 JSON as immutable single source of truth; extracts 10 PDF-labeled 2×2 sheets + collision-optimized assignment of 4 `BATCH_NEW` sheets; splits all 14 into **56 verified tiles**; ingests 44 unlabeled archive images with pixel-based metadata inference; removes 4 exact/perceptual duplicates; stratified 75/15/10 split for newly ingested records while preserving v5 splits.
