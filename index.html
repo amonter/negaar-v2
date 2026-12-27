@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEGAAR Carpet AI — V2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --wool:#FAF5EC; --cream:#F3EAD8; --madder:#7A1F2B; --madder-deep:#5C1520;
@@ -14,40 +14,47 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:var(--wool);color:var(--text)}
+[dir="rtl"] body{font-family:'Vazirmatn','Inter',sans-serif}
 h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:'Vazirmatn',serif}
 a{text-decoration:none;color:inherit}
 .container{max-width:1160px;margin:0 auto;padding:0 32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;transition:.25s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;transition:.25s;cursor:pointer;border:none}
 .btn-gold{background:var(--brass);color:#fff}
 .btn-gold:hover{background:var(--madder)}
-.btn-outline{border:1.5px solid var(--walnut);color:var(--walnut)}
+.btn-outline{border:1.5px solid var(--walnut);color:var(--walnut);background:transparent}
 .btn-outline:hover{background:var(--walnut);color:var(--wool)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:16px;flex-wrap:wrap}
 .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--madder)}
 .logo span{color:var(--brass)}
-.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--muted)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:64px 0 88px}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--muted);align-items:center;flex-wrap:wrap}
+.lang-mini{display:flex;gap:4px}
+.lang-mini button{background:transparent;border:1px solid #E0D4BE;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-mini button.active{background:var(--madder);color:#fff;border-color:var(--madder)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:56px 0 72px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6DCC8;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--madder);margin-bottom:24px}
-.hero h1{font-size:56px;line-height:1.1;color:var(--ink)}
+.hero h1{font-size:54px;line-height:1.12;color:var(--ink)}
 .hero h1 em{color:var(--madder);font-style:italic}
-.hero p{margin:24px 0 32px;font-size:17px;line-height:1.7;color:var(--muted);max-width:480px}
-.hero-img{border-radius:20px;overflow:hidden;box-shadow:0 32px 64px -24px rgba(62,43,30,.45);position:relative}
+.hero p{margin:24px 0 32px;font-size:17px;line-height:1.7;color:var(--muted);max-width:520px}
+.hero-img{border-radius:20px;overflow:hidden;box-shadow:0 32px 64px -24px rgba(62,43,30,.45);position:relative;max-width:400px}
 .hero-img img{width:100%;display:block}
-.badge{position:absolute;bottom:20px;right:20px;background:rgba(20,31,51,.92);color:var(--studio-gold);padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
-.badge b{display:block;color:#fff;font-size:20px}
-.section{padding:88px 0}
-.section-title{text-align:center;font-size:38px;color:var(--ink);margin-bottom:16px}
-.section-sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 56px;line-height:1.7}
-.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.sample{background:#fff;border:1px solid #EAE0CD;border-radius:16px;overflow:hidden;cursor:pointer;transition:.25s}
-.sample:hover{transform:translateY(-6px);box-shadow:0 20px 40px -16px rgba(62,43,30,.3)}
-.sample img{width:100%;height:180px;object-fit:cover}
-.sample div{padding:16px}
-.sample b{font-size:14px}
-.sample span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-.quickstart{margin-top:56px;border:1px solid #E6DCC8;border-radius:20px;background:#fff;padding:40px;text-align:center}
+.badge{position:absolute;bottom:20px;left:20px;background:rgba(20,31,51,.92);color:var(--studio-gold);padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.badge b{display:block;color:#fff;font-size:18px}
+.section{padding:72px 0}
+.section-title{text-align:center;font-size:36px;color:var(--ink);margin-bottom:14px}
+.section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 44px;line-height:1.7;font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gcard{background:#fff;border:1px solid #EAE0CD;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.gcard:hover{transform:translateY(-5px);box-shadow:0 20px 40px -16px rgba(62,43,30,.3)}
+.gcard img{width:100%;height:300px;object-fit:cover;background:#efe7d6}
+.gcard .gbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard b{font-size:15px;color:var(--ink)}
+.gcard span{font-size:12px;color:var(--muted);line-height:1.5}
+.gcard .btn{margin-top:auto;justify-content:center;padding:10px 14px;font-size:13px;background:var(--madder);color:#fff;border-radius:9px}
+.gcard .btn:hover{background:var(--walnut)}
+.quickstart{margin-top:52px;border:1px solid #E6DCC8;border-radius:20px;background:#fff;padding:40px;text-align:center}
 .quickstart h3{font-size:24px;margin-bottom:8px;color:var(--ink)}
-.quickstart p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.quickstart p{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6}
 .quickstart form{display:flex;gap:12px;max-width:640px;margin:0 auto}
 .quickstart input{flex:1;font:inherit;font-size:15px;padding:14px 16px;border:1px solid #DCCFBA;border-radius:10px;background:var(--wool);color:var(--text)}
 @media(max-width:640px){.quickstart form{flex-direction:column}}
@@ -56,11 +63,13 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0
 .step .num{width:40px;height:40px;border-radius:12px;background:var(--madder);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px}
 .step b{font-size:16px;display:block;margin-bottom:8px}
 .step p{font-size:13px;color:var(--muted);line-height:1.6}
-.band{background:linear-gradient(120deg,var(--madder-deep),var(--madder));border-radius:24px;padding:64px;text-align:center;color:#fff}
-.band h2{font-size:36px;margin-bottom:16px}
-.band p{opacity:.85;margin-bottom:28px}
-footer{border-top:1px solid #E6DCC8;margin-top:88px;padding:40px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-@media(max-width:900px){.hero,.samples,.workflow{grid-template-columns:1fr}}
+.band{background:linear-gradient(120deg,var(--madder-deep),var(--madder));border-radius:24px;padding:56px;text-align:center;color:#fff}
+.band h2{font-size:34px;margin-bottom:14px}
+.band p{opacity:.88;margin-bottom:26px;line-height:1.6}
+.corpus{text-align:center;font-size:13px;color:var(--muted);margin:28px auto 0;max-width:760px;line-height:1.7}
+footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.hero,.gallery,.workflow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hero,.gallery,.workflow{grid-template-columns:1fr}.hero h1{font-size:38px}.gcard img{height:240px}}
 </style>
 </head>
 <body>
@@ -68,66 +77,151 @@ footer{border-top:1px solid #E6DCC8;margin-top:88px;padding:40px 0;display:flex;
   <nav>
     <a class="logo" href="/">NEGAAR<span>·AI</span></a>
     <div class="nav-links">
-      <a href="#samples">Samples</a><a href="#workflow">How it works</a>
-      <a href="/studio.html" class="btn btn-outline" style="padding:10px 22px;font-size:13px">Open Studio</a>
+      <a href="#showcase" data-i18n-l="navShowcase">Showcase</a>
+      <a href="#workflow" data-i18n-l="navWorkflow">How it works</a>
+      <a href="/studio.html" class="btn btn-outline" style="padding:10px 20px;font-size:13px" data-i18n-l="openStudio">Open Studio</a>
+      <div class="lang-mini" role="group" aria-label="Language">
+        <button type="button" id="lEn" class="active">EN</button>
+        <button type="button" id="lFa" lang="fa">دری</button>
+      </div>
     </div>
   </nav>
 
   <section class="hero">
     <div>
-      <span class="eyebrow">✦ Afghan Heritage · Carpet Design &amp; Weaving Maps</span>
-      <h1>Every carpet starts with a story. <em>Now design yours.</em></h1>
-      <p>Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.</p>
-      <div style="display:flex;gap:16px">
-        <a href="/studio.html" class="btn btn-gold">Open Design Studio</a>
-        <a href="#workflow" class="btn btn-outline">How it works</a>
+      <span class="eyebrow" data-i18n-l="eyebrow">✦ Afghan Heritage · Carpet Design &amp; Weaving Maps</span>
+      <h1 data-i18n-l="heroTitleHtml">Every carpet starts with a story. <em>Now design yours.</em></h1>
+      <p data-i18n-l="heroP">Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/studio.html" class="btn btn-gold" data-i18n-l="ctaStudio">Open Design Studio</a>
+        <a href="#showcase" class="btn btn-outline" data-i18n-l="ctaShowcase">See Generated Designs</a>
       </div>
     </div>
     <div class="hero-img">
-      <img src="/assets/hero-rolled-carpets.jpg" alt="Rolled Afghan carpets">
-      <div class="badge"><b>1 knot</b>per map cell</div>
+      <img src="/assets/gallery-1.jpg" alt="Generated Herati carpet design">
+      <div class="badge"><b data-i18n-l="badgeNum">1 knot</b><span data-i18n-l="badgeTxt">per map cell</span></div>
     </div>
   </section>
 
-  <section class="section" id="samples">
-    <h2 class="section-title">Pattern Traditions</h2>
-    <p class="section-sub">Start from a documented Afghan carpet motif — click any card to open it in the Design Studio.</p>
-    <div class="samples">
-      <a class="sample" href="/studio.html?style=herati"><img src="/assets/sample-herati.jpg" alt="Herati pattern"><div><b>Herati (Mahi)</b><span>Vines, leaves &amp; diamonds</span></div></a>
-      <a class="sample" href="/studio.html?style=gul"><img src="/assets/sample-bokhara.jpg" alt="Gul pattern"><div><b>Gul Medallions</b><span>Repeating medallion rows</span></div></a>
-      <a class="sample" href="/studio.html?style=geometric"><img src="/assets/sample-baluchi.jpg" alt="Geometric pattern"><div><b>Geometric Lattice</b><span>Stepped &amp; hooked forms</span></div></a>
-      <a class="sample" href="/studio.html?style=filpai"><img src="/assets/sample-turkmen.jpg" alt="Filpai pattern"><div><b>Filpai</b><span>Stepped elephant-foot diamonds</span></div></a>
-    </div>
+  <section class="section" id="showcase">
+    <h2 class="section-title" data-i18n-l="showcaseTitle">Generated Design Showcase</h2>
+    <p class="section-sub" data-i18n-l="showcaseSub">Every design below was rendered by NEGAAR's upgraded offline engine (multi-layered motif geometry + woven textile texture). Click any card to load its exact recipe in the Studio.</p>
+    <div class="gallery" id="galleryCards"></div>
     <div class="quickstart">
-      <h3>Start from an idea</h3>
-      <p>Write your carpet idea in English or Dari and continue in the Design Studio.</p>
+      <h3 data-i18n-l="startTitle">Start from an idea</h3>
+      <p data-i18n-l="startP">Write your carpet idea in English or Dari and continue in the Design Studio.</p>
       <form action="/studio.html" method="get">
-        <input type="text" name="desc" placeholder="e.g. Red Herati carpet with a dark blue border, 120 × 180 cm" aria-label="Describe your carpet">
-        <button type="submit" class="btn btn-gold">Generate designs</button>
+        <input type="text" name="desc" data-i18n-l="startPh" placeholder="e.g. Red Herati carpet with a dark blue border, 120 × 180 cm" aria-label="Describe your carpet">
+        <button type="submit" class="btn btn-gold" data-i18n-l="startBtn">Generate designs</button>
       </form>
     </div>
   </section>
 
   <section class="section" id="workflow">
-    <h2 class="section-title">From Idea to Weaving Map</h2>
-    <p class="section-sub">A practical workflow for weavers, designers and workshops.</p>
+    <h2 class="section-title" data-i18n-l="flowTitle">From Idea to Weaving Map</h2>
+    <p class="section-sub" data-i18n-l="flowSub">A practical workflow for weavers, designers and workshops.</p>
     <div class="workflow">
-      <div class="step"><div class="num">1</div><b>Describe</b><p>Write your idea in English or Dari and set dimensions, palette and knot density.</p></div>
-      <div class="step"><div class="num">2</div><b>Generate</b><p>Create multiple distinct designs with the built-in offline design engine.</p></div>
-      <div class="step"><div class="num">3</div><b>Customize</b><p>Refine motifs, adjust yarn colors, save colorways and compare variations.</p></div>
-      <div class="step"><div class="num">4</div><b>Weaving Map</b><p>Export a numbered knot grid as PNG or CSV, ready for the loom.</p></div>
+      <div class="step"><div class="num">1</div><b data-i18n-l="s1t">Describe</b><p data-i18n-l="s1p">Write your idea in English or Dari and set dimensions, palette and knot density.</p></div>
+      <div class="step"><div class="num">2</div><b data-i18n-l="s2t">Generate</b><p data-i18n-l="s2p">Create multiple distinct designs with the built-in offline design engine.</p></div>
+      <div class="step"><div class="num">3</div><b data-i18n-l="s3t">Customize</b><p data-i18n-l="s3p">Refine motifs, adjust borders and yarn colors, save colorways and designs.</p></div>
+      <div class="step"><div class="num">4</div><b data-i18n-l="s4t">Weaving Map</b><p data-i18n-l="s4p">Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.</p></div>
     </div>
+    <p class="corpus" data-i18n-l="corpus">Reference corpus: 96 documented &amp; archived records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.</p>
   </section>
 
   <section class="section">
     <div class="band">
-      <h2>Crafted for Afghan weavers, designers &amp; workshops.</h2>
-      <p>Turn an idea into a precise, countable plan — with no account or upload required.</p>
-      <a href="/studio.html" class="btn btn-gold">Open the Design Studio</a>
+      <h2 data-i18n-l="bandTitle">Crafted for Afghan weavers, designers &amp; workshops.</h2>
+      <p data-i18n-l="bandP">Turn an idea into a precise, countable plan — with no account or upload required.</p>
+      <a href="/studio.html" class="btn btn-gold" data-i18n-l="ctaStudio">Open the Design Studio</a>
     </div>
   </section>
 
-  <footer><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span>Carpet identification is planned as a secondary feature</span></footer>
+  <footer><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span></footer>
 </div>
+
+<script>
+const LANDING_I18N = {
+  en: {
+    navShowcase:'Showcase', navWorkflow:'How it works', openStudio:'Open Studio',
+    eyebrow:'✦ Afghan Heritage · Carpet Design & Weaving Maps',
+    heroTitleHtml:'Every carpet starts with a story. <em>Now design yours.</em>',
+    heroP:'Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.',
+    ctaStudio:'Open Design Studio', ctaShowcase:'See Generated Designs',
+    badgeNum:'1 knot', badgeTxt:'per map cell',
+    showcaseTitle:'Generated Design Showcase',
+    showcaseSub:"Every design below was rendered by NEGAAR's upgraded offline engine (multi-layered motif geometry + woven textile texture). Click any card to load its exact recipe in the Studio.",
+    loadRecipe:'Load this exact recipe in Studio',
+    startTitle:'Start from an idea', startP:'Write your carpet idea in English or Dari and continue in the Design Studio.',
+    startPh:'e.g. Red Herati carpet with a dark blue border, 120 × 180 cm', startBtn:'Generate designs',
+    flowTitle:'From Idea to Weaving Map', flowSub:'A practical workflow for weavers, designers and workshops.',
+    s1t:'Describe', s1p:'Write your idea in English or Dari and set dimensions, palette and knot density.',
+    s2t:'Generate', s2p:'Create multiple distinct designs with the built-in offline design engine.',
+    s3t:'Customize', s3p:'Refine motifs, adjust borders and yarn colors, save colorways and designs.',
+    s4t:'Weaving Map', s4p:'Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.',
+    corpus:'Reference corpus: 96 documented & archived records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.',
+    bandTitle:'Crafted for Afghan weavers, designers & workshops.', bandP:'Turn an idea into a precise, countable plan — with no account or upload required.',
+    footRight:'Offline design engine · English & Dari'
+  },
+  fa: {
+    navShowcase:'نمونه‌ها', navWorkflow:'چگونه کار می‌کند', openStudio:'برو به استودیو',
+    eyebrow:'✦ میراث افغانی · طراحی قالی و نقشهٔ بافت',
+    heroTitleHtml:'هر قالی با داستانی آغاز می‌شود. <em>اکنون طرح خود را بسازید.</em>',
+    heroP:'قالی افغانی خود را به دری یا انگلیسی توصیف کنید — نقش، رنگ، اندازه و تراکم گره را انتخاب نمایید. نیگار طرح‌های اصل می‌سازد و آن‌ها را به نقشهٔ بافت گره‌به‌گره تبدیل می‌کند.',
+    ctaStudio:'باز کردن استودیوی طراحی', ctaShowcase:'دیدن طرح‌های ساخته‌شده',
+    badgeNum:'۱ گره', badgeTxt:'در هر خانهٔ نقشه',
+    showcaseTitle:'نمایشگاه طرح‌های ساخته‌شده',
+    showcaseSub:'هر طرح پایین با انجن آفلاین ارتقایافتهٔ نیگار ساخته شده است (هندسهٔ چندلایهٔ نقوش + بافت پشمی). روی هر کارت بزنید تا دستورالعمل دقیق آن در استودیو بار شود.',
+    loadRecipe:'بارگذاری همین دستورالعمل در استودیو',
+    startTitle:'از یک ایده آغاز کنید', startP:'ایدهٔ قالی خود را به دری یا انگلیسی بنویسید و در استودیو ادامه دهید.',
+    startPh:'مثال: قالی هراتی سرخ با حاشیهٔ سرمه‌ای، ۱۲۰ × ۱۸۰ سم', startBtn:'ساختن طرح‌ها',
+    flowTitle:'از ایده تا نقشهٔ بافت', flowSub:'جریان کاری کاربردی برای بافندگان، طراحان و کارگاه‌ها.',
+    s1t:'توصیف', s1p:'ایده خود را به دری یا انگلیسی بنویسید و اندازه، رنگ و تراکم گره را تعیین کنید.',
+    s2t:'ساختن', s2p:'چندین طرح متفاوت با انجن طراحی آفلاین داخلی بسازید.',
+    s3t:'ویرایش', s3p:'نقوش، حاشیه‌ها و رنگ‌ها را تغییر دهید و طرح‌ها را ذخیره کنید.',
+    s4t:'نقشهٔ بافت', s4p:'خروجی دقیق PNG یا CSV با یک گره در هر خانه بگیرید و هزینهٔ تولید را برآورد کنید.',
+    corpus:'مجموعهٔ مرجع: ۹۶ رکورد مستند و آرشیوشده (۵۶ تصویر برچسب‌خوردهٔ v5 + ۴۰ تصویر آرشیوی). اطلاعات منطقه و نقش تنها از منابع مستند گرفته می‌شود — نیگار ادعای تشخیص خودکار منطقه از روی پیکسل‌ها را ندارد.',
+    bandTitle:'ساخته‌شده برای بافندگان، طراحان و کارگاه‌های افغانی.', bandP:'ایده را به یک نقشهٔ دقیق و قابل‌شماردن تبدیل کنید — بی‌نیاز از حساب یا بارگذاری.',
+    footRight:'انجن طراحی آفلاین · انگلیسی و دری'
+  }
+};
+const GALLERY = [
+  {img:'/assets/gallery-1.jpg', k:'herati', en:'Herati (Mahi) — rosette, fish-leaf & vine lattice', fa:'هراتی (ماهی) — گل مرکزی، برگ ماهی و شبکهٔ تاک', seed:41021, paletteKind:'traditional', desc:'madder red and midnight indigo Herati carpet', border:{borderStyle:'hashieh_rosette',borderWidthRatio:0.14,cornerSolution:'square_rosette'}},
+  {img:'/assets/gallery-2.jpg', k:'gul', en:'Octagonal Guls — subdivided medallions & guard bands', fa:'گل‌های هشت‌ضلعی — مدال‌های تقسیم‌شده و حاشیه‌های محافظ', seed:52037, paletteKind:'gulred', desc:'Khal Mohammadi deep oxblood gul carpet', border:{borderStyle:'zanjireh_chain',borderWidthRatio:0.15,cornerSolution:'square_rosette'}},
+  {img:'/assets/gallery-3.jpg', k:'baluchi', en:'Baluchi — Mihrab prayer arch & hooked diamonds', fa:'بلوچی — طاق محراب و لوزی‌های قلاب‌دار', seed:63149, paletteKind:'baluchi', desc:'Baluchi hooked diamond and mihrab carpet', border:{borderStyle:'hooked_diamonds',borderWidthRatio:0.13,cornerSolution:'stepped_l'}},
+  {img:'/assets/gallery-4.jpg', k:'filpai', en:'Filpai — stepped elephant-foot medallions', fa:'فیل‌پایی — مدال‌های پله‌ای پای فیل', seed:74251, paletteKind:'traditional', desc:'Filpai elephant-foot stepped medallion carpet', border:{borderStyle:'hashieh_rosette',borderWidthRatio:0.16,cornerSolution:'square_rosette'}},
+  {img:'/assets/gallery-5.jpg', k:'lachak', en:'Lachak-Toranj — central medallion & corner spandrels', fa:'لچک‌ترنج — ترنج مرکزی و لچک‌های گوشه', seed:85367, paletteKind:'traditional', desc:'Lachak toranj central medallion carpet', border:{borderStyle:'zanjireh_chain',borderWidthRatio:0.15,cornerSolution:'stepped_l'}},
+  {img:'/assets/gallery-6.jpg', k:'geometric', en:'Geometric Lattice — stepped crosses & tribal rhythm', fa:'شبکهٔ هندسی — صلیب‌های پله‌ای و ریتم طایفه‌ای', seed:96473, paletteKind:'sistani', desc:'Geometric lattice tribal carpet', border:{borderStyle:'hooked_diamonds',borderWidthRatio:0.12,cornerSolution:'plain'}}
+];
+let lang = localStorage.getItem('negaar-lang') === 'fa' ? 'fa' : 'en';
+function renderLanding() {
+  const t = LANDING_I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  document.getElementById('lEn').classList.toggle('active', lang === 'en');
+  document.getElementById('lFa').classList.toggle('active', lang === 'fa');
+  document.querySelectorAll('[data-i18n-l]').forEach(el => {
+    const k = el.getAttribute('data-i18n-l');
+    if (t[k] == null) return;
+    if (k === 'heroTitleHtml') el.innerHTML = t[k];
+    else if (el.tagName === 'INPUT') el.placeholder = t[k];
+    else el.textContent = t[k];
+  });
+  const box = document.getElementById('galleryCards');
+  box.innerHTML = GALLERY.map(g => {
+    const recipe = encodeURIComponent(JSON.stringify({
+      seed:g.seed, style:g.k, paletteKind:g.paletteKind, desc:g.desc,
+      sizeCm:[120,180], complexity:0.72, densityKpsi:80, border:g.border
+    }));
+    return `<div class="gcard"><img src="${g.img}" alt="${lang==='fa'?g.fa:g.en}">` +
+      `<div class="gbody"><b>${lang==='fa'?g.fa:g.en}</b>` +
+      `<span>${lang==='fa'?'ساخته‌شده با انجن آفلاین نیگار · ۱۲۰ × ۱۸۰ سم':'Rendered by NEGAAR offline engine · 120 × 180 cm'}</span>` +
+      `<a class="btn" href="/studio.html?recipe=${recipe}">${t.loadRecipe}</a></div></div>`;
+  }).join('');
+}
+document.getElementById('lEn').addEventListener('click', () => { lang='en'; localStorage.setItem('negaar-lang','en'); renderLanding(); });
+document.getElementById('lFa').addEventListener('click', () => { lang='fa'; localStorage.setItem('negaar-lang','fa'); renderLanding(); });
+renderLanding();
+</script>
 </body>
 </html>

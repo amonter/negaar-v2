@@ -5,7 +5,13 @@ Afghan Carpet Design Studio + modular AI platform.
 - Repo: https://github.com/amonter/negaar-v2
 
 ## Static application
-Pure static site, no build step: `index.html` (landing), `studio.html` (AI Design Studio + weaving map), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`. Bilingual English / Dari with RTL.
+Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (177 keys per language).
+
+### Core studio capabilities
+- **Authentic geometry**: Herati (Mahi-to-hos), subdivided octagonal Guls, Baluchi Mihrab/hooked diamonds, Filpai elephant-foot, Lachak-Toranj, multi-band hashieh/zanjireh borders with corner solutions.
+- **Woven textile renderer**: per-knot wool bevels & fiber grain, natural sheen, selvedges (`shirazeh`) and fringes; toggleable to flat weaving-grid mode.
+- **Exact 1-cell-per-knot weaving map**: master matrix = dimensions × planned kpsi (no 180 cap), fast bounded preview, exact full-res PNG (with 10×10 guides, row/column numbers, color legend) and chunked exact CSV, 1:1 Loupe inspection.
+- **Production workflow**: My Designs library (save/open/rename/duplicate/delete/export/import `.json`), Production Estimator (knots, weaver-days/weeks, yarn kg per color from workshop g/1k knots, material & labor cost in AFN/USD), Undo/Redo (`Ctrl+Z`/`Ctrl+Y`) and Border Controls.
 
 ## AI Platform (`ai/`)
 | Phase | Module | What it does |

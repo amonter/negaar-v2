@@ -976,9 +976,32 @@
     S.style = qStyle;
     $('inStyle').value = qStyle;
   }
+  /* P2: exact gallery recipe -> reproducible design in Studio */
+  let recipeDesign = null;
+  const qRecipe = qs.get('recipe');
+  if (qRecipe) {
+    try {
+      const r = JSON.parse(decodeURIComponent(qRecipe));
+      S.sizeCm = (r.sizeCm || [120, 180]).slice();
+      S.complexity = r.complexity != null ? r.complexity : 0.72;
+      S.densityKpsi = r.densityKpsi != null ? r.densityKpsi : null;
+      S.style = r.style || '';
+      S.paletteKind = r.paletteKind || 'traditional';
+      if (r.border) S.border = { ...S.border, ...r.border };
+      $('inDesc').value = r.desc || '';
+      recipeDesign = generateDesign({
+        seed: r.seed, sizeCm: S.sizeCm, complexity: S.complexity,
+        paletteKind: S.paletteKind, desc: r.desc || '', style: r.style,
+        densityKpsi: S.densityKpsi, border: S.border,
+      });
+      if (r.palette) recipeDesign.palette = r.palette.slice();
+      S.designs = [recipeDesign];
+    } catch (_) { recipeDesign = null; }
+  }
   buildSelects();
   applyLang();
   showTab('design');
+  if (recipeDesign) { renderCards(); openMap(recipeDesign); }
   offerRestore();           /* D4: restore CTA visible on the Design tab */
 
   /* Controlled integration surface for P1 workflow modules */

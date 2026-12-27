@@ -19,6 +19,13 @@ Date: 2026-12-27 · Source of truth: `github.com/amonter/negaar-v2` · Live: `ht
 4. **Bilingual EN + Dari RTL**: 177 translation keys per language (parity verified); all new panels, buttons, estimator labels, dialogs and tooltips translated.
 5. **Verified**: save/rename/duplicate/delete/export/import, undo/redo, estimator math (114,955 knots → 28.74 kg yarn from 250g/1k knots, per-color kg, AFN costs), mobile 390px no overflow, 0 console errors.
 
+## P2 Upgrade — Landing Showcase & Honest Heritage Messaging (completed & verified)
+1. **Real generated gallery** (`index.html`, `assets/gallery-1.jpg` … `gallery-6.jpg`): replaced placeholder sample cards with 6 high-detail designs rendered directly by the upgraded NEGAAR engine (Herati, octagonal Guls, Baluchi Mihrab, Filpai, Lachak-Toranj, Geometric Lattice) using `renderCard` with woven texture, selvedges and fringes.
+2. **Exact recipe loading**: each card carries an encoded `?recipe=` (seed, style, paletteKind, desc, size, complexity, density, border spec); `app.js` rebuilds the exact deterministic design and opens its weaving map in the Studio.
+3. **Honest corpus messaging**: both landing and studio now state the exact corpus (96 documented & archived records = 56 verified v5 labeled tiles + 40 archived images) and explicitly note that regional identity comes only from documented v5 metadata — no automated pixel-based regional authentication.
+4. **Bilingual landing**: EN / دری toggle with `dir="rtl"` for all landing labels, gallery titles, buttons, workflow and corpus note.
+5. **Verified**: 6/6 gallery images load, Dari RTL toggle works, recipe click reproduces Herati design + opens map, exact master grid preserved, mobile 390px no overflow, 0 console errors.
+
 ## 1. Data foundation (Phase 1)
 - Recovered the second image archive (50 files) from the author's public Google Drive link embedded in `Downloads/neegar_carpet/نگااار - Google Drive`.
 - `ai/data/ingest.py`: uses v5 JSON as immutable single source of truth; extracts 10 PDF-labeled 2×2 sheets + collision-optimized assignment of 4 `BATCH_NEW` sheets; splits all 14 into **56 verified tiles**; ingests 44 unlabeled archive images with pixel-based metadata inference; removes 4 exact/perceptual duplicates; stratified 75/15/10 split for newly ingested records while preserving v5 splits.
