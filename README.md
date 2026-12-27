@@ -7,6 +7,11 @@ Afghan Carpet Design Studio + modular AI platform.
 ## Static application
 Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (177 keys per language).
 
+### Graphics architecture
+- `patterns.js`: reusable motif primitive library + 11 authentic generators (Herati, Lachak-Toranj, octagonal Guls, Baluchi/Mihrab, Filpai, Boteh, Kilim/Hazaragi, Geometric, Modern, Bam, Floral).
+- `render.js`: `drawBorders` (Zanjira guards + style-aware Hashiya + corner turns), `renderCard` (photorealistic woven pile preview with seed-derived abrash, kilim end-webs, twisted fringes, selvedges, soft shadow; ~640px + HiDPI), `renderWeavingMap` (crisp exact 1-cell-per-knot technical map with HiDPI, legend, guides), `exportCsv`.
+- 100% client-side, deterministic from seed, no build step, no cloud dependency.
+
 ### Core studio capabilities
 - **Authentic geometry**: Herati (Mahi-to-hos), subdivided octagonal Guls, Baluchi Mihrab/hooked diamonds, Filpai elephant-foot, Lachak-Toranj, multi-band hashieh/zanjireh borders with corner solutions.
 - **Woven textile renderer**: per-knot wool bevels & fiber grain, natural sheen, selvedges (`shirazeh`) and fringes; toggleable to flat weaving-grid mode.

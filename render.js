@@ -1,6 +1,10 @@
-/* NEGAAR Carpet AI — knot grid, multi-band borders, woven textile renderer, exports.
-   All visual output is derived strictly from the design's 8-color natural dye
-   palette and its exact knot matrix (1 cell = 1 physical knot).
+/* NEGAAR Carpet AI — knot grid, authentic border anatomy, photorealistic woven
+   pile preview, and crisp technical weaving maps / exports.
+
+   GRID INTEGRITY: state.grid is immutable during rendering. Every cell in a
+   weaving map corresponds to exactly one logical knot. Preview effects
+   (abrash, grain, fringes, shadows) are purely visual and never alter the
+   knot matrix, palette indices, CSV export, or dimensions.
 */
 'use strict';
 
@@ -31,71 +35,102 @@ function fillField(m, c) {
 const ctx = { set: (x, y, c) => { if (CUR) CUR.set(x, y, c); } };
 const f = (px) => Math.max(2, Math.round((CUR.kpsi / 60) * px * (CUR.detail || 1)));
 
-/* ---------------- multi-band border hierarchy ----------------
-   Bands from outside inward:
-   - 2 guard knots (shirazeh edge)
-   - hashieh main border T knots (repeating rosette / hooked-diamond motifs)
-   - zanjireh chain guard M knots (interlocking zigzag / dots)
-   - 1 inner stripe + corner solution
-   Returns the painted metrics so role classification stays exact.
+/* ================= AUTHENTIC BORDER ARCHITECTURE =================
+   Outside -> inside:
+   [0..1]            Zanjira outer guard (reciprocal running-dog / S-scroll / checker / meander)
+   [2..2+T-1]        Hashiya main border (continuous style-aware woven motifs)
+   [2+T..2+T+M-1]    Inner guard (complementary reciprocal to outer Zanjira)
+   [2+T+M]           Inner stripe (I = 1 knot)
+   Motifs are indexed by continuous perimeter distance so they turn corners
+   seamlessly; corner rosettes anchor the four turns.
+   Returns { T, M, I, ... } compatible with borderDepthFromMetrics.
 */
+/* Continuous clockwise distance around the rectangular ring in LOCAL coords
+   (0..lw-1, 0..lh-1); identical motif rhythm on all four sides and corners. */
+function perimeterCoord(lx, ly, lw, lh) {
+  const dTop = ly, dBot = lh - 1 - ly, dLeft = lx, dRight = lw - 1 - lx;
+  const m = Math.min(dTop, dBot, dLeft, dRight);
+  if (m === dTop) return lx;
+  if (m === dRight) return lw + ly;
+  if (m === dBot) return lw + lh + (lw - 1 - lx);
+  return 2 * lw + lh + (lh - 1 - ly);
+}
+
+function paintGuard(m, edgeStart, count, W, H, variant, c1, c2) {
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const edge = Math.min(x, y, W - 1 - x, H - 1 - y);
+      if (edge < edgeStart || edge >= edgeStart + count) continue;
+      const p = perimeterCoord(x, y, W, H);
+      const bandPos = edge - edgeStart;
+      let c;
+      if (variant === 'checker') c = ((p + bandPos) % 4 < 2) ? c1 : c2;
+      else if (variant === 'meander') c = ((p % 8) < (bandPos + 2)) ? c1 : c2;
+      else if (variant === 'sscroll') c = ((p + Math.round(Math.sin(p * 0.6) * 1.5)) % 8 < 5) ? c1 : c2;
+      else c = (p % 6 < 3) ? (bandPos === 0 ? c1 : c2) : (bandPos === 0 ? c2 : c1); // reciprocal running-dog
+      m.set(x, y, c);
+    }
+  }
+}
+
 function drawBorders(m, rng, opts = {}) {
   const { W, H } = m;
-  const ratio = Math.max(0.06, Math.min(0.22, opts.borderWidthRatio || 0.14));
+  const ratio = Math.max(0.07, Math.min(0.22, opts.borderWidthRatio || 0.14));
   const half = Math.floor(Math.min(W, H) * ratio);
-  const T = Math.max(3, Math.min(2 + Math.floor(half * 0.60), half - 2));
-  const M = Math.max(2, Math.min(2 + Math.floor(half * 0.25), half - T));
+  const T = Math.max(5, Math.min(2 + Math.floor(half * 0.66), half - 3));
+  const M = Math.max(3, Math.min(2 + Math.floor(half * 0.24), half - T));
   const I = 1;
-  const bandStyle = opts.borderStyle || pick(rng, ['hashieh_rosette', 'zanjireh_chain', 'hooked_diamonds', 'plain']);
-  const corner = opts.cornerSolution || pick(rng, ['square_rosette', 'stepped_l', 'plain']);
+  const style = opts.style || opts.borderStyle || 'traditional';
+  const floral = ['herati', 'lachak', 'boteh', 'floral'].includes(style);
+  const zVariant = opts.zanjiraVariant || pick(rng, ['running_dog', 'sscroll', 'checker', 'meander']);
+  const corner = opts.cornerSolution || (floral ? 'floral_turn' : 'geometric_turn');
 
-  // outer double guard
-  for (let x = 0; x < W; x++) {
-    m.set(x, 0, 6); m.set(x, 1, 7);
-    m.set(x, H - 1, 6); m.set(x, H - 2, 7);
-  }
-  for (let y = 0; y < H; y++) {
-    m.set(0, y, 6); m.set(1, y, 7);
-    m.set(W - 1, y, 6); m.set(W - 2, y, 7);
-  }
+  // 1. Zanjira outer guard (2 knots) + 6 / 7 edge fibres
+  paintGuard(m, 0, 2, W, H, zVariant, 6, 7);
 
-  // main hashieh band (T knots wide) with repeating motifs
+  // 2. Hashiya main border (T knots)
+  const motifPeriod = floral ? 10 : 9;
   for (let y = 2; y < H - 2; y++) {
     for (let x = 2; x < W - 2; x++) {
-      const edge = Math.min(x - 2, y - 2, (W - 3) - x, (H - 3) - y);
+      const lx = x - 2, ly = y - 2, lw = W - 4, lh = H - 4;
+      const edge = Math.min(lx, ly, lw - 1 - lx, lh - 1 - ly);
       if (edge >= T) continue;
-      m.set(x, y, 0); // main border ground
-      const along = (y < 2 + T || y >= H - 2 - T) ? x : y;
+      const p = perimeterCoord(lx, ly, lw, lh);
       const mid = T / 2;
-      if (bandStyle === 'hashieh_rosette') {
-        if (edge >= Math.floor(mid) - 1 && edge <= Math.ceil(mid) + 1 && along % 7 === 0) {
-          m.set(x, y, 2);
-          if (edge === Math.floor(mid)) m.set(x, y, 3);
+      const phase = p % motifPeriod;
+      m.set(x, y, 0); // ground
+      if (edge === 0 || edge === T - 1) {
+        m.set(x, y, 4); // hairline guardrails
+      } else if (floral) {
+        // scrolling vine + alternating rosettes + serrated leaves
+        const vineY = Math.round(mid + Math.sin((p / motifPeriod) * Math.PI * 2) * (T * 0.18));
+        if (edge === vineY) m.set(x, y, 4);
+        if (phase === 0 && Math.abs(edge - mid) <= 1) {
+          rosette(ctx, x, y, Math.max(1, T * 0.22), 2, 3, 5);
+        } else if (phase === Math.floor(motifPeriod / 2) && Math.abs(edge - mid) <= 1) {
+          mahiLeaf(ctx, x, y, Math.max(2, T * 0.20), 1, edge < mid ? -1 : 1, 3, 2);
         }
-      } else if (bandStyle === 'zanjireh_chain') {
-        if (edge === Math.floor(mid) && (along % 6 < 3)) m.set(x, y, 2);
-        else if (edge === Math.floor(mid) + 1 && (along % 6 >= 3)) m.set(x, y, 5);
-      } else if (bandStyle === 'hooked_diamonds') {
-        const d = Math.abs((along % 8) - 4);
-        if (Math.abs(edge - mid) <= 1 && d <= 2) m.set(x, y, d === 0 ? 3 : 2);
+      } else {
+        // Kochak / ram's-horn / hooked octagons / geometric vines
+        if (phase === 0 && Math.abs(edge - mid) <= T * 0.3) {
+          octagon(ctx, x, y, Math.max(2, T * 0.28), 5, false);
+          ctx.set(x, y, 2);
+        } else if (phase === 4 && Math.abs(edge - mid) <= 1) {
+          ctx.set(x, y, 3);
+          hornMotif(ctx, x, y, Math.max(2, T * 0.20), 1, edge < mid ? -1 : 1, 2);
+        } else if (edge === Math.round(mid) && phase % 2 === 0) {
+          m.set(x, y, 4); // geometric running vine
+        }
       }
-      // inner and outer hairlines of the main border
-      if (edge === 0 || edge === T - 1) m.set(x, y, 4);
     }
   }
 
-  // zanjireh (middle chain) band M knots
-  for (let y = 2; y < H - 2; y++) {
-    for (let x = 2; x < W - 2; x++) {
-      const edge = Math.min(x - 2, y - 2, (W - 3) - x, (H - 3) - y);
-      if (edge < T || edge >= T + M) continue;
-      m.set(x, y, 5);
-      const along = (y < 2 + T + M || y >= H - 2 - T - M) ? x : y;
-      if ((along + edge) % 4 === 0) m.set(x, y, 2);
-    }
-  }
+  // 3. Inner guard (M knots): complementary reciprocal to outer Zanjira
+  paintGuard(m, 2 + T, M, W, H,
+    zVariant === 'checker' ? 'running_dog' : (zVariant === 'running_dog' ? 'checker' : 'meander'),
+    5, 2);
 
-  // inner guard stripe
+  // 4. Inner stripe (I = 1 knot) + inner hairline
   for (let y = 2; y < H - 2; y++) {
     for (let x = 2; x < W - 2; x++) {
       const edge = Math.min(x - 2, y - 2, (W - 3) - x, (H - 3) - y);
@@ -104,24 +139,13 @@ function drawBorders(m, rng, opts = {}) {
     }
   }
 
-  // corner solution
-  if (corner !== 'plain') {
-    const s = Math.max(2, Math.min(T, 7));
-    for (const [cx, cy] of [[2, 2], [W - 3, 2], [2, H - 3], [W - 3, H - 3]]) {
-      if (corner === 'square_rosette') {
-        for (let dy = -s; dy <= s; dy++) for (let dx = -s; dx <= s; dx++) {
-          if (Math.abs(dx) + Math.abs(dy) <= s) m.set(cx + dx, cy + dy, 3);
-        }
-        m.set(cx, cy, 2);
-      } else {
-        for (let k = 0; k < s; k++) {
-          m.set(cx + (cx < W / 2 ? k : -k), cy + (cy < H / 2 ? k : -k), 3);
-          m.set(cx + (cx < W / 2 ? k : -k), cy, 2);
-        }
-      }
-    }
+  // 5. Seamless corner solutions (both floral & geometric turns)
+  const S = Math.min(T, 9);
+  for (const [cx, cy] of [[2, 2], [W - 3, 2], [2, H - 3], [W - 3, H - 3]]) {
+    if (corner === 'floral_turn') rosette(ctx, cx + (cx < W / 2 ? S / 2 : -S / 2), cy + (cy < H / 2 ? S / 2 : -S / 2), S * 0.45, 3, 2, 5);
+    else steppedCross(ctx, cx + (cx < W / 2 ? S / 2 : -S / 2), cy + (cy < H / 2 ? S / 2 : -S / 2), Math.max(2, S * 0.45), Math.max(1, S * 0.18), 3);
   }
-  return { T, M, I, bandStyle, corner };
+  return { T, M, I, zanjira: zVariant, corner, style };
 }
 
 /* ---------------- design synthesis ---------------- */
@@ -147,7 +171,7 @@ function generateDesign(opts) {
 
   const gen = GENERATORS[style] || genGul;
   gen(m, rng);
-  const bands = drawBorders(m, rng, opts.border || {});
+  const bands = drawBorders(m, rng, { ...(opts.border || {}), style });
   const state = {
     id: 'd' + opts.seed.toString(36),
     seed: opts.seed,
@@ -161,7 +185,7 @@ function generateDesign(opts) {
     grid: Array.from(m.cells),
     border: {
       metrics: bands,
-      borderStyle: bands.bandStyle,
+      borderStyle: (opts.border && opts.border.borderStyle) || bands.zanjira,
       borderWidthRatio: (opts.border && opts.border.borderWidthRatio) || 0.14,
       cornerSolution: bands.corner,
     },
@@ -187,7 +211,7 @@ function refineDesign(state, note, seedShift) {
   return next;
 }
 
-/* ---------------- deterministic fiber variation ---------------- */
+/* ================= DETERMINISTIC SHADING & ABRASH ================= */
 function fiberNoise(x, y, seed) {
   let h = (Math.imul(x + 1, 374761393) + Math.imul(y + 1, 668265263) + Math.imul(seed || 1, 1442695041)) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -201,106 +225,200 @@ function hexTriplet(hex) {
 function rgbStr(r, g, b, a) {
   return a == null ? `rgb(${r | 0},${g | 0},${b | 0})` : `rgba(${r | 0},${g | 0},${b | 0},${a})`;
 }
+/* Shift luminance, saturation and a tiny hue drift (vegetable dye abrash). */
+function dyeShift([r, g, b], lum, sat, hueDrift) {
+  const avg = (r + g + b) / 3;
+  r = avg + (r - avg) * sat + lum * 1.1 + hueDrift;
+  g = avg + (g - avg) * sat + lum + hueDrift * 0.25;
+  b = avg + (b - avg) * sat + lum * 0.85 - hueDrift;
+  return [clamp(r, 0, 255), clamp(g, 0, 255), clamp(b, 0, 255)];
+}
 
-/* ---------------- realistic woven textile preview ----------------
-   opts.textile: true  -> knot bevels, warp/weft grain, natural sheen,
-                          selvedges (shirazeh) + top/bottom fringes
-   opts.textile: false -> flat weaving-grid mode (no fringes)
+const ABRASH_CACHE = new Map();
+function abrashTable(H, seed) {
+  const key = seed + ':' + H;
+  let t = ABRASH_CACHE.get(key);
+  if (t) return t;
+  const bandH = Math.max(4, Math.round(H / 42));
+  t = new Float32Array(Math.ceil(H / bandH) + 1);
+  for (let i = 0; i < t.length; i++) {
+    const n1 = fiberNoise(i, 17, seed) - 0.5;
+    const n2 = fiberNoise(i, 41, seed + 97) - 0.5;
+    t[i] = n1 * 15 + n2 * 5; // gentle luminance shift in dye lots
+  }
+  if (ABRASH_CACHE.size > 24) ABRASH_CACHE.clear();
+  ABRASH_CACHE.set(key, t);
+  return t;
+}
+
+/* ================= PHOTOREALISTIC WOVEN PILE PREVIEW =================
+   Rendered at ~640px with devicePixelRatio support; purely visual.
+   opts.textile: true -> full pile, abrash, kilim end-webs, fringes, shadow
+   opts.textile: false -> flat preview (no fringes / end-webs)
 */
 function renderCard(canvas, state, opts = {}) {
   const textile = opts.textile !== false;
   const W = state.W, H = state.H;
-  const cssW = 360;
-  const cell = cssW / W;
-  const selv = textile ? Math.max(3, Math.round(cell * 1.6)) : 0;
-  const fr = textile ? Math.max(8, Math.round(cell * 3.2)) : 0;
-  const w = cssW + selv * 2;
-  const h = Math.max(1, Math.round(H * cell)) + fr * 2;
-  canvas.width = w;
-  canvas.height = h;
+  const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+  const baseW = Math.round(opts.width || 640);
+  const renderW = Math.round(baseW * dpr);
+  const cell = renderW / W;
+  const selv = textile ? Math.max(4, Math.round(cell * 1.8)) : 0;
+  const endWeb = textile ? Math.max(12, Math.round(cell * 5.0)) : 0;
+  const fr = textile ? Math.max(14, Math.round(cell * 4.5)) : 0;
+  const pad = textile ? Math.max(8, Math.round(cell * 2.4)) : 0;
+  const cw = renderW + selv * 2 + pad * 2;
+  const ch = Math.round(H * cell) + (endWeb + fr) * 2 + pad * 2;
+  canvas.width = cw;
+  canvas.height = ch;
   const g = canvas.getContext('2d');
-  const pal = state.palette.map(hexTriplet);
   const seed = state.seed || 1;
+  const pal = state.palette.map(hexTriplet);
+  const abrash = abrashTable(H, seed);
+  const bandH = Math.max(4, Math.round(H / 42));
+  const ox = pad + selv, oy = pad + endWeb + fr;
 
-  // backing / fringe ground
-  g.fillStyle = textile ? '#e9dec9' : '#efe7d6';
-  g.fillRect(0, 0, w, h);
+  // soft ambient surface
+  g.fillStyle = '#ece2cf';
+  g.fillRect(0, 0, cw, ch);
 
-  // woven fringes (top & bottom) — preview only
-  if (textile && fr > 0) {
-    g.strokeStyle = '#d9c9a8';
-    g.lineWidth = Math.max(1, cell * 0.45);
-    const stride = Math.max(2, Math.round(cell * 1.25));
-    for (let x = selv; x < w - selv; x += stride) {
-      const j = (fiberNoise(x, 7, seed) - 0.5) * 2;
-      g.beginPath();
-      g.moveTo(x, fr - 1); g.lineTo(x + j, 1);
-      g.moveTo(x, h - fr + 1); g.lineTo(x - j, h - 1);
-      g.stroke();
-    }
-    // knotted fringe header rows
-    g.fillStyle = '#c9b692';
-    g.fillRect(selv, fr - 2, w - selv * 2, 2);
-    g.fillRect(selv, h - fr, w - selv * 2, 2);
+  // soft drop shadow beneath the whole carpet
+  if (textile) {
+    g.save();
+    g.shadowColor = 'rgba(35,22,12,0.38)';
+    g.shadowBlur = Math.max(10, Math.round(pad * 1.6));
+    g.shadowOffsetY = Math.max(3, Math.round(pad * 0.5));
+    g.fillStyle = '#d9cbb2';
+    g.fillRect(pad, oy - endWeb, cw - pad * 2, H * cell + endWeb * 2);
+    g.restore();
   }
 
-  const oy = fr;
-  // selvedges (shirazeh): wrapped wool edge cords
-  if (textile && selv > 0) {
-    g.fillStyle = rgbStr(...pal[6]);
-    g.fillRect(0, oy, selv, H * cell);
-    g.fillRect(w - selv, oy, selv, H * cell);
-    g.strokeStyle = 'rgba(255,255,255,0.14)';
-    g.lineWidth = 1;
-    for (let y = oy; y < oy + H * cell; y += Math.max(2, cell * 1.2)) {
-      g.beginPath(); g.moveTo(0, y); g.lineTo(selv, y);
-      g.moveTo(w - selv, y); g.lineTo(w, y); g.stroke();
-    }
-  }
-
-  // individual knots with subtle bevel / warp-weft grain
-  const grid = state.grid;
-  for (let y = 0; y < H; y++) {
-    const yy = oy + y * cell;
-    for (let x = 0; x < W; x++) {
-      const [r, gg, b] = pal[grid[y * W + x]] || pal[0];
-      const n = fiberNoise(x, y, seed);
-      const v = textile ? (n - 0.5) * 16 : 0;
-      g.fillStyle = rgbStr(clamp(r + v, 0, 255), clamp(gg + v, 0, 255), clamp(b + v, 0, 255));
-      g.fillRect(selv + x * cell, yy, cell + 0.45, cell + 0.45);
-      if (textile && cell >= 1.5) {
-        // upper-left knot bevel highlight, lower-right shadow
-        g.fillStyle = 'rgba(255,250,235,0.10)';
-        g.fillRect(selv + x * cell, yy, cell * 0.55, Math.max(0.6, cell * 0.22));
-        g.fillStyle = 'rgba(20,12,8,0.14)';
-        g.fillRect(selv + x * cell, yy + cell * 0.78, cell, Math.max(0.6, cell * 0.22));
+  // ---- kilim end-webs (flat-woven bands above & below) ----
+  if (textile && endWeb > 0) {
+    const endC = pal[6], accent = pal[2], gold = pal[3];
+    for (const top of [true, false]) {
+      const y0 = top ? oy - endWeb : oy + H * cell;
+      g.fillStyle = rgbStr(...endC);
+      g.fillRect(pad, y0, cw - pad * 2, endWeb);
+      // woven stripes + slit-tapestry diamonds
+      const stripes = Math.max(3, Math.round(endWeb / Math.max(3, cell * 1.1)));
+      for (let s = 0; s < stripes; s++) {
+        const sy = y0 + (s / stripes) * endWeb;
+        g.fillStyle = s % 2 ? rgbStr(...gold) : rgbStr(...accent);
+        g.fillRect(pad, sy, cw - pad * 2, Math.max(1, endWeb / stripes * 0.35));
+      }
+      const dm = Math.max(3, endWeb * 0.32);
+      for (let x = pad + dm; x < cw - pad - dm; x += dm * 2.4) {
+        g.fillStyle = rgbStr(...accent);
+        g.beginPath();
+        g.moveTo(x, y0 + endWeb * 0.12); g.lineTo(x + dm, y0 + endWeb * 0.5);
+        g.lineTo(x, y0 + endWeb * 0.88); g.lineTo(x - dm, y0 + endWeb * 0.5);
+        g.closePath(); g.fill();
       }
     }
   }
 
+  // ---- twisted cotton warp fringes ----
+  if (textile && fr > 0) {
+    const bundleStep = Math.max(2, Math.round(cell * 1.15));
+    for (let x = pad + selv; x < cw - pad - selv; x += bundleStep) {
+      const n = fiberNoise(x, 71, seed);
+      const tilt = (n - 0.5) * Math.max(2, cell * 1.2);
+      const len = fr * (0.78 + fiberNoise(x, 93, seed) * 0.20);
+      g.strokeStyle = n > 0.5 ? '#f3ead8' : '#e2d5bb';
+      g.lineWidth = Math.max(1, cell * 0.42);
+      // twisted pair of strands
+      g.beginPath();
+      g.moveTo(x, oy - endWeb); g.quadraticCurveTo(x + tilt, oy - endWeb - len * 0.5, x + tilt * 1.4, oy - endWeb - len);
+      g.moveTo(x, oy + H * cell + endWeb);
+      g.quadraticCurveTo(x - tilt, oy + H * cell + endWeb + len * 0.5, x - tilt * 1.4, oy + H * cell + endWeb + len);
+      g.stroke();
+    }
+  }
+
+  // ---- selvedges (shirazeh) ----
+  if (textile && selv > 0) {
+    g.fillStyle = rgbStr(...pal[6]);
+    g.fillRect(pad, oy, selv, H * cell);
+    g.fillRect(cw - pad - selv, oy, selv, H * cell);
+    g.strokeStyle = 'rgba(255,248,232,0.16)';
+    g.lineWidth = Math.max(1, cell * 0.25);
+    const cord = Math.max(2, cell * 1.4);
+    for (let y = oy; y < oy + H * cell; y += cord) {
+      g.beginPath();
+      g.moveTo(pad, y); g.lineTo(pad + selv, y + cord * 0.35);
+      g.moveTo(cw - pad - selv, y); g.lineTo(cw - pad, y + cord * 0.35);
+      g.stroke();
+    }
+  }
+
+  // ---- individual hand-knotted pile cells ----
+  const grid = state.grid;
+  const detailed = cell >= 1.6;
+  for (let y = 0; y < H; y++) {
+    const yy = oy + y * cell;
+    const ab = abrash[Math.floor(y / bandH)] || 0;
+    const sat = 0.97 + (fiberNoise(Math.floor(y / bandH), 29, seed) - 0.5) * 0.10;
+    const hue = (fiberNoise(Math.floor(y / bandH), 53, seed) - 0.5) * 3.5;
+    for (let x = 0; x < W; x++) {
+      const grain = (fiberNoise(x, y, seed) - 0.5) * 9;
+      const base = dyeShift(pal[grid[y * W + x]] || pal[0], ab + grain, sat, hue);
+      const xx = ox + x * cell;
+      g.fillStyle = rgbStr(base[0], base[1], base[2]);
+      g.fillRect(xx, yy, cell + 0.4, cell + 0.4);
+      if (detailed && textile) {
+        // top highlight, lower shadow, warp/weft bevel, pile direction, thread grain
+        g.fillStyle = 'rgba(255,248,230,0.13)';
+        g.fillRect(xx, yy, cell, Math.max(0.7, cell * 0.22));
+        g.fillStyle = 'rgba(18,10,6,0.17)';
+        g.fillRect(xx, yy + cell * 0.76, cell, Math.max(0.7, cell * 0.24));
+        const dir = fiberNoise(x, y, seed + 7) > 0.5;
+        g.fillStyle = dir ? 'rgba(255,250,238,0.06)' : 'rgba(20,12,8,0.06)';
+        g.fillRect(xx + (dir ? 0 : cell * 0.72), yy, Math.max(0.7, cell * 0.28), cell);
+        // microscopic thread grain (1px fibre glint)
+        if (cell >= 3 && fiberNoise(x, y, seed + 19) > 0.62) {
+          g.fillStyle = 'rgba(255,252,240,0.14)';
+          g.fillRect(xx + cell * 0.35, yy + cell * 0.38, 1, Math.max(1, cell * 0.28));
+        }
+        // subtle knot seam softening
+        g.strokeStyle = 'rgba(24,14,8,0.06)';
+        g.lineWidth = 0.5;
+        g.strokeRect(xx + 0.25, yy + 0.25, cell - 0.5, cell - 0.5);
+      }
+    }
+  }
+
+  // ---- soft directional lighting (low alpha preserves dye accuracy) ----
   if (textile) {
-    // natural fiber sheen + soft horizontal pile ribbing
-    const sheen = g.createLinearGradient(0, oy, w, oy + H * cell);
-    sheen.addColorStop(0, 'rgba(255,245,220,0.09)');
-    sheen.addColorStop(0.45, 'rgba(255,255,255,0.02)');
-    sheen.addColorStop(1, 'rgba(30,18,10,0.10)');
-    g.fillStyle = sheen;
-    g.fillRect(selv, oy, w - selv * 2, H * cell);
+    const light = g.createLinearGradient(ox, oy, ox + W * cell, oy + H * cell);
+    light.addColorStop(0, 'rgba(255,246,224,0.09)');
+    light.addColorStop(0.48, 'rgba(255,255,255,0.015)');
+    light.addColorStop(1, 'rgba(28,16,10,0.10)');
+    g.fillStyle = light;
+    g.fillRect(ox, oy, W * cell, H * cell);
   }
 }
 
-/* ---------------- production weaving map (exact 1 cell = 1 knot) ----------------
-   opts.legend: true -> draws a color legend footer for PNG exports.
+/* ================= CRISP TECHNICAL WEAVING MAP =================
+   Exact 1 cell = 1 logical knot. opts.dpr scales the backing store uniformly
+   for HiDPI crispness without altering logical knot alignment.
+   opts.legend draws a yarn legend footer for PNG exports.
 */
 function renderWeavingMap(canvas, state, cell, opts = {}) {
   const W = state.W, H = state.H;
+  const dpr = opts.dpr || 1;
   const marginL = 28, marginT = 28, marginR = 10, marginB = 10;
   const legendH = opts.legend ? 30 + Math.ceil(state.palette.length / 4) * 20 : 0;
-  canvas.width = marginL + W * cell + marginR;
-  canvas.height = marginT + H * cell + marginB + legendH;
+  const cssW = marginL + W * cell + marginR;
+  const cssH = marginT + H * cell + marginB + legendH;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
   const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.fillStyle = '#ffffff';
-  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.fillRect(0, 0, cssW, cssH);
 
   const pal = state.palette;
   if (pal.length === 8) {
@@ -311,7 +429,6 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
       }
     }
   }
-  // crisp 1-knot grid lines
   if (cell >= 3) {
     g.strokeStyle = 'rgba(0,0,0,0.16)';
     g.lineWidth = 1;
@@ -326,7 +443,6 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
     }
     g.stroke();
   }
-  // bold guides every 10 knots
   g.strokeStyle = 'rgba(0,0,0,0.45)';
   g.lineWidth = 1;
   g.beginPath();
@@ -340,7 +456,6 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
   }
   g.stroke();
 
-  // row & column numbering every 10 knots
   if (cell >= 3) {
     g.fillStyle = '#1b1b1e';
     g.font = '10px Inter, sans-serif';
@@ -349,7 +464,6 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
     g.textAlign = 'right';
     for (let y = 10; y < H; y += 10) g.fillText(String(y), marginL - 4, marginT + y * cell + 10);
   }
-  // color legend footer (exports)
   if (opts.legend) {
     const y0 = marginT + H * cell + 18;
     g.textAlign = 'left';
@@ -370,7 +484,7 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
   }
 }
 
-/* ---------------- exports ---------------- */
+/* ---------------- exports (unchanged semantics) ---------------- */
 function exportCsv(state, lang) {
   const T = (lang === 'fa') ? { row: 'ردیف', note: 'NEGAAR Carpet AI — نقشهٔ بافت' }
                              : { row: 'row', note: 'NEGAAR Carpet AI — weaving map' };

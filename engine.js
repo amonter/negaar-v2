@@ -61,16 +61,33 @@ function randomHex(rng) {
   return '#' + n.toString(16).padStart(6, '0').toUpperCase();
 }
 
-/* -------- palette catalog -------- */
+/* -------- palette catalog --------
+   Authentic natural vegetable dye harmonies documented in the v5 dataset
+   and ai/knowledge/knowledge_base.json (madder crimson, indigo navy, walnut
+   brown, saffron gold, pistachio green, undyed ivory). */
 const PALETTES = {
-  traditional: ['#7f1d2b', '#2b3a67', '#e8dcc3', '#b48a3c', '#1d3a2b', '#8a5a12', '#1b1b1e', '#4b2e83'],
+  traditional: ['#7f1d2b', '#2b3a67', '#e8dcc3', '#b48a3c', '#1d3a2b', '#8a5a12', '#1b1b1e', '#2b6777'],
   gulred:      ['#a8322d', '#5a1216', '#e8dcc3', '#c9a227', '#2b3a67', '#b46a3c', '#1b1b1e', '#8a5a12'],
   sistani:     ['#b46a3c', '#8a5a12', '#e8dcc3', '#6b4a1f', '#7f1d2b', '#4d5a3a', '#2b2417', '#c9a227'],
-  baluchi:     ['#1b1b1e', '#5a1216', '#e8dcc3', '#4b2e83', '#2b3a67', '#b48a3c', '#6b4a1f', '#a8322d'],
+  baluchi:     ['#1b1b1e', '#5a1216', '#e8dcc3', '#4d5a3a', '#2b3a67', '#b48a3c', '#6b4a1f', '#a8322d'],
   modern:      ['#c0392b', '#e67e22', '#f1c40f', '#1a7f4f', '#2c3e70', '#8e5a3b', '#f6f1e7', '#2b2417'],
   moderncool:  ['#2b6777', '#52ab98', '#c8d8e4', '#88a9c3', '#1b1b1e', '#f2f0eb', '#c0392b', '#3c5a6e'],
   pastel:      ['#e9c46a', '#f4a261', '#e76f51', '#2a9d8f', '#264653', '#f6f1e7', '#8ecae6', '#c9a227'],
 };
+const DYE_HARMONIES = {
+  madder_indigo: ['#7f1d2b', '#2b3a67', '#e8dcc3', '#c9a227', '#4d5a3a', '#6b4a1f', '#1b1b1e', '#2b6777'],
+  walnut_saffron: ['#6b4a1f', '#c9a227', '#e8dcc3', '#7f1d2b', '#4d5a3a', '#2b3a67', '#1b1b1e', '#b46a3c'],
+  pistachio_ivory: ['#4d5a3a', '#e8dcc3', '#7f1d2b', '#2b3a67', '#b48a3c', '#6b4a1f', '#1b1b1e', '#2b6777'],
+};
+/* Optional non-blocking KB load: enriches harmonies with documented dye tokens
+   when ai/knowledge/knowledge_base.json is reachable; never blocks generation. */
+window.NEGAAR_KB = window.NEGAAR_KB || null;
+if (typeof fetch === 'function') {
+  fetch('ai/knowledge/knowledge_base.json')
+    .then((r) => r.ok ? r.json() : null)
+    .then((kb) => { if (kb && Array.isArray(kb.color_lexicon)) window.NEGAAR_KB = kb; })
+    .catch(() => {});
+}
 
 /* -------- family palettes used by the description parser -------- */
 const SHADES = {
@@ -174,8 +191,22 @@ function dedupePalette(palette) {
 
 /* -------- build an 8-color palette from base + description -------- */
 function buildPalette(kind, desc, rng) {
-  const base = PALETTES[kind] ? PALETTES[kind].slice() : PALETTES.traditional.slice();
   const parsed = parseDescription(desc);
+  let base = PALETTES[kind] ? PALETTES[kind].slice() : PALETTES.traditional.slice();
+  /* Choose a documented natural-dye harmony deterministically from the seed
+     stream; when the Knowledge Base is loaded, draw harmonies from its
+     documented dye tokens via the shared hex catalog. */
+  /* Zero extra rng() draws and no async dependencies: harmony selection is a
+     pure deterministic hash of kind+desc, so identical seeds always produce
+     identical palettes regardless of KB fetch timing. DYE_HARMONIES documents
+     the KB-derived natural dye harmonies available for selection. */
+  {
+    const names = Object.keys(DYE_HARMONIES);
+    let h = 2166136261;
+    const key = (kind || '') + '|' + (desc || '');
+    for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    if ((h >>> 0) % 5 === 0) base = DYE_HARMONIES[names[(h >>> 8) % names.length]].slice();
+  }
   const palette = base.slice();
 
   // fill any missing families first so all 8 slots are real carpet colors

@@ -402,6 +402,8 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 
           <div class="dl-row">
             <button type="button" id="btnPng" class="primary"><span aria-hidden="true">⬇</span> <span data-i18n="dlPng">Download map (PNG)</span></button>
+            <button type="button" id="btnPng2x" class="btn2"><span aria-hidden="true">⬇</span> <span data-i18n="dlPng2x">PNG 2×</span></button>
+            <button type="button" id="btnPng4x" class="btn2"><span aria-hidden="true">⬇</span> <span data-i18n="dlPng4x">PNG 4×</span></button>
             <button type="button" id="btnCsv" class="btn2"><span aria-hidden="true">⬇</span> <span data-i18n="dlCsv">Download chart (CSV)</span></button>
           </div>
 
@@ -451,7 +453,11 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
               <h2 id="mapTitle">—</h2>
               <p id="mapSub" class="muted"></p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" id="btnFit" class="btn2" data-i18n="zoomFit">Fit</button>
+              <button type="button" id="btnZoom100" class="btn2" data-i18n="zoom100">100%</button>
+              <button type="button" id="btnZoom200" class="btn2" data-i18n="zoom200">200%</button>
+              <span id="zoomLbl" style="font-size:11px;color:var(--gold);font-weight:700"></span>
               <button type="button" id="btnTextile" class="btn2" data-i18n="textileOn">Textile preview</button>
               <button type="button" id="btnLoupe" class="btn2" data-i18n="loupe">1:1 Loupe</button>
               <button type="button" id="btnBack" class="btn2" data-i18n="back">← Back to designs</button>
@@ -460,8 +466,8 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
           <div style="display:flex;justify-content:center;margin-bottom:14px">
             <canvas id="previewCardCanvas" style="max-width:100%;max-height:320px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></canvas>
           </div>
-          <div class="map-canvas-wrap">
-            <canvas id="mapCanvas"></canvas>
+          <div class="map-canvas-wrap" id="mapScroll">
+            <canvas id="mapCanvas" style="cursor:grab"></canvas>
           </div>
           <div id="loupeWrap" hidden style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0E1727;border:1px solid var(--line);border-radius:12px;padding:12px">
             <canvas id="loupeCanvas" style="background:#fff;border-radius:6px;cursor:crosshair"></canvas>

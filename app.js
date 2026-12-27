@@ -25,6 +25,8 @@
     textilePreview: true, // P0: woven textile preview vs flat weaving grid
     loupeOn: false,       // P0: 1:1 knot inspection mode
     loupeAt: [0, 0],
+    mapZoom: 'fit',       // 'fit' | numeric multiplier (1 = 100%, 2 = 200%)
+    mapCell: 2,
     border: { borderStyle: 'hashieh_rosette', borderWidthRatio: 0.14, cornerSolution: 'square_rosette' },
   };
   const BORDER_STYLES = [
@@ -477,19 +479,26 @@
     renderCard(cv, d, { textile: S.textilePreview });
   }
 
-  /* P0: fast responsive canvas preview. The exact master knot matrix
-     (d.W × d.H) is never altered; only the on-screen preview is bounded. */
+  /* Full-resolution interactive weaving map: true 1 cell = 1 logical knot.
+     Zoom changes only the integer pixel size of each knot, never the matrix. */
+  function mapCellFor(d) {
+    const wrap = $('mapScroll');
+    const avail = (wrap && wrap.clientWidth ? wrap.clientWidth : 720) - 56;
+    if (S.mapZoom === 'fit') return clamp(Math.floor(avail / d.W), 1, 22);
+    return clamp(Math.round(4 * S.mapZoom), 1, 20);
+  }
   function drawMap() {
     const d = S.map;
     if (!d) return;
-    const scale = Math.min(1, 260 / Math.max(d.W, d.H));
-    const vw = Math.max(8, Math.round(d.W * scale));
-    const vh = Math.max(8, Math.round(d.H * scale));
-    const view = (vw === d.W && vh === d.H) ? d.grid : buildViewGrid(d, vw, vh);
-    const cell = clamp(Math.floor(700 / vw), 2, 22);
-    const st = { W: vw, H: vh, palette: S.mapColors, grid: view };
-    renderWeavingMap($('mapCanvas'), st, cell);
-    renderLegend(view);
+    const cell = mapCellFor(d);
+    S.mapCell = cell;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    renderWeavingMap($('mapCanvas'), { W: d.W, H: d.H, palette: S.mapColors, grid: d.grid },
+                     cell, { dpr });
+    renderLegend(d.grid);
+    const lbl = $('zoomLbl');
+    if (lbl) lbl.textContent = (S.mapZoom === 'fit' ? T().zoomFit + ' · ' : '') +
+      `${cell}px/${T().knotLbl.toLowerCase()} · ${d.W}×${d.H}`;
     if (S.loupeOn) drawLoupe();
   }
 
@@ -853,32 +862,34 @@
 
   $('btnMapSize').addEventListener('click', () => {
     const d2 = S.map;
-    S.mapW = clamp(+$('inMapW').value || d2.W, 8, d2.W);
-    S.mapH = clamp(+$('inMapH').value || d2.H, 8, d2.H);
     $('inMapW').max = d2.W; $('inMapH').max = d2.H;
-    $('inMapW').value = S.mapW; $('inMapH').value = S.mapH;
-    drawMap();
+    S.mapW = d2.W; S.mapH = d2.H;
+    $('inMapW').value = d2.W; $('inMapH').value = d2.H;
+    setZoom('fit');
     const t = T();
-    const smaller2 = S.mapW < d2.W || S.mapH < d2.H;
-    $('mapSub').textContent = `${t.gridLbl}: ${S.mapW}×${S.mapH} ${t.phKnots} (${t.exactMaster}: ${d2.W}×${d2.H}) • ${t.patternLab}: ${d2.style}`
-      + (smaller2 ? ` • ${t.previewOf} ${d2.W}×${d2.H}` : '')
+    $('mapSub').textContent = `${t.gridLbl}: ${d2.W}×${d2.H} ${t.phKnots} (${t.exactMaster}) • ${t.patternLab}: ${d2.style}`
       + (d2.densityKpsi != null ? ` • ~${d2.kpsi} ${t.plannedKpsi}` : '');
     toast(t.toastApplied);
   });
 
-  /* P0: exact full-resolution PNG — the knot matrix is never downsampled. */
-  function exportExactPng() {
+  /* Full-resolution PNG export at 1×, 2×, or 4× — never downsamples the
+     knot matrix; every knot and every 10-knot guide number is preserved. */
+  function exportExactPng(scale) {
     const d = S.map;
     if (!d) return;
     const fail = () => toast(S.lang === 'fa' ? 'دانلود ناموفق بود — دوباره کوشش کنید'
                                              : 'Download failed — please try again');
-    const cell = clamp(Math.floor(Math.sqrt(36e6 / (d.W * d.H))), 1, 12);
+    const mul = scale || 1;
+    let cell = clamp(Math.floor(Math.sqrt(36e6 / (d.W * d.H))), 1, 12) * mul;
+    // Safe browser canvas bounds (never drop a knot: only cap pixel scale).
+    const maxCellW = Math.floor(15000 / d.W), maxCellH = Math.floor(15000 / d.H);
+    cell = clamp(cell, 1, Math.max(1, Math.min(24, maxCellW, maxCellH)));
     const st = { W: d.W, H: d.H, palette: S.mapColors, grid: d.grid };
     const cv = document.createElement('canvas');
     renderWeavingMap(cv, st, cell, { legend: true });
     cv.toBlob((blob) => {
       if (!blob) { fail(); return; }
-      downloadBlob(`negaar-map-exact-${d.W}x${d.H}.png`, blob,
+      downloadBlob(`negaar-map-exact-${d.W}x${d.H}${mul > 1 ? '-' + mul + 'x' : ''}.png`, blob,
         () => toast(T().toastPng), fail);
     }, 'image/png');
   }
@@ -910,7 +921,9 @@
     chunk();
   }
 
-  $('btnPng').addEventListener('click', exportExactPng);
+  $('btnPng').addEventListener('click', () => exportExactPng(1));
+  $('btnPng2x').addEventListener('click', () => exportExactPng(2));
+  $('btnPng4x').addEventListener('click', () => exportExactPng(4));
   $('btnCsv').addEventListener('click', exportExactCsv);
 
   /* P0: textile preview toggle + 1:1 knot loupe */
@@ -940,18 +953,74 @@
     const r = cv.getBoundingClientRect();
     const nx = (e.clientX - r.left) * cv.width / r.width;
     const ny = (e.clientY - r.top) * cv.height / r.height;
-    const scale = Math.min(1, 260 / Math.max(d.W, d.H));
-    const vw = Math.max(8, Math.round(d.W * scale));
-    const vh = Math.max(8, Math.round(d.H * scale));
-    const cell = clamp(Math.floor(700 / vw), 2, 22);
-    const px = (nx - 28) / cell, py = (ny - 28) / cell;
-    if (px < 0 || py < 0 || px >= vw || py >= vh) return;
-    S.loupeAt = [clamp(Math.round(px * d.W / vw), 0, d.W - 1),
-                 clamp(Math.round(py * d.H / vh), 0, d.H - 1)];
+    const cell = S.mapCell || 2;
+    const kx = Math.floor((nx - 28) / cell), ky = Math.floor((ny - 28) / cell);
+    if (kx < 0 || ky < 0 || kx >= d.W || ky >= d.H) return;
+    S.loupeAt = [kx, ky];
     if (S.loupeOn) drawLoupe();
   }
   $('mapCanvas').addEventListener('mousemove', pointToKnot);
   $('mapCanvas').addEventListener('click', pointToKnot);
+
+  /* Zoom / pan: Fit, 100%, 200%, wheel/pinch zoom, scroll & drag panning. */
+  function setZoom(z) {
+    S.mapZoom = z;
+    ['btnFit', 'btnZoom100', 'btnZoom200'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      const on = (id === 'btnFit' && z === 'fit') ||
+                 (id === 'btnZoom100' && z === 1) ||
+                 (id === 'btnZoom200' && z === 2);
+      el.classList.toggle('active', on);
+    });
+    drawMap();
+  }
+  $('btnFit').addEventListener('click', () => setZoom('fit'));
+  $('btnZoom100').addEventListener('click', () => setZoom(1));
+  $('btnZoom200').addEventListener('click', () => setZoom(2));
+  const scrollBox = $('mapScroll'), mapCv = $('mapCanvas');
+  scrollBox.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return; // plain wheel = natural pan
+    e.preventDefault();
+    const cur = S.mapZoom === 'fit' ? 1 : S.mapZoom;
+    setZoom(Math.round(clamp(cur * (e.deltaY < 0 ? 1.25 : 0.8), 0.25, 6) * 100) / 100);
+  }, { passive: false });
+  let panning = false, panX = 0, panY = 0;
+  const activePointers = new Map();
+  let pinchStart = 0, pinchZoom = 1;
+  mapCv.addEventListener('pointerdown', (e) => {
+    activePointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (activePointers.size === 1) { panning = true; panX = e.clientX; panY = e.clientY; mapCv.style.cursor = 'grabbing'; }
+    if (activePointers.size === 2) {
+      panning = false;
+      const pts = Array.from(activePointers.values());
+      pinchStart = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+      pinchZoom = S.mapZoom === 'fit' ? 1 : S.mapZoom;
+    }
+    if (mapCv.setPointerCapture) { try { mapCv.setPointerCapture(e.pointerId); } catch (_) {} }
+  });
+  mapCv.addEventListener('pointermove', (e) => {
+    if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (activePointers.size === 2 && pinchStart > 0) {
+      const pts = Array.from(activePointers.values());
+      const d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+      setZoom(Math.round(clamp(pinchZoom * (d / pinchStart), 0.25, 6) * 100) / 100);
+      return;
+    }
+    if (!panning) return;
+    scrollBox.scrollLeft -= (e.clientX - panX);
+    scrollBox.scrollTop -= (e.clientY - panY);
+    panX = e.clientX; panY = e.clientY;
+  });
+  const endPointer = (e) => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) pinchStart = 0;
+    if (!activePointers.size) { panning = false; mapCv.style.cursor = 'grab'; }
+  };
+  mapCv.addEventListener('pointerup', endPointer);
+  mapCv.addEventListener('pointercancel', endPointer);
+  mapCv.addEventListener('pointerleave', (e) => { if (!panning) endPointer(e); });
+  window.addEventListener('resize', () => { if (S.map) drawMap(); });
 
   /* ================= toast ================= */
   let toastTimer = null;
