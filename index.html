@@ -71,19 +71,26 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
 @media(max-width:980px){.hero,.gallery,.workflow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero,.gallery,.workflow{grid-template-columns:1fr}.hero h1{font-size:38px}.gcard img{height:240px}}
 </style>
+<link rel="stylesheet" href="luxury-light.css">
+<script>try{if(localStorage.getItem('negaar-theme-home')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body>
-<div class="container">
+<div class="container" id="top">
   <nav>
     <a class="logo" href="/">NEGAAR<span>·AI</span></a>
     <div class="nav-links">
-      <a href="#showcase" data-i18n-l="navShowcase">Showcase</a>
-      <a href="#workflow" data-i18n-l="navWorkflow">How it works</a>
-      <a href="/studio.html" class="btn btn-outline" style="padding:10px 20px;font-size:13px" data-i18n-l="openStudio">Open Studio</a>
+      <a href="#top" class="active" data-i18n-l="navHome">Home</a>
+      <a href="#about" data-i18n-l="navAbout">About</a>
+      <a href="#workflow" data-i18n-l="navFeatures">Features</a>
+      <a href="#showcase" data-i18n-l="navShowcase">Samples</a>
+      <a href="#contact" data-i18n-l="navContact">Contact</a>
+      <a href="/studio.html" class="btn btn-outline" style="padding:9px 18px;font-size:13px" data-i18n-l="openStudio">Open Studio</a>
       <div class="lang-mini" role="group" aria-label="Language">
         <button type="button" id="lEn" class="active">EN</button>
         <button type="button" id="lFa" lang="fa">دری</button>
       </div>
+      <button type="button" id="tTheme" class="theme-btn" aria-label="Toggle theme" data-i18n-l="themeAria">◐</button>
+      <a class="git-link" href="https://github.com/amonter/negaar-v2" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </nav>
 
@@ -98,7 +105,12 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
       </div>
     </div>
     <div class="hero-img">
-      <img src="/assets/gallery-1.jpg" alt="Generated Herati carpet design">
+      <div class="rolled-stage" aria-label="Animated rolled Afghan carpets">
+        <img class="rolled-base" src="/assets/hero-rolled-carpets.jpg" alt="Rolled Afghan carpets">
+        <div class="roll roll-1" aria-hidden="true"></div>
+        <div class="roll roll-2" aria-hidden="true"></div>
+        <div class="roll roll-3" aria-hidden="true"></div>
+      </div>
       <div class="badge"><b data-i18n-l="badgeNum">1 knot</b><span data-i18n-l="badgeTxt">per map cell</span></div>
     </div>
   </section>
@@ -126,7 +138,7 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
       <div class="step"><div class="num">3</div><b data-i18n-l="s3t">Customize</b><p data-i18n-l="s3p">Refine motifs, adjust borders and yarn colors, save colorways and designs.</p></div>
       <div class="step"><div class="num">4</div><b data-i18n-l="s4t">Weaving Map</b><p data-i18n-l="s4p">Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.</p></div>
     </div>
-    <p class="corpus" data-i18n-l="corpus">Reference corpus: 96 documented &amp; archived records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.</p>
+    <p class="corpus" id="about" data-i18n-l="corpus">Reference corpus: 96 documented &amp; archived records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.</p>
   </section>
 
   <section class="section">
@@ -137,13 +149,14 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
     </div>
   </section>
 
-  <footer><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span></footer>
+  <footer id="contact"><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span></footer>
 </div>
 
 <script>
 const LANDING_I18N = {
   en: {
-    navShowcase:'Showcase', navWorkflow:'How it works', openStudio:'Open Studio',
+    navHome:'Home', navAbout:'About', navFeatures:'Features', navShowcase:'Samples', navContact:'Contact',
+    themeAria:'Switch light / dark theme', openStudio:'Open Studio',
     eyebrow:'✦ Afghan Heritage · Carpet Design & Weaving Maps',
     heroTitleHtml:'Every carpet starts with a story. <em>Now design yours.</em>',
     heroP:'Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.',
@@ -164,7 +177,8 @@ const LANDING_I18N = {
     footRight:'Offline design engine · English & Dari'
   },
   fa: {
-    navShowcase:'نمونه‌ها', navWorkflow:'چگونه کار می‌کند', openStudio:'برو به استودیو',
+    navHome:'خانه', navAbout:'درباره', navFeatures:'ویژگی‌ها', navShowcase:'نمونه‌ها', navContact:'تماس',
+    themeAria:'تغییر پوستهٔ روشن / تاریک', openStudio:'برو به استودیو',
     eyebrow:'✦ میراث افغانی · طراحی قالی و نقشهٔ بافت',
     heroTitleHtml:'هر قالی با داستانی آغاز می‌شود. <em>اکنون طرح خود را بسازید.</em>',
     heroP:'قالی افغانی خود را به دری یا انگلیسی توصیف کنید — نقش، رنگ، اندازه و تراکم گره را انتخاب نمایید. نیگار طرح‌های اصل می‌سازد و آن‌ها را به نقشهٔ بافت گره‌به‌گره تبدیل می‌کند.',
@@ -223,5 +237,6 @@ document.getElementById('lEn').addEventListener('click', () => { lang='en'; loca
 document.getElementById('lFa').addEventListener('click', () => { lang='fa'; localStorage.setItem('negaar-lang','fa'); renderLanding(); });
 renderLanding();
 </script>
+<script src="luxury-theme.js"></script>
 </body>
 </html>

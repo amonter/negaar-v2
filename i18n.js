@@ -185,6 +185,9 @@ window.I18N = {
     estWool: "Wool",
     estSilk: "Silk",
     estWoolSilk: "Wool + Silk",
+    close: "Close",
+    apiConnected: "API connected",
+    offlineEngine: "Offline engine",
     year: "2025",
   },
   fa: {
@@ -371,6 +374,9 @@ window.I18N = {
     estWool: "پشم",
     estSilk: "ابریشم",
     estWoolSilk: "پشم و ابریشم",
+    close: "بستن",
+    apiConnected: "API متصل است",
+    offlineEngine: "انجن آفلاین",
     year: "۱۴۰۴",
   },
 };
