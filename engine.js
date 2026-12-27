@@ -213,15 +213,18 @@ function buildPalette(kind, desc, rng) {
    plan, never a verified weaving specification. densityKpsi == null keeps
    the exact legacy behavior (complexity-driven, legacy-reported kpsi). */
 function weavePlan(sizeCm, complexity, rng, densityKpsi) {
+  /* Exact physical knot resolution: 1 matrix cell = 1 knot.
+     No 180-knot cap — dimensions × planned density determine the true matrix.
+     Upper bound 1200 knots/axis protects browser memory at extreme sizes. */
   if (densityKpsi == null) {
     const kpsi = 25 + 95 * complexity;               // knots per inch²
-    const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(kpsi)), 16, 176);
-    const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(kpsi)), 16, 176);
+    const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(kpsi)), 16, 1200);
+    const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(kpsi)), 16, 1200);
     return { W, H, kpsi: Math.round(kpsi) };
   }
-  const k = clamp(+densityKpsi || 25, 10, 100);      // sane planned density
-  const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(k)), 16, 176);
-  const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(k)), 16, 176);
+  const k = clamp(+densityKpsi || 25, 10, 400);      // planned kpsi (10..400)
+  const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(k)), 16, 1200);
+  const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(k)), 16, 1200);
   /* true density implied by the final knot count: knots / (w_cm × h_cm in in²) */
   const wIn = sizeCm[0] / 2.54, hIn = sizeCm[1] / 2.54;
   const kpsiTrue = (wIn > 0 && hIn > 0)

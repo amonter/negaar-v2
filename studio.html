@@ -378,10 +378,21 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
               <h2 id="mapTitle">—</h2>
               <p id="mapSub" class="muted"></p>
             </div>
-            <button type="button" id="btnBack" class="btn2" data-i18n="back">← Back to designs</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="btnTextile" class="btn2" data-i18n="textileOn">Textile preview</button>
+              <button type="button" id="btnLoupe" class="btn2" data-i18n="loupe">1:1 Loupe</button>
+              <button type="button" id="btnBack" class="btn2" data-i18n="back">← Back to designs</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-bottom:14px">
+            <canvas id="previewCardCanvas" style="max-width:100%;max-height:320px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></canvas>
           </div>
           <div class="map-canvas-wrap">
             <canvas id="mapCanvas"></canvas>
+          </div>
+          <div id="loupeWrap" hidden style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0E1727;border:1px solid var(--line);border-radius:12px;padding:12px">
+            <canvas id="loupeCanvas" style="background:#fff;border-radius:6px;cursor:crosshair"></canvas>
+            <div style="font-size:12px;color:var(--text-dim)"><b id="loupeInfo" style="color:var(--gold);display:block;margin-bottom:6px"></b><span data-i18n="loupeHint">Hover or tap the map to inspect exact individual knots at 1:1.</span></div>
           </div>
           <p class="hint center" data-i18n="mapHint">Each cell = one knot. Numbers every 10 knots help counting.</p>
         </div>

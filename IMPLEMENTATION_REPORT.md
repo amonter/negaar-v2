@@ -1,6 +1,17 @@
 # NEGAAR Carpet AI — Implementation Report (MVP)
 Date: 2026-12-27 · Source of truth: `github.com/amonter/negaar-v2` · Live: `https://negaar-v2.vercel.app`
 
+## P0 Upgrade — Core Weaver & Visual Upgrades (completed & verified)
+1. **Upgraded procedural engine & textile renderer** (`patterns.js`, `engine.js`, `render.js`):
+   - Authentic multi-layered geometry: detailed Herati (Mahi-to-hos) rosette/fish/leaf clusters, Turkmen/Bokhara subdivided octagonal guls, Baluchi hooked diamonds + Mihrab prayer arch (new `baluchi` style), Filpai stepped elephant-foot medallions, multi-band guard borders (hashieh + zanjireh + corner solutions).
+   - Woven textile rendering: per-knot wool bevels and deterministic fiber grain, natural pile sheen, selvedges (`shirazeh`) and top/bottom cotton/wool fringes in preview mode; toggleable to flat weaving-grid mode.
+   - Palette strictly derived from the natural vegetable dye catalog.
+2. **Exact 1-cell-per-knot full-resolution weaving map** (`studio.html`, `engine.js`, `render.js`, `app.js`):
+   - Removed 180×180 downsampling cap; master knot matrix is now exact (dimensions × planned kpsi, up to 1200/axis). Verified at 300×400 cm / 80 kpsi → **1056×1200 knots**.
+   - Fast bounded canvas preview for smooth interaction; full-resolution PNG export with crisp 10×10 guides, row/column numbers, and color legend; chunked exact CSV export (256 rows/yield).
+   - Added **1:1 Loupe / Zoom Inspection** mode to inspect exact individual knots on hover/tap.
+   - Verified: exact PNG `5318×6108` with legend, exact CSV `1200` data rows, 0 console errors, EN + Dari RTL labels.
+
 ## 1. Data foundation (Phase 1)
 - Recovered the second image archive (50 files) from the author's public Google Drive link embedded in `Downloads/neegar_carpet/نگااار - Google Drive`.
 - `ai/data/ingest.py`: uses v5 JSON as immutable single source of truth; extracts 10 PDF-labeled 2×2 sheets + collision-optimized assignment of 4 `BATCH_NEW` sheets; splits all 14 into **56 verified tiles**; ingests 44 unlabeled archive images with pixel-based metadata inference; removes 4 exact/perceptual duplicates; stratified 75/15/10 split for newly ingested records while preserving v5 splits.
