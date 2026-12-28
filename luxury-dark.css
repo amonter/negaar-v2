@@ -53,12 +53,13 @@ html[data-theme="light"] .lang-btn.active{background:linear-gradient(135deg,#C59
   border-bottom:1px solid rgba(216,168,90,.22);
 }
 .brand::before{
-  content:""; width:48px; height:48px; display:block;
-  background:linear-gradient(135deg,var(--d-gold),var(--d-burgundy));
-  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 22%,78% 50%,50% 78%,22% 50%,50% 22%);
-  filter:drop-shadow(0 6px 12px rgba(216,168,90,.28));
+  content:""; width:52px; height:52px; display:block;
+  background:url('/assets/negaar-medallion.svg') center/contain no-repeat;
+  filter:drop-shadow(0 6px 14px rgba(212,154,58,.32));
 }
-.brand span{color:var(--d-ivory);font-family:'Inter','Vazirmatn',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.brand span{color:#D49A3A;font-family:'Inter','Vazirmatn',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+html[data-theme="light"] .brand{color:#7A1F2B}
+html[data-theme="light"] .brand span{color:#D49A3A}
 .nav{gap:7px;font-size:14px}
 .nav a{border-radius:12px;padding:12px 15px;border:1px solid transparent;letter-spacing:.01em}
 .nav a:hover{background:rgba(216,168,90,.08);border-color:rgba(216,168,90,.25)}

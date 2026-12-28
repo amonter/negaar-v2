@@ -77,7 +77,7 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
 <body>
 <div class="container" id="top">
   <nav>
-    <a class="logo" href="/">NEGAAR<span>·AI</span></a>
+    <a class="logo" href="/">NEGAAR<span>Carpet AI</span></a>
     <div class="nav-links">
       <a href="#top" class="active" data-i18n-l="navHome">Home</a>
       <a href="#about" data-i18n-l="navAbout">About</a>
@@ -149,7 +149,20 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
     </div>
   </section>
 
-  <footer id="contact"><span>© 2026 NEGAAR Carpet AI — V2 Studio</span><span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span></footer>
+  <section class="heritage-monument" aria-label="Darul Aman Palace, Kabul">
+    <img src="/assets/sidebar-heritage.jpg" alt="Darul Aman Palace with mountain peaks and water reflection">
+    <div class="heritage-caption">
+      <span class="diamond-divider" aria-hidden="true">◆</span>
+      <span data-i18n-l="heritageCaption">Afghan Heritage · Powered by AI</span>
+      <span class="diamond-divider" aria-hidden="true">◆</span>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-brand"><a class="logo" href="/">NEGAAR<span>Carpet AI</span></a></div>
+    <span>© 2026 NEGAAR Carpet AI — V2 Studio</span>
+    <span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span>
+  </footer>
 </div>
 
 <script>
@@ -174,6 +187,7 @@ const LANDING_I18N = {
     s4t:'Weaving Map', s4p:'Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.',
     corpus:'Reference corpus: 96 documented & archived records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.',
     bandTitle:'Crafted for Afghan weavers, designers & workshops.', bandP:'Turn an idea into a precise, countable plan — with no account or upload required.',
+    heritageCaption:'Afghan Heritage · Powered by AI',
     footRight:'Offline design engine · English & Dari'
   },
   fa: {
@@ -196,6 +210,7 @@ const LANDING_I18N = {
     s4t:'نقشهٔ بافت', s4p:'خروجی دقیق PNG یا CSV با یک گره در هر خانه بگیرید و هزینهٔ تولید را برآورد کنید.',
     corpus:'مجموعهٔ مرجع: ۹۶ رکورد مستند و آرشیوشده (۵۶ تصویر برچسب‌خوردهٔ v5 + ۴۰ تصویر آرشیوی). اطلاعات منطقه و نقش تنها از منابع مستند گرفته می‌شود — نیگار ادعای تشخیص خودکار منطقه از روی پیکسل‌ها را ندارد.',
     bandTitle:'ساخته‌شده برای بافندگان، طراحان و کارگاه‌های افغانی.', bandP:'ایده را به یک نقشهٔ دقیق و قابل‌شماردن تبدیل کنید — بی‌نیاز از حساب یا بارگذاری.',
+    heritageCaption:'میراث افغانی · قدرت‌یافته با هوش مصنوعی',
     footRight:'انجن طراحی آفلاین · انگلیسی و دری'
   }
 };

@@ -15,4 +15,34 @@
     else document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem(key, next); } catch (e) {}
   });
+
+  /* Visual-only pointer-reactive spotlight + subtle 3D tilt on showcase cards */
+  const gallery = document.querySelector('.gallery');
+  if (gallery && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let raf = 0, active = null, px = 0, py = 0;
+    const apply = () => {
+      raf = 0;
+      if (!active) return;
+      const r = active.getBoundingClientRect();
+      const x = Math.max(0, Math.min(r.width, px - r.left));
+      const y = Math.max(0, Math.min(r.height, py - r.top));
+      active.style.setProperty('--mouse-x', x + 'px');
+      active.style.setProperty('--mouse-y', y + 'px');
+      active.style.setProperty('--tilt-y', (((x / r.width) - 0.5) * 4).toFixed(2) + 'deg');
+      active.style.setProperty('--tilt-x', (((0.5 - y / r.height)) * 4).toFixed(2) + 'deg');
+    };
+    gallery.addEventListener('pointermove', (e) => {
+      active = e.target.closest('.gcard');
+      if (!active) return;
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    gallery.addEventListener('pointerleave', () => {
+      active = null;
+      gallery.querySelectorAll('.gcard').forEach((c) => {
+        c.style.removeProperty('--tilt-x');
+        c.style.removeProperty('--tilt-y');
+      });
+    }, { passive: true });
+  }
 })();
