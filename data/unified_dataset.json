@@ -177,7 +177,10 @@
           "ivory"
         ],
         "caption_en": "Authentic Chechak hand-knotted carpet from Balkh featuring dense geometric star-blossom lattice in madder red, midnight navy, and turquoise."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_01",
@@ -352,7 +355,10 @@
           "navy_blue"
         ],
         "caption_en": "Renowned Khal Mohammadi carpet woven in lustrous deep oxblood and wine-burgundy vegetable dyes with bold elephant-foot guls."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "TRK_01",
@@ -529,7 +535,10 @@
           "burnt_orange"
         ],
         "caption_en": "Classic Afghan Turkmen Tekke-Bokhara carpet with crisp vertical rows of quartered octagonal guls and elem end-panels."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MAU_01",
@@ -706,7 +715,10 @@
           "gold"
         ],
         "caption_en": "High-density fine Afghan Mauri carpet woven with silky Ghazni wool featuring an intricate Jaldar diamond lattice."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "WAR_01",
@@ -887,7 +899,10 @@
           "ochre"
         ],
         "caption_en": "Authentic Afghan war and peace pictorial rug combining traditional Balochi borders with woven motifs of helicopters, doves, and world map outlines."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_01",
@@ -1064,7 +1079,10 @@
           "forest_green"
         ],
         "caption_en": "Hand-knotted Afghan Kazak carpet featuring bold geometric medallions with a rich stone-washed antique patina."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_02",
@@ -1241,7 +1259,10 @@
           "cream"
         ],
         "caption_en": "Traditional Kunduz hand-knotted pile carpet with thick Ghazni wool pile, bold geometric palmettes, and tribal borders."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "TRK_02",
@@ -1418,7 +1439,10 @@
           "ivory"
         ],
         "caption_en": "Finely woven Afghan Salor-style Turkmen rug featuring radiant rose-shaped guls and secondary star motifs."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KND_01",
@@ -1595,7 +1619,10 @@
           "saffron_yellow"
         ],
         "caption_en": "Traditional Kandahari carpet featuring bold Gol-Chaharqad geometric squares woven in thick, durable southern wool."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "NUR_01",
@@ -1772,7 +1799,10 @@
           "ochre"
         ],
         "caption_en": "Authentic Nuristani reversible flat-weave kilim echoing traditional Nuristani architectural woodcarving geometric sun-wheels."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "BDK_01",
@@ -1949,7 +1979,10 @@
           "saffron_gold"
         ],
         "caption_en": "Authentic Badakhshan Pamir highland kilim woven with mountain wool in deep lapis indigo and ruby red serrated diamond medallions."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "SLK_01",
@@ -2126,7 +2159,10 @@
           "gold"
         ],
         "caption_en": "Masterpiece 100% pure silk carpet from Mazar-i-Sharif featuring ultra-fine Bokhara guls with luminous iridescent silk sheen."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "QSS_01",
@@ -2303,7 +2339,10 @@
           "ochre"
         ],
         "caption_en": "Authentic Qarqin and Khamyab carpet from Jowzjan featuring distinctive elongated Turkmen octagonal guls on a deep madder red field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "QSS_03",
@@ -2482,7 +2521,10 @@
           "forest_green"
         ],
         "caption_en": "Intricate Maimana Soumak (Varni) flat-weave rug with raised weft-wrapped relief S-motifs and geometric animal figures."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "QSS_04",
@@ -2659,7 +2701,10 @@
           "gold"
         ],
         "caption_en": "Traditional Samangan Suzani-embroidered kilim featuring vibrant floral and pomegranate chain-stitch embroidery medallions."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "BDK_03",
@@ -2838,7 +2883,10 @@
           "ivory"
         ],
         "caption_en": "Hand-woven kilim from Andarab valley showcasing vibrant multicolor stepped geometric bands and mountain ram's horn symbols."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HRT_03",
@@ -3017,7 +3065,10 @@
           "turquoise"
         ],
         "caption_en": "Classic Herat Lachak-Toranj carpet featuring a scalloped central medallion and four matching corner spandrels on a madder red field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_07",
@@ -3194,7 +3245,10 @@
           "ivory"
         ],
         "caption_en": "Northern Afghan geometric Lachak-Toranj rug with a stepped octagonal medallion and triangular corner spandrels."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_01",
@@ -3371,7 +3425,10 @@
           "soft_terracotta"
         ],
         "caption_en": "Vegetable-dyed Afghan Chobi Lachak-Toranj carpet with a delicate floral medallion and corner spandrels on an ivory ground."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HRT_06",
@@ -3548,7 +3605,10 @@
           "golden_ochre"
         ],
         "caption_en": "Dark-navy ground Afghan Ghazni-wool Lachak-Toranj carpet with turquoise, crimson, and golden-ochre medallion detailing."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_04",
@@ -3725,7 +3785,10 @@
           "antique_gold"
         ],
         "caption_en": "Modern Afghan floral carpet with oversized painterly blossoms and vines in sage green and dusty rose on an oatmeal ground."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_07",
@@ -3902,7 +3965,10 @@
           "mustard_ochre"
         ],
         "caption_en": "Contemporary Afghan rug featuring an asymmetrical cascading arrangement of stylized pomegranates and blossoms on charcoal slate."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_08",
@@ -4079,7 +4145,10 @@
           "espresso_brown"
         ],
         "caption_en": "Minimalist modern Afghan carpet with embossed-relief botanical leaves and blossoms in monochrome earth tones."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_07",
@@ -4256,7 +4325,10 @@
           "eucalyptus_green"
         ],
         "caption_en": "Contemporary Afghan floral-medallion rug blending blush pink, midnight indigo, and saffron with subtle abrash texture."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_05",
@@ -4433,7 +4505,10 @@
           "charcoal"
         ],
         "caption_en": "Bamian misty-landscape modern carpet featuring layered mountain silhouettes and delicate geometric accents in foggy silver-gray."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_06",
@@ -4610,7 +4685,10 @@
           "sandstone"
         ],
         "caption_en": "Band-e Amir inspired Bamian rug blending misty turquoise and mineral teal washes with traditional Hazaragi geometric borders."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_07",
@@ -4787,7 +4865,10 @@
           "muted_sage"
         ],
         "caption_en": "Atmospheric fog-toned Bamian carpet with traditional Hazaragi motifs emerging softly through a pearl-gray misty veil."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_08",
@@ -4964,7 +5045,10 @@
           "soft_ochre"
         ],
         "caption_en": "Minimalist modern Bamian highland carpet featuring clean architectural bands and misty gradients in snow white and yak brown."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_02",
@@ -5141,7 +5225,10 @@
           "ivory"
         ],
         "caption_en": "Northern Afghan carpet showcasing octagonal elephant-foot guls paired with stepped geometric diamonds on a madder red field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_03",
@@ -5318,7 +5405,10 @@
           "undyed_cream"
         ],
         "caption_en": "Hazaragi geometric rug featuring prominent stepped diamonds nested inside elephant-foot frames in terracotta and midnight blue."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_05",
@@ -5495,7 +5585,10 @@
           "oatmeal"
         ],
         "caption_en": "Antique-wash Afghan carpet with oversized stepped diamond and elephant-foot motifs in muted vegetable dyes."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_05",
@@ -5674,7 +5767,10 @@
           "ivory"
         ],
         "caption_en": "Dark-ground Afghan carpet featuring crimson and burnt orange stepped diamonds and elephant-foot motifs with kilim end skirts."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_03",
@@ -5851,7 +5947,10 @@
           "ivory"
         ],
         "caption_en": "Maimana Afghan carpet featuring twin columns of large octagonal elephant-foot guls filled with stepped diamonds."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_04",
@@ -6028,7 +6127,10 @@
           "natural_cream"
         ],
         "caption_en": "Hazaragi geometric carpet with a central medallion of nested stepped diamonds surrounded by elephant-foot guls."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "KHM_06",
@@ -6205,7 +6307,10 @@
           "alabaster"
         ],
         "caption_en": "Contemporary Afghan Ghazni-wool rug with oversized stepped-diamond and elephant-foot motifs in deep teal and terracotta."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "TRK_03",
@@ -6382,7 +6487,10 @@
           "ivory"
         ],
         "caption_en": "Turkmen-Afghan Beshir carpet with an all-over lattice of stepped diamonds and bold elephant-foot medallions."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HRT_04",
@@ -6559,7 +6667,10 @@
           "saffron_gold"
         ],
         "caption_en": "Classic Herat carpet with Shah Abbasi floral medallions arranged in rhythmic diagonal rows across a midnight-indigo field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHK_07",
@@ -6736,7 +6847,10 @@
           "cream"
         ],
         "caption_en": "Northern Afghan carpet with stylized geometric floral medallions aligned in diagonal lattice rows on a crimson ground."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_03",
@@ -6913,7 +7027,10 @@
           "antique_gold"
         ],
         "caption_en": "Afghan Chobi carpet featuring botanical flower medallions repeating in diagonal rows across an undyed ivory field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_09",
@@ -7090,7 +7207,10 @@
           "alabaster"
         ],
         "caption_en": "Modern-traditional Afghan rug with oversized floral medallions arranged in bold diagonal rows in deep teal and brushed gold."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_01",
@@ -7269,7 +7389,10 @@
           "saffron_gold"
         ],
         "caption_en": "Classic Hazaragi striped kilim featuring alternating bands of madder red, indigo, turquoise, and saffron separated by tribal motifs."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "QSS_06",
@@ -7446,7 +7569,10 @@
           "ivory"
         ],
         "caption_en": "Northern Afghan Maimana striped kilim in vegetable-dyed terracotta, walnut brown, and forest green with soumak geometric borders."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HZR_02",
@@ -7623,7 +7749,10 @@
           "espresso_brown"
         ],
         "caption_en": "Natural undyed wool Afghan striped kilim showcasing organic earthy stripes in cream, oatmeal, and espresso brown."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "BLC_01",
@@ -7800,7 +7929,10 @@
           "golden_ochre"
         ],
         "caption_en": "Balochi and Western Afghan striped kilim combining burgundy, burnt orange, and midnight blue bands with arrow and star motifs."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_10",
@@ -7977,7 +8109,10 @@
           "charcoal"
         ],
         "caption_en": "Painterly abstract Ghazni-wool rug with sweeping brush-stroke forms in mineral teal, saffron gold, and alabaster."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_11",
@@ -8154,7 +8289,10 @@
           "ivory"
         ],
         "caption_en": "Architectural modern abstract Afghan carpet featuring overlapping geometric blocks and subtle erased tribal diamond echoes."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_05",
@@ -8331,7 +8469,10 @@
           "slate"
         ],
         "caption_en": "Minimalist high-low carved-pile abstract Afghan rug with organic wave relief in monochrome cream and pearl gray."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_12",
@@ -8508,7 +8649,10 @@
           "ochre"
         ],
         "caption_en": "Artistic abstract Afghan carpet with fluid marbling in botanical pomegranate crimson, midnight indigo, and eucalyptus green."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_03",
@@ -8685,7 +8829,10 @@
           "saffron_gold"
         ],
         "caption_en": "Modern abstract Afghan carpet inspired by Badakhshan lapis lazuli and Herat gold leaf with deconstructed tribal gul fragments."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_04",
@@ -8862,7 +9009,10 @@
           "warm_cream"
         ],
         "caption_en": "Contemporary Afghan rug blending abstract color-blocking in madder red and cream with ghostly Herati boteh and calligraphic strokes."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "BLC_06",
@@ -9039,7 +9189,10 @@
           "slate_gray"
         ],
         "caption_en": "Modern-abstract Bamian and Ghazni wool carpet combining undyed yak-brown bands with scattered tribal diamonds and Balochi stripes."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_13",
@@ -9216,7 +9369,10 @@
           "ivory"
         ],
         "caption_en": "Expressive contemporary Afghan fine-art rug uniting fluid indigo and emerald dye washes with geometric shards of elephant-foot medallions."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "HRT_05",
@@ -9393,7 +9549,10 @@
           "saffron_gold"
         ],
         "caption_en": "Classic Herat-style Afghan carpet with finely detailed boteh (paisley) motifs scattered rhythmically across a midnight-indigo field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "CHB_02",
@@ -9570,7 +9729,10 @@
           "antique_gold"
         ],
         "caption_en": "Afghan Chobi vegetable-dyed carpet featuring graceful botanical boteh motifs dispersed across a warm undyed ivory ground."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "BLC_07",
@@ -9747,7 +9909,10 @@
           "cream"
         ],
         "caption_en": "Pomegranate-crimson ground Afghan carpet showcasing stylized geometric-tribal boteh (Miri) motifs in staggered rows."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "MOD_06",
@@ -9924,7 +10089,10 @@
           "burnt_rust"
         ],
         "caption_en": "Modern-traditional Afghan Ghazni-wool rug featuring oversized artistic boteh motifs scattered organically on a slate-teal field."
-      }
+      },
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "AI-generated 2x2 sheet tile from the author's v5 dataset (14 sheets x 4 tiles); style/region labels are author-provided, not verified against museum or archival sources."
     },
     {
       "record_id": "ARC_20250715_171027",
@@ -10082,7 +10250,10 @@
           "contrast": 14.71
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_20250715_171034",
@@ -10242,7 +10413,10 @@
           "contrast": 28.29
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_20250715_171040",
@@ -10400,7 +10574,10 @@
           "contrast": 4.73
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_20250715_171204-500x500",
@@ -10559,7 +10736,10 @@
           "contrast": 96.69
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_588704__1",
@@ -10719,7 +10899,10 @@
           "contrast": 21.89
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_62860251__1",
@@ -10878,7 +11061,10 @@
           "contrast": 13.73
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_94249703__1",
@@ -11038,7 +11224,10 @@
           "contrast": 28.89
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_952-2-1000x1000-1",
@@ -11198,7 +11387,10 @@
           "contrast": 73.69
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_Afghan-handwoven-carpet-size-170-x-240-t",
@@ -11358,7 +11550,10 @@
           "contrast": 43.67
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_Arias-5562-min-500x500",
@@ -11518,7 +11713,10 @@
           "contrast": 117.48
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_Arias-5567-min",
@@ -11678,7 +11876,10 @@
           "contrast": 4.67
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_Arias-5569-min",
@@ -11838,7 +12039,10 @@
           "contrast": 53.37
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_D02225A-500x500",
@@ -11998,7 +12202,10 @@
           "contrast": 137.59
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_D02230A",
@@ -12158,7 +12365,10 @@
           "contrast": 68.07
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_0888",
@@ -12318,7 +12528,10 @@
           "contrast": 102.82
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_0889",
@@ -12478,7 +12691,10 @@
           "contrast": 2.53
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_0890",
@@ -12638,7 +12854,10 @@
           "contrast": 7.36
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_0897",
@@ -12798,7 +13017,10 @@
           "contrast": 28.75
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_1581",
@@ -12958,7 +13180,10 @@
           "contrast": 20.46
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_1582",
@@ -13118,7 +13343,10 @@
           "contrast": 13.4
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_IMG_1583",
@@ -13278,7 +13506,10 @@
           "contrast": 6.71
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_000000001d9492108c90e79d3c3f8eee",
@@ -13438,7 +13669,10 @@
           "contrast": 10.98
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000257491f4857f9b599fa0979d",
@@ -13598,7 +13832,10 @@
           "contrast": 7.25
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_0000000070dc91f4a758a8424ed03901",
@@ -13758,7 +13995,10 @@
           "contrast": 9.1
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000b52491f4acec2f73fbb686fd",
@@ -13918,7 +14158,10 @@
           "contrast": 15.29
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000c1a091f487b48820f757ad39",
@@ -14077,7 +14320,10 @@
           "contrast": 13.25
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000cf9491f4a407bddab4ed8f58",
@@ -14237,7 +14483,10 @@
           "contrast": 17.02
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000d04c91f48371b841afec464d",
@@ -14396,7 +14645,10 @@
           "contrast": 18.08
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_file_00000000de6c91f4ba2592bf46f6ee14",
@@ -14556,7 +14808,10 @@
           "contrast": 13.01
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_218ab4a7",
@@ -14716,7 +14971,10 @@
           "contrast": 12.61
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_66525302",
@@ -14876,7 +15134,10 @@
           "contrast": 34.42
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_763b842f",
@@ -15036,7 +15297,10 @@
           "contrast": 37.4
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_7ffeafae",
@@ -15196,7 +15460,10 @@
           "contrast": 6.84
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_a3d8b46c",
@@ -15356,7 +15623,10 @@
           "contrast": 16.92
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_a65c060f",
@@ -15516,7 +15786,10 @@
           "contrast": 38.43
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_af1429b3",
@@ -15676,7 +15949,10 @@
           "contrast": 33.9
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_bade85b4",
@@ -15836,7 +16112,10 @@
           "contrast": 28.51
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_c5341d56",
@@ -15996,7 +16275,10 @@
           "contrast": 32.18
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_cf13f7f6__1",
@@ -16156,7 +16438,10 @@
           "contrast": 54.25
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     },
     {
       "record_id": "ARC_image_ee18cbff",
@@ -16316,7 +16601,10 @@
           "contrast": 3.52
         }
       },
-      "v5": null
+      "v5": null,
+      "record_type": "synthetic_reference",
+      "is_synthetic": true,
+      "provenance_note": "Image from the author's Google Drive archive with no verified museum/archival source URL; flagged so it is not misrepresented as a documented historical artifact."
     }
   ]
 }

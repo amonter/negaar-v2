@@ -6,7 +6,10 @@
     "zero_fabrication": true,
     "unverified_fields_set_to_null": true,
     "source_url_requirement": "direct HTTP 200 URL to an authoritative archive or documented publication whose content supports the record",
-    "origin_classification_values": ["indigenous_afghan", "commercial_adaptation"],
+    "origin_classification_values": [
+      "indigenous_afghan",
+      "commercial_adaptation"
+    ],
     "note": "Fields not explicitly supported by the cited source are null. typical_kpsi is null because cited sources report measured values for individual objects rather than style-wide typical densities."
   },
   "records": [
@@ -21,10 +24,16 @@
       "knot_type": "symmetric",
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["diamond", "four curling sickle leaves", "Herati trellis"],
+      "core_motifs": [
+        "diamond",
+        "four curling sickle leaves",
+        "Herati trellis"
+      ],
       "cultural_context": "V&A object O67139 (Kurdistan, Iran, 1870–1875) describes the 'Mahi' or 'Herati' pattern as a diamond and four curling leaves, with a measured example of 150 knots per square inch (2,450 per sq. dm) and a symmetrical knot tied around two warps; the V&A notes it is one of the most popular carpet patterns with many variations. Cross-border pattern tradition, not exclusive to Afghanistan.",
       "source_url": "https://collections.vam.ac.uk/item/O67139/carpet-unknown/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "khal_mohammadi",
@@ -36,11 +45,16 @@
       "weave_type": null,
       "knot_type": null,
       "typical_kpsi": null,
-      "traditional_dyes": ["vegetable dyes", "natural indigo"],
+      "traditional_dyes": [
+        "vegetable dyes",
+        "natural indigo"
+      ],
       "core_motifs": null,
       "cultural_context": "Manufacturer's documented history: the founder entered wool dyeing in Andkhoy in 1963; production later continued in Kunduz, Mazar-i-Sharif and Aqchah in northern Afghanistan. Patterns drew on ancient Turkmen carpets; dyes included vegetables and natural indigo prepared traditionally.",
       "source_url": "https://khalmohammadi.com/khal-mohammadi",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "bokhara_tekke",
@@ -52,11 +66,17 @@
       "weave_type": "pile",
       "knot_type": null,
       "typical_kpsi": null,
-      "traditional_dyes": ["vegetable dyes"],
-      "core_motifs": ["gul"],
+      "traditional_dyes": [
+        "vegetable dyes"
+      ],
+      "core_motifs": [
+        "gul"
+      ],
       "cultural_context": "Penn Museum (Spooner, 1973) documents Afghan carpets woven mainly by Turkmen and Baluch on horizontal looms with wool warp, weft and pile, dyed with locally produced vegetable dyes; notes Tekke groups among those carrying out vegetable dyeing and refers to Bokhara and gul motifs. Turkmen-origin tradition, not indigenous Afghan in origin.",
       "source_url": "https://www.penn.museum/sites/expedition/afghan-carpets/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "mauri",
@@ -68,11 +88,17 @@
       "weave_type": "pile",
       "knot_type": null,
       "typical_kpsi": null,
-      "traditional_dyes": ["vegetable dyes"],
-      "core_motifs": ["gul"],
+      "traditional_dyes": [
+        "vegetable dyes"
+      ],
+      "core_motifs": [
+        "gul"
+      ],
       "cultural_context": "Penn Museum (Spooner, 1973) notes that some Turkmen groups of Tekke origin in the Herat region carry out vegetable dyeing and that Mauri is among the named Afghan carpet types; it also discusses Persian-derived centre pieces combined with Turkmen borders. Cross-border Turkmen-derived tradition.",
       "source_url": "https://www.penn.museum/sites/expedition/afghan-carpets/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "balochi_pile",
@@ -85,10 +111,17 @@
       "knot_type": "asymmetric",
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["octagons", "rosettes", "hooked lozenge", "pseudo-reciprocal running dog"],
+      "core_motifs": [
+        "octagons",
+        "rosettes",
+        "hooked lozenge",
+        "pseudo-reciprocal running dog"
+      ],
       "cultural_context": "V&A object T.335-1982 (O76585), attributed to Baluch, south Iran or Afghanistan, 1900–1930: wool knotted pile on wool foundation, asymmetrical knot open to the left, measured 144 knots per square inch (2,068 per sq. dm); dark blue field with alternating rosettes and purple octagons, hooked-lozenge main border and pseudo-reciprocal running-dog outer border. Baluch tribal tradition spans Iran, Afghanistan and Pakistan.",
       "source_url": "https://collections.vam.ac.uk/item/O76585/carpet-unknown/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "balochi_flatweave",
@@ -101,10 +134,15 @@
       "knot_type": null,
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["alternating patterned bands", "octagons"],
+      "core_motifs": [
+        "alternating patterned bands",
+        "octagons"
+      ],
       "cultural_context": "V&A object T.600-1999 (O20203), Baluch flatweave carpet, 1880–1900, wool weft-faced plainweave with weft float patterning; V&A notes Baluch nomadic territory including the Afghan province Chakhansur (Nimroz) and Iranian Sistan, and that this piece is thought to have been made in Sistan.",
       "source_url": "https://collections.vam.ac.uk/item/O20203/baluch-carpet-unknown/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "hazaragi_flatweave",
@@ -120,7 +158,9 @@
       "core_motifs": null,
       "cultural_context": "British Museum scientific study (Tamburini, Dyer & Meek, Heritage 2026, 9(2):81) states that flatweave rugs in Afghanistan were also made by groups such as the Hazara, Uzbek and Kyrgyz, alongside knotted pile rugs made by Turkmen and Baluch.",
       "source_url": "https://www.mdpi.com/2571-9408/9/2/81",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "chobi",
@@ -132,11 +172,15 @@
       "weave_type": null,
       "knot_type": null,
       "typical_kpsi": null,
-      "traditional_dyes": ["natural dyes from different types of wood"],
+      "traditional_dyes": [
+        "natural dyes from different types of wood"
+      ],
       "core_motifs": null,
       "cultural_context": "RFE/RL (2006) reports that among Turkmen communities in Afghanistan and Pakistan a new high-quality natural-dye carpet called 'chobi' was designed in Pakistan, using natural dyes from different types of wood, described as an innovation alongside the Afghan-Turkmen Khal Mohammadi style. Developed across the border region rather than solely inside Afghanistan.",
       "source_url": "https://www.rferl.org/a/1071064.html",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "bamyan",
@@ -152,7 +196,9 @@
       "core_motifs": null,
       "cultural_context": "ADB Rural Business Support Project (JFPR 9100-AFG), Roots of Peace Prefeasibility Study of Bamyan Carpet Value Chain (2008): although Bamyan does not have as long a history of carpet weaving as other Afghan provinces, approximately 4,000 households in Bamyan province were involved in weaving; much output was sent to Pakistan for finishing and re-export.",
       "source_url": "https://docslib.org/doc/9782677/prefeas-bamyan-carpe-589a3d",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "daulatabad",
@@ -168,7 +214,9 @@
       "core_motifs": null,
       "cultural_context": "Export Promotion Agency of Afghanistan (Ministry of Commerce and Industries) lists Daulatabad as a famous rug centre just north of Maimana, and mentions Mauri and Qizil Ayak tribal Turkoman rugs and Maimana kilims in the same account.",
       "source_url": "https://nhabibyar.wixsite.com/epaa/firm",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "maimana",
@@ -184,7 +232,9 @@
       "core_motifs": null,
       "cultural_context": "Export Promotion Agency of Afghanistan (Ministry of Commerce and Industries) describes Maimana rug production, neighbouring Daulatabad, tribal Turkoman rugs (Mauri, Qizil Ayak), namad felt rugs made by specialists in Wenchalat across the river, and Uzbak Gilim flatweaves.",
       "source_url": "https://nhabibyar.wixsite.com/epaa/firm",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "qizil_ayak",
@@ -200,7 +250,9 @@
       "core_motifs": null,
       "cultural_context": "Export Promotion Agency of Afghanistan (Ministry of Commerce and Industries) lists Qizil Ayak among the tribal Turkoman rugs available alongside Mauri in Maimana-area trade. Turkoman tribal origin.",
       "source_url": "https://nhabibyar.wixsite.com/epaa/firm",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "kandahar_production",
@@ -216,7 +268,9 @@
       "core_motifs": null,
       "cultural_context": "World Bank Group MIGA (Afghan carpets—a world-famous trade, heritage and art) identifies Kandahar as one of five key cities around which Afghan carpet trade and production are centred (with Mazar-e-Sharif, Kunduz, Kabul and Herat); designs are often of ethnic or regional origin. No distinct 'Kandahari' motif grammar is asserted here.",
       "source_url": "https://www.miga.org/sites/default/files/archive/Documents/carpet.pdf",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "war_rugs",
@@ -229,10 +283,15 @@
       "knot_type": null,
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["Soviet jets", "BTR-70 armoured personnel carriers"],
+      "core_motifs": [
+        "Soviet jets",
+        "BTR-70 armoured personnel carriers"
+      ],
       "cultural_context": "V&A object ME.23-2015 (O1317108), the first Afghan war rug acquired by the V&A: dating from the Russian occupation of Afghanistan (1979–89), motifs believed to represent Soviet jets and BTR-70 armoured personnel carriers on a red ground, measuring 203 × 109 cm. British Museum scientific study (Heritage 2026) documents first-generation war rugs (1979–1989) and later generations.",
       "source_url": "https://collections.vam.ac.uk/item/O1317108/carpet/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "turkmen_gul_afghan",
@@ -245,10 +304,17 @@
       "knot_type": "asymmetric",
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["octagons", "concentric flower-filled borders", "botehs", "rosettes"],
+      "core_motifs": [
+        "octagons",
+        "concentric flower-filled borders",
+        "botehs",
+        "rosettes"
+      ],
       "cultural_context": "V&A object 0745(IS) (O121145), Turcoman carpet made in Afghanistan, 1880s: wool warp/weft/pile, asymmetrical knot open to the right tied around two threads, measured 75 knots per square inch (1,200 per sq. dm), eight colours (red, light red, yellow, green, dark blue, blue, brown, white), three central octagons with concentric flower-filled borders and multiple guard bands. Turkmen-origin tradition woven in Afghanistan.",
       "source_url": "https://collections.vam.ac.uk/item/O121145/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "salor_ersari",
@@ -261,10 +327,15 @@
       "knot_type": null,
       "typical_kpsi": null,
       "traditional_dyes": null,
-      "core_motifs": ["octagonal guls", "quartered guls"],
+      "core_motifs": [
+        "octagonal guls",
+        "quartered guls"
+      ],
       "cultural_context": "V&A object O167210 documents a Salor Turkoman carpet (Turkmenistan, 1850–1900) with quartered octagonal guls; its production notes cite published Afghan Ersari carpets and Turkmen tribes inhabiting north Afghanistan. Turkmen-origin tribal tradition across the border.",
       "source_url": "https://collections.vam.ac.uk/item/O167210/",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "uzbak_kilim",
@@ -280,7 +351,9 @@
       "core_motifs": null,
       "cultural_context": "Export Promotion Agency of Afghanistan (Ministry of Commerce and Industries): 'Uzbak Gilim (woven rugs) which is a local specialty. The Uzbak Gilim from Kunduz is very fine and renowned throughout Afghanistan for their quality and designs.' Uzbek flatweave tradition produced in Afghanistan.",
       "source_url": "https://nhabibyar.wixsite.com/epaa/firm",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     },
     {
       "id": "namad_felt",
@@ -296,7 +369,9 @@
       "core_motifs": null,
       "cultural_context": "World Bank Group MIGA (Afghan carpets—a world-famous trade, heritage and art) lists felted wool carpets (namads) among the handmade carpet types produced in Afghanistan alongside kilims and knotted pile carpets. Felted rather than pile or flatwoven, so weave_type is left null.",
       "source_url": "https://www.miga.org/sites/default/files/archive/Documents/carpet.pdf",
-      "last_verified": "2026-12-28"
+      "last_verified": "2026-12-28",
+      "record_type": "verified_reference",
+      "is_synthetic": false
     }
   ]
 }

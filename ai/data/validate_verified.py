@@ -17,7 +17,8 @@ SCHEMAS = {
     'afghan_carpet_styles.json': (
         ['id', 'name_en', 'name_da', 'origin_classification', 'region', 'province',
          'weave_type', 'knot_type', 'typical_kpsi', 'traditional_dyes',
-         'core_motifs', 'cultural_context', 'source_url', 'last_verified'],
+         'core_motifs', 'cultural_context', 'source_url', 'last_verified',
+         'record_type', 'is_synthetic'],
         {'origin_classification': {'indigenous_afghan', 'commercial_adaptation'},
          'weave_type': {'pile', 'flatweave'},
          'knot_type': {'asymmetric', 'symmetric'}},
@@ -25,13 +26,15 @@ SCHEMAS = {
     'natural_dyes_and_materials.json': (
         ['id', 'material_name_en', 'material_name_da', 'category',
          'botanical_or_animal_source', 'resulting_color_hex', 'origin_regions',
-         'preparation_notes', 'source_url', 'last_verified'],
+         'preparation_notes', 'source_url', 'last_verified',
+         'record_type', 'is_synthetic'],
         {'category': {'fiber', 'dye', 'mordant'}},
     ),
     'weaving_production_benchmarks.json': (
         ['id', 'quality_grade', 'knots_per_sq_meter', 'wool_kg_per_sq_meter',
          'cotton_warp_kg_per_sq_meter', 'avg_knots_per_weaver_day',
-         'estimated_days_per_sq_meter', 'notes', 'source_url', 'last_verified'],
+         'estimated_days_per_sq_meter', 'notes', 'source_url', 'last_verified',
+         'record_type', 'is_synthetic'],
         {},
     ),
 }
