@@ -818,7 +818,7 @@
     close.type = 'button';
     close.className = 'btn2';
     close.textContent = '✕';
-    close.setAttribute('aria-label', 'Close');
+    close.setAttribute('aria-label', t.close || 'Close');
     close.addEventListener('click', () => ov.classList.add('hidden'));
     head.appendChild(close);
     card.appendChild(head);

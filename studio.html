@@ -224,11 +224,13 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="luxury-dark.css">
+<script>try{if(localStorage.getItem('negaar-theme-studio')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" href="/">NEGAAR<span>·AI</span></a>
+    <a class="brand" href="/">NEGAAR<span>Carpet AI</span></a>
     <nav class="nav">
       <a href="/">Home</a>
       <a class="active" id="navStudio" href="#design" data-i18n="tabDesign">Design Studio</a>
@@ -246,7 +248,10 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
   <main class="main">
     <div class="topbar">
       <span class="pill" data-i18n="engineBadge">● Offline design engine</span>
-      <div class="avatar">AM</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" id="tTheme" class="theme-btn" aria-label="Switch light / dark theme" title="Theme">◐</button>
+        <div class="avatar">AM</div>
+      </div>
     </div>
 
     <nav class="tabs" aria-label="Sections">
@@ -413,9 +418,9 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
               <div class="field grow">
                 <label for="estYarn" data-i18n="estYarn">Yarn type</label>
                 <select id="estYarn">
-                  <option value="wool">Wool</option>
-                  <option value="silk">Silk</option>
-                  <option value="wool_silk">Wool + Silk</option>
+                  <option value="wool" data-i18n="estWool">Wool</option>
+                  <option value="silk" data-i18n="estSilk">Silk</option>
+                  <option value="wool_silk" data-i18n="estWoolSilk">Wool + Silk</option>
                 </select>
               </div>
               <div class="field grow">
@@ -488,5 +493,7 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 <script src="app.js"></script>
 <script src="ai-studio-bridge.js"></script>
 <script src="p1-workflow.js"></script>
+<script src="luxury-theme.js"></script>
+<script src="ai/data/verified_catalog.js"></script>
 </body>
 </html>

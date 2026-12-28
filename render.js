@@ -469,7 +469,8 @@ function renderWeavingMap(canvas, state, cell, opts = {}) {
     g.textAlign = 'left';
     g.fillStyle = '#1b1b1e';
     g.font = 'bold 11px Inter, sans-serif';
-    g.fillText('NEGAAR — Color Legend (yarn code · hex)', marginL, y0);
+    g.fillText((typeof document !== 'undefined' && document.documentElement.lang === 'fa')
+      ? 'NEGAAR — راهنمای رنگ (کد نخ · هگز)' : 'NEGAAR — Color Legend (yarn code · hex)', marginL, y0);
     g.font = '10px Inter, sans-serif';
     for (let i = 0; i < pal.length; i++) {
       const col = i % 4, row = Math.floor(i / 4);

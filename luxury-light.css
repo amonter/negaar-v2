@@ -1,0 +1,322 @@
+/* NEGAAR AI V2 — Luxury Light & Royal-Navy Dark Visual Identity (Homepage)
+   Visual-only layer: preserves all DOM IDs, links, forms and behaviour.
+   Palette: warm ivory, cream, deep burgundy, antique gold, charcoal.
+*/
+:root{
+  --l-ivory:#FBF6EC; --l-cream:#F5EBD9; --l-paper:#FFFDF8;
+  --l-burgundy:#7A1F2B; --l-burgundy-deep:#5A121C; --l-gold:#C59A4E;
+  --l-gold-metal:#D49A3A; --l-gold-soft:#E7D2A8; --l-ink:#241A14;
+  --l-muted:#6E5E4E; --l-line:#E4D5BC; --l-shadow:0 22px 50px -24px rgba(62,34,20,.28);
+  --l-glass:rgba(255,253,248,.94);
+}
+html[data-theme="dark"]{
+  --l-ivory:#081020; --l-cream:#10203B; --l-paper:rgba(15,29,54,.78);
+  --l-ink:#F4ECE0; --l-muted:#B4C3D8; --l-line:rgba(212,154,58,.25);
+  --l-burgundy:#C85A67; --l-burgundy-deep:#8E2835; --l-gold:#D49A3A;
+  --l-glass:rgba(15,29,54,.78); --l-shadow:0 26px 60px -28px rgba(0,0,0,.75);
+}
+body{
+  background:
+    radial-gradient(1200px 560px at 85% 8%, rgba(197,154,78,.14), transparent 60%),
+    linear-gradient(180deg, var(--l-ivory), var(--l-cream) 60%, var(--l-ivory));
+  color:var(--l-ink);
+  position:relative;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1000px 520px at 88% 6%, rgba(212,154,58,.12), transparent 62%),
+    radial-gradient(800px 460px at 4% 96%, rgba(122,31,43,.20), transparent 65%),
+    linear-gradient(180deg,#081020,#10203B 55%,#081020);
+}
+/* Ambient woven textile grain — ultra subtle, 0.03 opacity */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.03;
+  background-image:
+    repeating-linear-gradient(0deg,#4a2f12 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#4a2f12 0 1px,transparent 1px 4px);
+  background-size:8px 8px;
+}
+/* ornamental side trim + royal-navy corner watermark */
+body::before{
+  content:""; position:fixed; left:0; top:0; bottom:0; width:16px; pointer-events:none; z-index:0;
+  background:repeating-linear-gradient(45deg, rgba(197,154,78,.16) 0 10px, transparent 10px 20px),
+             repeating-linear-gradient(-45deg, rgba(197,154,78,.16) 0 10px, transparent 10px 20px);
+  opacity:.5;
+}
+html[data-theme="dark"] body::before{
+  right:0; left:auto; width:320px; top:-40px; bottom:auto; height:240px; opacity:.09;
+  background:repeating-linear-gradient(45deg,var(--l-gold) 0 10px,transparent 10px 22px),
+             repeating-linear-gradient(-45deg,var(--l-gold) 0 10px,transparent 10px 22px);
+  clip-path:polygon(100% 0,100% 100%,45% 62%,0 100%,0 0);
+}
+.container{position:relative;z-index:1;max-width:1220px}
+
+/* ---------- header & exact Toranj medallion brand ---------- */
+nav{
+  padding:18px 0; border-bottom:1px solid var(--l-line);
+  background:linear-gradient(180deg, rgba(255,253,248,.94), rgba(251,246,236,.86));
+  backdrop-filter:blur(12px); position:sticky; top:0; z-index:30;
+}
+html[data-theme="dark"] nav{background:rgba(8,16,32,.86)}
+.logo{display:inline-flex;align-items:center;gap:12px;font-size:23px;letter-spacing:.05em;color:var(--l-ink)}
+html[data-theme="dark"] .logo{color:#FFFFFF}
+.logo::before{
+  content:""; width:46px; height:46px; flex:none;
+  background:url('/assets/negaar-medallion.svg') center/contain no-repeat;
+  filter:drop-shadow(0 4px 10px rgba(122,31,43,.28));
+}
+.logo span{
+  display:block;font-family:'Inter','Vazirmatn',sans-serif;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--l-gold-metal);
+  font-weight:700;margin-top:-2px;
+}
+.nav-links{gap:22px;color:var(--l-ink);font-weight:500}
+.nav-links>a:not(.btn):hover{color:var(--l-burgundy)}
+html[data-theme="dark"] .nav-links>a:not(.btn):hover{color:var(--l-gold-metal)}
+.btn{border-radius:99px;letter-spacing:.01em;position:relative;overflow:hidden;transition:.25s}
+/* exact metallic gold gradient from Studio + refined light sweep */
+.btn-gold,.gcard .btn,.band .btn-gold{
+  background:linear-gradient(135deg,#E2A84B 0%,#B97C24 100%);
+  color:#1B130C;border:1px solid rgba(255,236,196,.45);
+  box-shadow:0 10px 26px -12px rgba(185,124,36,.7);
+}
+.btn-gold:hover,.gcard .btn:hover,.band .btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(226,168,75,.75)}
+.btn-gold::after,.gcard .btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,250,232,.45) 48%,transparent 72%);
+  transform:translateX(-120%);transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.btn-gold:hover::after,.gcard .btn:hover::after{transform:translateX(120%)}
+.btn-outline{border:1.5px solid var(--l-gold);color:var(--l-burgundy);background:rgba(255,253,248,.65)}
+.btn-outline:hover{background:var(--l-gold);color:#241A14}
+html[data-theme="dark"] .btn-outline{color:var(--l-gold-metal);background:rgba(15,29,54,.6);border-color:rgba(212,154,58,.5)}
+html[data-theme="dark"] .btn-outline:hover{background:rgba(212,154,58,.2);color:#F4ECE0}
+.lang-mini button{border-radius:99px;padding:7px 13px}
+.lang-mini button.active{background:var(--l-burgundy);border-color:var(--l-burgundy);color:#fff}
+.theme-btn{width:38px;height:38px;border-radius:99px;border:1px solid var(--l-line);background:var(--l-glass);color:var(--l-gold-metal);font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+.theme-btn:hover{border-color:var(--l-gold);transform:rotate(-12deg)}
+.git-link{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;background:var(--l-ink);color:var(--l-ivory);font-size:13px;font-weight:600}
+html[data-theme="dark"] .git-link{background:rgba(212,154,58,.18);color:var(--l-gold-metal);border:1px solid rgba(212,154,58,.4)}
+
+/* ---------- hero ---------- */
+.hero{
+  grid-template-columns:1.02fr .98fr; gap:44px; padding:66px 0 72px; align-items:center;
+  border-bottom:1px solid var(--l-line); position:relative;
+}
+.eyebrow{
+  background:var(--l-glass); border:1px solid var(--l-gold-soft); color:var(--l-burgundy);
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:9px 18px;
+  box-shadow:0 8px 22px -16px rgba(122,31,43,.5);
+}
+html[data-theme="dark"] .eyebrow{color:var(--l-gold-metal);border-color:rgba(212,154,58,.35)}
+.hero h1{font-size:56px;line-height:1.08;letter-spacing:-.015em;color:var(--l-ink)}
+.hero h1 em{color:var(--l-burgundy);display:inline-block;position:relative}
+html[data-theme="dark"] .hero h1 em{color:var(--l-gold-metal)}
+.hero h1 em::after{content:"";display:block;height:3px;width:64px;margin-top:8px;background:linear-gradient(90deg,var(--l-gold-metal),transparent)}
+.hero p{font-size:17px;line-height:1.75;color:var(--l-muted);max-width:520px}
+.hero .btn{padding:15px 30px;font-size:15px}
+
+/* staggered editorial entrance (one-time) */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .eyebrow{animation:fadeUp .7s ease-out .06s both}
+.hero h1{animation:fadeUp .7s ease-out .16s both}
+.hero p{animation:fadeUp .7s ease-out .26s both}
+.hero > div:first-child > div:last-child{animation:fadeUp .7s ease-out .36s both}
+
+/* soft breathing glow behind hero carpet */
+.hero-img{
+  max-width:none; border-radius:26px; overflow:clip; background:transparent; box-shadow:none;
+  position:relative; min-height:420px; display:flex; align-items:center; justify-content:center;
+}
+.hero-img::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:40%;
+  background:radial-gradient(ellipse at 55% 48%,rgba(212,154,58,.28),rgba(122,31,43,.14) 52%,transparent 72%);
+  filter:blur(26px);animation:heroGlow 9s ease-in-out infinite alternate;
+}
+@keyframes heroGlow{from{opacity:.62;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+
+/* one-time "Unroll & Reveal" — carpet rests still afterwards */
+@keyframes unrollReveal{
+  0%{clip-path:inset(0 100% 0 0);box-shadow:0 0 0 0 rgba(62,34,20,0)}
+  100%{clip-path:inset(0 0% 0 0);box-shadow:var(--l-shadow)}
+}
+@keyframes unrollRevealRTL{
+  0%{clip-path:inset(0 0 0 100%);box-shadow:0 0 0 0 rgba(62,34,20,0)}
+  100%{clip-path:inset(0 0 0 0);box-shadow:var(--l-shadow)}
+}
+@keyframes settleScale{from{transform:scale(1.04)}to{transform:scale(1)}}
+.rolled-stage{
+  position:relative; width:100%; aspect-ratio:1.06/1; max-height:470px;
+  border-radius:28px; overflow:hidden;
+  box-shadow:var(--l-shadow), inset 0 0 0 1px rgba(197,154,78,.35);
+  background:#3B1E17; isolation:isolate;
+  animation:unrollReveal 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+[dir="rtl"] .rolled-stage{animation-name:unrollRevealRTL}
+.rolled-base{
+  position:absolute; inset:-2%; width:104%; height:104%; object-fit:cover;
+  filter:saturate(1.04) contrast(1.03);
+  animation:settleScale 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+.roll{
+  position:absolute; left:-12%; width:128%; height:29%; border-radius:50% / 42%;
+  background-image:url('/assets/hero-rolled-carpets.jpg');
+  background-size:cover; background-position:center 46%;
+  box-shadow:0 22px 34px -12px rgba(20,8,4,.72), inset 0 14px 24px -10px rgba(255,240,210,.22), inset 0 -18px 26px -8px rgba(20,8,4,.55);
+}
+.roll::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,244,222,.22),transparent 34%,transparent 62%,rgba(24,10,6,.34));
+}
+.roll-1{top:16%}
+.roll-2{top:45%; filter:brightness(.96)}
+.roll-3{top:71%; filter:brightness(.90)}
+.rolled-stage::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,244,224,.18),transparent 42%,rgba(24,10,6,.22));
+}
+.badge{
+  left:18px; right:auto; bottom:18px; background:rgba(20,31,51,.92);
+  border:1px solid rgba(212,154,58,.5); border-radius:14px;
+  padding:10px 18px; backdrop-filter:blur(8px);
+}
+.badge b{color:var(--l-gold-metal);font-size:20px}
+
+/* ---------- sections & pointer-reactive showcase cards ---------- */
+.section{padding:76px 0 0}
+.section-title{font-size:38px;color:var(--l-ink);letter-spacing:-.01em}
+.section-title::after{content:"";display:block;width:64px;height:2px;background:var(--l-gold-metal);margin:14px auto 0;border-radius:2px}
+.section-sub{color:var(--l-muted)}
+.gcard{
+  border:1px solid var(--l-line); border-radius:18px; background:var(--l-glass);
+  box-shadow:0 12px 30px -22px rgba(62,34,20,.45);
+  position:relative; transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .22s ease-out,box-shadow .25s ease,border-color .25s ease;
+  --mouse-x:50%; --mouse-y:50%;
+}
+/* warm metallic-gold hairline spotlight along card border */
+.gcard::before{
+  content:""; position:absolute; inset:-1px; border-radius:19px; padding:1px; pointer-events:none; z-index:2;
+  background:radial-gradient(220px circle at var(--mouse-x) var(--mouse-y),rgba(226,168,75,.95),rgba(212,154,58,.25) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .25s ease;
+}
+.gcard:hover::before,.gcard:focus-within::before{opacity:1}
+.gcard:hover{box-shadow:0 24px 46px -24px rgba(185,124,36,.45)}
+.gcard img{
+  height:310px;object-fit:cover;border-bottom:1px solid var(--l-line);padding:10px;
+  background:linear-gradient(180deg,var(--l-cream),var(--l-paper));
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.gcard:hover img{transform:scale(1.02)}
+.gcard .gbody{padding:16px 18px 18px}
+.gcard b{color:var(--l-burgundy)}
+html[data-theme="dark"] .gcard b{color:var(--l-gold-metal)}
+.gcard span{color:var(--l-muted)}
+.quickstart{
+  border:1px solid var(--l-gold-soft); background:linear-gradient(135deg,var(--l-paper),var(--l-cream));
+  box-shadow:var(--l-shadow);
+}
+.quickstart input{border-color:var(--l-line);background:var(--l-ivory);color:var(--l-ink)}
+.step{border:1px solid var(--l-line);background:var(--l-glass);box-shadow:0 12px 26px -24px rgba(62,34,20,.5)}
+.step .num{background:linear-gradient(135deg,#E2A84B,#B97C24);color:#1B130C;border:1px solid rgba(255,236,196,.4)}
+.step b{color:var(--l-ink)}
+.band{
+  background:linear-gradient(120deg,var(--l-burgundy-deep),var(--l-burgundy) 55%,#8E2A34);
+  border:1px solid rgba(212,154,58,.45); position:relative; overflow:hidden;
+}
+.band::before{
+  content:""; position:absolute; inset:0; opacity:.16; pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(231,210,168,.5) 22px 24px);
+}
+.corpus{
+  background:var(--l-glass); border:1px solid var(--l-line); border-left:3px solid var(--l-gold-metal);
+  border-radius:12px; padding:16px 22px; margin-top:36px;
+}
+
+/* ---------- Darul Aman Palace monument above footer ---------- */
+.heritage-monument{
+  position:relative;margin:64px auto 0;max-width:1400px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:340px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 78%,transparent 100%);
+}
+.heritage-monument img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  filter:saturate(.94) contrast(1.02);
+}
+.heritage-monument::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,var(--l-ivory) 0%,transparent 26%,transparent 66%,var(--l-burgundy-deep) 100%);
+  opacity:.42;
+}
+html[data-theme="dark"] .heritage-monument::after{
+  background:linear-gradient(to bottom,#081020 0%,transparent 28%,transparent 62%,#081020 100%);
+  opacity:.62;
+}
+.heritage-caption{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;
+  padding:0 20px 42px;color:#F6E7C8;font-size:14px;letter-spacing:.12em;text-transform:uppercase;
+  text-shadow:0 2px 10px rgba(0,0,0,.75);text-align:center;
+}
+.diamond-divider{color:var(--l-gold-metal);font-size:10px}
+
+/* ---------- footer ---------- */
+footer{
+  background:linear-gradient(120deg,var(--l-burgundy-deep),#4A0E16); color:#F2E5CE;
+  border-top:2px solid var(--l-gold-metal); margin-top:0; padding:40px 0;
+  position:relative; overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+}
+footer::after{
+  content:""; position:absolute; right:-20px; bottom:-40px; width:240px; height:180px; opacity:.18;
+  background:repeating-linear-gradient(45deg,var(--l-gold-metal) 0 8px,transparent 8px 18px);
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+footer .logo{color:#FFFFFF;font-size:20px}
+footer .logo::before{width:40px;height:40px}
+footer .logo span{color:var(--l-gold-metal)}
+html[data-theme="dark"] footer{background:linear-gradient(120deg,#09172C,#132746);border-top-color:rgba(212,154,58,.45)}
+
+/* ---------- royal-navy dark glass refinements ---------- */
+html[data-theme="dark"] .muted{color:var(--l-muted)}
+html[data-theme="dark"] .quickstart{border-color:rgba(212,154,58,.32);background:linear-gradient(135deg,rgba(15,29,54,.82),rgba(20,38,68,.78));backdrop-filter:blur(12px)}
+html[data-theme="dark"] .quickstart input{background:rgba(8,16,32,.85);border-color:rgba(212,154,58,.3);color:#F4ECE0}
+html[data-theme="dark"] .corpus{color:var(--l-muted)}
+html[data-theme="dark"] .band{background:linear-gradient(120deg,#5A121C,#7A1F2B 55%,#8E2A34)}
+/* override inline CSS custom-property colours for royal-navy readability */
+html[data-theme="dark"] .quickstart h3,html[data-theme="dark"] .gcard b{color:var(--l-ink)}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .section-sub,html[data-theme="dark"] .quickstart p,
+html[data-theme="dark"] .step p,html[data-theme="dark"] .gcard span,html[data-theme="dark"] .corpus{color:var(--l-muted)}
+html[data-theme="dark"] .badge b{color:var(--l-gold-metal)}
+
+@media(prefers-reduced-motion:reduce){
+  .rolled-stage,.rolled-base,.hero-img::before,.hero .eyebrow,.hero h1,.hero p,.hero > div:first-child > div:last-child{animation:none!important}
+  .rolled-stage{clip-path:none}
+  .gcard{transform:none!important}
+}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:44px 0 52px}
+  .hero h1{font-size:44px}
+  .rolled-stage{max-height:380px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .container{padding:0 16px}
+  nav{padding:12px 0}
+  .logo{font-size:19px}
+  .logo::before{width:36px;height:36px}
+  .nav-links{width:100%;gap:10px 14px;font-size:13px;justify-content:flex-start}
+  .nav-links>a{white-space:nowrap}
+  .nav-links .btn{padding:7px 13px!important;font-size:12px!important}
+  .git-link{padding:7px 11px;font-size:12px}
+  .lang-mini button{padding:6px 9px}
+  .theme-btn{width:32px;height:32px;font-size:15px}
+  .hero h1{font-size:36px}
+  .gallery,.workflow{grid-template-columns:1fr}
+  .gcard img{height:230px}
+  .band{padding:36px 20px}
+  .heritage-monument{min-height:240px}
+  .heritage-caption{padding-bottom:28px;font-size:12px;letter-spacing:.08em}
+  footer{padding:28px 0}
+}

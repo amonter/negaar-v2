@@ -117,7 +117,7 @@
     box.innerHTML =
       `<h3 style="font-size:16px;color:#fff;margin-bottom:12px">✦ ${t.title}</h3>` +
       `<div class="cw-actions"><button type="button" id="btnSavePreset" class="btn2 cw-btn">${t.save}</button>` +
-      `<span style="font-size:11px;color:var(--text-dim)">${BRIDGE.apiOnline ? 'API connected' : 'Offline engine'}</span></div>` +
+      `<span style="font-size:11px;color:var(--text-dim)">${BRIDGE.apiOnline ? ((I18N[document.documentElement.lang] || {}).apiConnected || 'API connected') : ((I18N[document.documentElement.lang] || {}).offlineEngine || 'Offline engine')}</span></div>` +
       `<div style="margin-top:12px"><div class="cw-title">${t.presets}</div><div class="cw-chips">${presetButtons || `<span class="muted" style="font-size:12px">${t.none}</span>`}</div></div>` +
       (histRows ? `<div style="margin-top:12px"><div class="cw-title">${t.hist}</div>${histRows}</div>` : '');
 
