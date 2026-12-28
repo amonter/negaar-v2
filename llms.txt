@@ -1,0 +1,41 @@
+# NEGAAR Carpet AI V2 — Data Guide for AI Agents
+
+> NEGAAR is an Afghan carpet design & weaving-map studio (https://negaar-v2.vercel.app/).
+> Source repo: https://github.com/amonter/negaar-v2 (branch `main`).
+> All `/data/*.json` files are static, versioned, and safe to fetch directly.
+
+## Provenance contract (read first)
+- **Verified reference records** (45 total) have `record_type: "verified_reference"`, `is_synthetic: false`, a direct `source_url` returning HTTP 200 whose content supports the record, and `"last_verified": "2026-12-28"`. Unverifiable values are `null` — never inferred or invented.
+- **Image-backed corpus records** (`data/unified_dataset.json`, 96 records) are **all** flagged `record_type: "synthetic_reference"`, `is_synthetic: true`, with a `provenance_note`. They are AI-generated 2×2 sheet tiles (56) or unverified Drive-archive photos (40); do NOT cite them as documented historical artifacts or claim pixel-based regional authentication.
+
+## Files and schemas
+
+### data/afghan_carpet_styles.json — 18 records
+`id`, `name_en`, `name_da`, `origin_classification` (`indigenous_afghan` | `commercial_adaptation`), `region`, `province`, `weave_type` (`pile` | `flatweave`), `knot_type` (`asymmetric` | `symmetric`), `typical_kpsi`, `traditional_dyes`, `core_motifs`, `cultural_context`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
+`typical_kpsi` is `null` because cited sources report measured individual objects, not style-wide typical densities. `commercial_adaptation` marks cross-border/commercial traditions woven in Afghanistan (e.g. Bokhara/Tekke, Mauri, Balochi, Chobi, Herati, Uzbak Gilim).
+
+### data/natural_dyes_and_materials.json — 15 records
+`id`, `material_name_en`, `material_name_da`, `category` (`fiber` | `dye` | `mordant`), `botanical_or_animal_source`, `resulting_color_hex`, `origin_regions`, `preparation_notes`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
+`resulting_color_hex` is `null` because cited sources give qualitative colours only (no hex values). UNESCO ICH / Penn Museum / MIGA / British Museum (Heritage 2026) sources describe regional traditions; do not claim all are exclusive to Afghanistan.
+
+### data/weaving_production_benchmarks.json — 12 records
+`id`, `quality_grade`, `knots_per_sq_meter`, `wool_kg_per_sq_meter`, `cotton_warp_kg_per_sq_meter`, `avg_knots_per_weaver_day`, `estimated_days_per_sq_meter`, `notes`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
+`knots_per_sq_meter` values are exact arithmetic conversions of V&A stated knots/sq inch (1 m² = 1550.0031 in²) for individual museum objects, not style averages. Material weights and days/m² are `null` where no credible source exists; the studio estimator requires the workshop's own grams-per-1,000-knots input.
+
+### data/unified_dataset.json — 96 image records
+`records[]` with `record_id`, `source` (`v5_labeled` | `drive_archive`), `label_source`, `image_path`, `split`, `metadata` (region/weave_type/primary_motifs/color_palette/dominant_colors/border_style/central_medallion/symmetry_type/confidence_score), `visual` (phash/dhash/histogram/dominant_colors/symmetry/border), `v5` (immutable original v5 record for labeled tiles), plus `record_type`, `is_synthetic`, `provenance_note`. Split: 65 train / 18 val / 13 test.
+
+### Other data files
+- `data/dataset_report.json`: consistency checks, sheet mapping, duplicate log.
+- `ai/knowledge/knowledge_base.json`: 15 documented style summaries, 119 motif tokens, 86 dye tokens, composition rules and heritage policy derived from v5 metadata.
+- `ai/data/verified_catalog.js`: read-only browser adapter exposing `window.NEGAAR_VERIFIED_CATALOG` (`.load()`, `.counts`, `.getStyle()`, `.getMaterial()`, `.getBenchmark()`) with safe empty fallbacks.
+
+## Usage guidance for agents
+1. Fetch JSON from `https://negaar-v2.vercel.app/data/<file>.json` or the repo raw URLs.
+2. Respect `null` fields — never fill gaps with guessed values, historical claims, or region attributions from images.
+3. Check `origin_classification` before describing a style as Afghan-origin.
+4. Quote `source_url` when asserting documented facts; run `python3 ai/data/validate_verified.py` to re-verify all 21 unique URLs and schemas.
+5. Do not treat `unified_dataset.json` imagery or `ai/knowledge/knowledge_base.json` labels as museum-verified provenance.
+
+## Heritage policy
+No invented historical claims, no pixel-based regional authentication, no fabricated production metrics. Motif metadata is kept separate from generated visual content.

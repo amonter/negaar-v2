@@ -30,10 +30,21 @@ Pure static site, no build step: `index.html` (landing with real generated galle
 | 7 | `ai/lora/` | Cloud GPU training bundle, configs, color-faithful loader, validation, inference |
 | 8 | `ai/engine/provider.py` | Pluggable provider interface (procedural today, LoRA cloud tomorrow) |
 
-## Single source of truth for data
-`afghan_carpet_image_backed_dataset_v5.json` (56 verified labeled tiles, 15 classes) is **immutable** — every original field is preserved verbatim under `v5` in `data/unified_dataset.json`. Only unlabeled archive images receive inferred metadata, with `region: null` unless documented (never guessed from pixels).
+## Verified, source-backed knowledge base (45 records)
+NEGAAR's documented reference datasets contain **45 independently verified records**, each with a direct **HTTP-200-verified `source_url`** to an authoritative museum archive or documented publication and `"last_verified": "2026-12-28"`. Unverifiable metrics are `null` — never fabricated.
 
-Current unified dataset: **96 unique records** (56 v5-verified + 40 archive), split 65 train / 18 val / 13 test. Reports in `data/dataset_report.json`.
+| File | Records | Contents |
+|---|---|---|
+| `data/afghan_carpet_styles.json` | **18** | Regional styles & motifs, explicitly distinguishing `indigenous_afghan` from `commercial_adaptation` |
+| `data/natural_dyes_and_materials.json` | **15** | Traditional fibers, natural dyes & mordants |
+| `data/weaving_production_benchmarks.json` | **12** | Documented knot densities and empirical weaver productivity figures |
+
+Every record carries `record_type: "verified_reference"` and `is_synthetic: false`. Validation: `python3 ai/data/validate_verified.py` (schema + unique IDs + HTTP GET + content checks). See `llms.txt` for the machine-readable field guide.
+
+## Image-backed corpus & synthetic provenance
+`afghan_carpet_image_backed_dataset_v5.json` (56 labeled AI-generated 2×2 sheet tiles, 15 author-provided classes) is **immutable** — every original field is preserved verbatim under `v5` in `data/unified_dataset.json`. Only unlabeled archive images receive inferred metadata, with `region: null` unless documented (never guessed from pixels).
+
+Current unified image corpus: **96 unique records** (56 v5 sheet tiles + 40 Drive-archive images), split 65 train / 18 val / 13 test. **100% of these image records are transparently flagged** `"record_type": "synthetic_reference"` and `"is_synthetic": true` (with `provenance_note`) because they are AI-generated or lack verified museum/archival sources — nothing is misrepresented as a documented historical artifact. Reports in `data/dataset_report.json`.
 
 ## Run locally
 ```bash
