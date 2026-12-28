@@ -5,12 +5,20 @@ Afghan Carpet Design Studio + modular AI platform.
 - Repo: https://github.com/amonter/negaar-v2
 
 ## Static application
-Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (177 keys per language).
+Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (210 keys per language).
 
 ### Graphics architecture
-- `patterns.js`: reusable motif primitive library + 11 authentic generators (Herati, Lachak-Toranj, octagonal Guls, Baluchi/Mihrab, Filpai, Boteh, Kilim/Hazaragi, Geometric, Modern, Bam, Floral).
-- `render.js`: `drawBorders` (Zanjira guards + style-aware Hashiya + corner turns), `renderCard` (photorealistic woven pile preview with seed-derived abrash, kilim end-webs, twisted fringes, selvedges, soft shadow; ~640px + HiDPI), `renderWeavingMap` (crisp exact 1-cell-per-knot technical map with HiDPI, legend, guides), `exportCsv`.
+- `patterns.js`: reusable motif primitive library + **21 generators**: all **12 documented Afghan traditions** (Herati Lachak-Toranj, Khal Mohammadi, Aqcha & Daulatabad Turkmen, Chobi/Ziegler, Maimana Kilim, Baluchi Prayer & Mihrab, Hazaragi & Bamiyan, Qarqin & Andkhoy Soumak/Suzani, Badakhshan & Panjshir, Mamluk Geometric Revival, Kandahari & Southern Tribal, Mazar-i-Sharif Pure Silk & Fine Kurk) plus 9 classic studio motifs (Gul, Filpai, Boteh, Lachak, Geometric, Modern, Kilim, Bam, Floral).
+- `render.js`: `drawBorders` (Zanjira guards + style-aware Hashiya + corner turns), `renderCard` (photorealistic woven pile preview with irregular per-dye **abrash** bands, kilim end-webs, twisted fringes, selvedges, soft shadow; ~640px + HiDPI), `renderWeavingMap` (crisp exact 1-cell-per-knot technical map with HiDPI, legend, guides), `exportCsv`.
 - 100% client-side, deterministic from seed, no build step, no cloud dependency.
+
+### 12 documented Afghan traditions (`data/heritage-dataset.json`)
+`data/heritage-dataset.json` is the structured cultural/technical corpus of **12 documented regional weaving traditions**. Every record carries bilingual metadata (`name_en/fa`, `provinces_en/fa`, `weave_structure`, `typical_kpsi_range`, `primary_materials`, `botanical_dyes` with botanical source + exact hex, `motif_grammar`, `historical_notes_en/fa`, `prompt_keywords_en/fa`) and per-tradition `documented_references` (Parsons, *The Carpets of Afghanistan*; O'Bannon, *The Turkoman Carpet*; UNESCO ICH documentation; museum object records; Afghan artisan-guild/export-agency records; NEGAAR verified records). KPSI values are planning ranges or documented individual-object measurements — never verified specifications.
+
+- The same dataset is embedded into `engine.js` (offline runtime mirror) by `python3 ai/data/embed_heritage.py`; `--check` verifies it is in sync.
+- Design Studio selectors expose all 12 traditions and their botanical dye palettes in English and Dari; selecting a tradition syncs its palette until a palette is chosen manually.
+- The bilingual prompt parser detects all 12 regions/names, motif keywords (`ترنج، ماهی، پای فیل، محراب، لوزی، بوته، ستاره هشت‌پر`) and natural-dye keywords (`روناس، نیل، پوست انار، زعفران، پوست گردو، ابریشم`).
+- Reference corpus total: **108 reference records** = 12 documented traditions + 96 image reference records (56 v5 labeled tiles + 40 archive images, all flagged `synthetic_reference`).
 
 ### Core studio capabilities
 - **Authentic geometry**: Herati (Mahi-to-hos), subdivided octagonal Guls, Baluchi Mihrab/hooked diamonds, Filpai elephant-foot, Lachak-Toranj, multi-band hashieh/zanjireh borders with corner solutions.
@@ -63,5 +71,4 @@ Everything up to training is complete and validated. See `ai/lora/DEPLOY.md` for
 one-command cloud bundle generation and training.
 
 ## Heritage policy
-No invented historical claims or pixel-based region attribution. All regional and
-motif metadata is sourced from the documented v5 dataset.
+No invented historical claims or pixel-based region attribution. Regional, motif and dye metadata is attributed to documented weaving literature, museum/UNESCO records, artisan-guild documentation and NEGAAR verified reference records listed per tradition in `data/heritage-dataset.json`.

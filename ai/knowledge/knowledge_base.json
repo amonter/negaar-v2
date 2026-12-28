@@ -5,7 +5,10 @@
     "single_source_of_truth": "afghan_carpet_image_backed_dataset_v5.json",
     "unified_records": 96,
     "verified_labeled_records": 56,
-    "unlabeled_inferred_records": 40
+    "unlabeled_inferred_records": 40,
+    "heritage_traditions": 12,
+    "heritage_dataset": "data/heritage-dataset.json",
+    "total_reference_records": 108
   },
   "heritage_policy": {
     "no_invented_history": true,

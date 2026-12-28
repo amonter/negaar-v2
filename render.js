@@ -81,7 +81,7 @@ function drawBorders(m, rng, opts = {}) {
   const M = Math.max(3, Math.min(2 + Math.floor(half * 0.24), half - T));
   const I = 1;
   const style = opts.style || opts.borderStyle || 'traditional';
-  const floral = ['herati', 'lachak', 'boteh', 'floral'].includes(style);
+  const floral = ['herati', 'lachak', 'boteh', 'floral', 'chobi', 'mazar_silk'].includes(style);
   const zVariant = opts.zanjiraVariant || pick(rng, ['running_dog', 'sscroll', 'checker', 'meander']);
   const corner = opts.cornerSolution || (floral ? 'floral_turn' : 'geometric_turn');
 
@@ -235,17 +235,35 @@ function dyeShift([r, g, b], lum, sat, hueDrift) {
 }
 
 const ABRASH_CACHE = new Map();
+/* Natural hand-dyed abrash: irregular dye-lot bands along the warp, with a
+   slightly different tonal drift per yarn colour (madder, indigo and ivory
+   never shift identically). Subtle, deterministic and purely visual. */
 function abrashTable(H, seed) {
   const key = seed + ':' + H;
   let t = ABRASH_CACHE.get(key);
   if (t) return t;
-  const bandH = Math.max(4, Math.round(H / 42));
-  t = new Float32Array(Math.ceil(H / bandH) + 1);
-  for (let i = 0; i < t.length; i++) {
-    const n1 = fiberNoise(i, 17, seed) - 0.5;
-    const n2 = fiberNoise(i, 41, seed + 97) - 0.5;
-    t[i] = n1 * 15 + n2 * 5; // gentle luminance shift in dye lots
+  const shifts = new Float32Array(H * 8);
+  const hues = new Float32Array(H * 8);
+  const sats = new Float32Array(H * 8);
+  const baseBand = Math.max(3, H / 46);
+  let y = 0, band = 0;
+  while (y < H) {
+    const bh = Math.max(3, Math.round(baseBand * (0.62 + fiberNoise(band, 13, seed) * 0.85)));
+    const lot = (fiberNoise(band, 17, seed) - 0.5) * 13 + (fiberNoise(band, 41, seed + 97) - 0.5) * 4.5;
+    for (let c = 0; c < 8; c++) {
+      const tone = 0.70 + fiberNoise(band, 101 + c, seed) * 0.60;
+      const shift = lot * tone + (fiberNoise(band, 151 + c, seed) - 0.5) * 3.2;
+      const hue = (fiberNoise(band, 201 + c, seed) - 0.5) * 2.8;
+      const sat = 0.97 + (fiberNoise(band, 251 + c, seed) - 0.5) * 0.08;
+      for (let r = 0; r < bh && y + r < H; r++) {
+        const k = (y + r) * 8 + c;
+        shifts[k] = shift; hues[k] = hue; sats[k] = sat;
+      }
+    }
+    y += bh;
+    band++;
   }
+  t = { shifts, hues, sats };
   if (ABRASH_CACHE.size > 24) ABRASH_CACHE.clear();
   ABRASH_CACHE.set(key, t);
   return t;
@@ -275,7 +293,6 @@ function renderCard(canvas, state, opts = {}) {
   const seed = state.seed || 1;
   const pal = state.palette.map(hexTriplet);
   const abrash = abrashTable(H, seed);
-  const bandH = Math.max(4, Math.round(H / 42));
   const ox = pad + selv, oy = pad + endWeb + fr;
 
   // soft ambient surface
@@ -355,16 +372,19 @@ function renderCard(canvas, state, opts = {}) {
   // ---- individual hand-knotted pile cells ----
   const grid = state.grid;
   const detailed = cell >= 1.6;
+  const rowPal = new Array(8);
+  const safePal = (i) => pal[i] || pal[pal.length - 1] || [128, 128, 128];
   for (let y = 0; y < H; y++) {
     const yy = oy + y * cell;
-    const ab = abrash[Math.floor(y / bandH)] || 0;
-    const sat = 0.97 + (fiberNoise(Math.floor(y / bandH), 29, seed) - 0.5) * 0.10;
-    const hue = (fiberNoise(Math.floor(y / bandH), 53, seed) - 0.5) * 3.5;
+    for (let c = 0; c < 8; c++) {
+      const k = y * 8 + c;
+      rowPal[c] = dyeShift(safePal(c), abrash.shifts[k], abrash.sats[k], abrash.hues[k]);
+    }
     for (let x = 0; x < W; x++) {
       const grain = (fiberNoise(x, y, seed) - 0.5) * 9;
-      const base = dyeShift(pal[grid[y * W + x]] || pal[0], ab + grain, sat, hue);
+      const base = rowPal[grid[y * W + x]] || rowPal[0];
       const xx = ox + x * cell;
-      g.fillStyle = rgbStr(base[0], base[1], base[2]);
+      g.fillStyle = rgbStr(base[0] + grain, base[1] + grain, base[2] + grain);
       g.fillRect(xx, yy, cell + 0.4, cell + 0.4);
       if (detailed && textile) {
         // top highlight, lower shadow, warp/weft bevel, pile direction, thread grain
