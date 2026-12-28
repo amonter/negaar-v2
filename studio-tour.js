@@ -11,6 +11,11 @@
   const $ = (id) => document.getElementById(id);
   const SEEN_KEY = 'negaar_masterclass_seen';
   const EASE_MS = 700;
+  /* Auto-demo pacing: comfortable reading hold on the early beats, and a
+     strict ceiling on waiting for synthesis so step 4 can never stall. */
+  const AUTO_READ_MS = 2500;
+  const AUTO_GEN_MAX_MS = 2800;
+  const GUIDE_GEN_MAX_MS = 3200;
 
   /* ================= bilingual copy ================= */
   const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -209,6 +214,21 @@
         if (Date.now() - start > timeout) return resolve(false);
         setTimeout(tick, 80);
       })();
+    });
+  }
+  /* Yield to the browser so the current frame paints before heavier work
+     starts — keeps the coach card/ring visually responsive. */
+  function nextFrame(shouldContinue) {
+    return new Promise((resolve) => {
+      const run = () => {
+        if (shouldContinue && !shouldContinue()) return resolve(false);
+        resolve(true);
+      };
+      if (typeof requestAnimationFrame !== 'function') return setTimeout(run, 16);
+      requestAnimationFrame(() => {
+        if (shouldContinue && !shouldContinue()) return resolve(false);
+        setTimeout(run, 0);
+      });
     });
   }
 
@@ -532,21 +552,39 @@
 
   function scrollToTarget() {
     const def = STEPS[clamp(state.step, 1, 6) - 1];
-    if (def.noScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const els = resolveTargets(def);
-    const raw = unionRect(els);
-    if (!raw) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const mobile = vw <= 720;
-    const desiredY = mobile ? vh * 0.26 : vh * 0.40;
+    card.classList.toggle('tour-card-mobile', mobile);
+    if (def.noScroll) {
+      if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: mobile ? 'auto' : 'smooth' });
+      return !mobile && window.scrollY > 2;
+    }
+    const els = resolveTargets(def);
+    const raw = unionRect(els);
+    if (!raw) return false;
+    let desiredY;
+    if (mobile) {
+      /* Keep the whole spotlight above the bottom-sheet coach card when it fits,
+         so controls are never hidden behind the card on a phone. */
+      const ch = card.offsetHeight || 0;
+      const avail = Math.max(160, vh - ch - 20);
+      desiredY = raw.height <= avail - 16 ? Math.max(12, (avail - raw.height) / 2) : 12;
+    } else {
+      desiredY = vh * 0.40;
+    }
     const targetTop = window.scrollY + raw.top - desiredY;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
     const top = clamp(targetTop, 0, maxScroll);
-    if (Math.abs(top - window.scrollY) > 4) window.scrollTo({ top, behavior: 'smooth' });
+    if (Math.abs(top - window.scrollY) <= 2) return false;
+    if (mobile) {
+      /* Immediate jump on mobile: no long smooth-scroll animation or scroll
+         observer work while the spotlight is being positioned. */
+      window.scrollTo(0, top);
+      return false;
+    }
+    window.scrollTo({ top, behavior: 'smooth' });
+    return true;
   }
 
   function startTracking(duration) {
@@ -574,8 +612,17 @@
     overlay.classList.remove('tour-tracking');
   }
 
-  window.addEventListener('scroll', () => { if (state.active) positionAll(); }, { passive: true });
-  window.addEventListener('resize', () => { if (state.active) positionAll(); });
+  /* rAF-throttled repositioning: scroll/resize bursts never stack up layout reads */
+  let posRaf = 0;
+  function schedulePosition() {
+    if (posRaf) return;
+    posRaf = requestAnimationFrame(() => {
+      posRaf = 0;
+      if (state.active && !trackingActive) positionAll();
+    });
+  }
+  window.addEventListener('scroll', schedulePosition, { passive: true });
+  window.addEventListener('resize', schedulePosition);
 
   /* ================= sample injection + generation helpers ================= */
   function setSelect(id, value) {
@@ -656,12 +703,19 @@
     const btn = $('btnGenerate');
     if (!btn) return false;
     if (!btn.disabled) btn.click();
-    return waitFor(cardsReady, 8000, opts && opts.continueWhen);
+    return waitFor(cardsReady, (opts && opts.timeout) || 8000, opts && opts.continueWhen);
   }
 
   async function ensureWeavingMap(opts) {
     if (!S.designs || !S.designs.length) {
-      const ok = await ensureGenerated(opts);
+      const still = opts && opts.continueWhen;
+      let ok;
+      if (state.autoPlaying) {
+        // Auto-demo never triggers a second synthesis here — just briefly await the one already running.
+        ok = await waitFor(() => S.designs && S.designs.length, AUTO_GEN_MAX_MS, still);
+      } else {
+        ok = await ensureGenerated(opts);
+      }
       if (!ok) return false;
     }
     if (document.getElementById('mapWrap').hidden || !S.map) {
@@ -671,7 +725,7 @@
     return waitFor(() => {
       const w = $('mapWrap');
       return w && !w.hidden && W_isVisible();
-    }, 5000, opts && opts.continueWhen);
+    }, state.autoPlaying ? AUTO_GEN_MAX_MS : 5000, opts && opts.continueWhen);
   }
   function W_isVisible() {
     const c = $('previewCardCanvas');
@@ -698,35 +752,44 @@
     const seq = ++state.seq;
     state.step = n;
     const isAuto = state.autoPlaying;
+    const still = () => seq === state.seq;
 
-    // Ensure the right workspace view is visible for the step.
     if (n <= 4) {
       if ($('view-design').hidden) showTab('design');
-    } else {
-      await ensureWeavingMap({ continueWhen: () => seq === state.seq, force: false });
-      if (seq !== state.seq) return;
+    }
+
+    // Paint the step card immediately for every step — never wait on map drawing,
+    // scroll animation or generation before updating the UI.
+    renderCard();
+    card.hidden = false;
+    overlay.hidden = false;
+    const smooth = scrollToTarget();
+    positionAll();
+    startTracking(smooth ? EASE_MS + 350 : 320);
+
+    if (n >= 5) {
+      await ensureWeavingMap({ continueWhen: still, force: false });
+      if (!still()) return;
       if (n === 6) {
         // finale: reveal the exports + Production Estimator inside the map side panel
         const side = document.querySelector('.map-side');
         if (side) side.scrollTop = side.scrollHeight;
       }
+      const smooth2 = scrollToTarget();
+      positionAll();
+      startTracking(smooth2 ? EASE_MS + 350 : 320);
     }
-    if (n === 4 && !isAuto) {
-      // interactive guide: generate automatically if nothing has been designed yet
-      if (!S.designs || !S.designs.length) {
-        triggerGenerate();
-        const ok = await waitFor(cardsReady, 8000, () => seq === state.seq);
-        if (seq !== state.seq) return;
-      }
-    }
-    if (seq !== state.seq) return;
 
-    renderCard();
-    card.hidden = false;
-    overlay.hidden = false;
-    scrollToTarget();
-    positionAll();
-    startTracking();
+    if (n === 4 && !isAuto && (!S.designs || !S.designs.length)) {
+      // Interactive guide: paint the step + spinner first, then synthesize with a hard cap
+      // so the card never appears frozen on slower phones.
+      await nextFrame(still);
+      if (!still()) return;
+      triggerGenerate();
+      await waitFor(cardsReady, GUIDE_GEN_MAX_MS, still);
+      if (!still()) return;
+      positionAll();
+    }
   }
 
   async function startGuide() {
@@ -765,42 +828,47 @@
     if (state.modalOpen) closeWelcome();
     if (!alive()) return;
 
-    // Step 2 — describe + authentic sample injection
+    // Beat 1 — describe + authentic sample injection (~2.5s reading hold)
     await goStep(2, { auto: true });
     if (!alive()) return;
     await fillHeratiSample(1600, alive);
     if (!alive()) return;
-    await wait(1500, alive);
+    await wait(AUTO_READ_MS, alive);
     if (!alive()) return;
 
-    // Step 4 — live synthesis
+    // Beat 2 — live synthesis: let the frame paint, trigger generation, then wait with a
+    // strict maxWait (never blocks on a slow phone) and always continue to step 5.
     await goStep(4, { auto: true });
     if (!alive()) return;
+    const t4 = Date.now();
+    await nextFrame(alive);
+    if (!alive()) return;
     triggerGenerate();
-    const ready = await waitFor(cardsReady, 8000, alive);
-    if (!ready || !alive()) return;
-    await wait(1600, alive);
+    await waitFor(cardsReady, AUTO_GEN_MAX_MS, alive);
+    if (!alive()) return;
+    const remaining4 = AUTO_READ_MS - (Date.now() - t4);
+    if (remaining4 > 0) await wait(remaining4, alive);
     if (!alive()) return;
 
-    // Step 5 — weaving map + knot-level loupe
+    // Beat 3 — weaving map + knot-level loupe
     await goStep(5, { auto: true });
     if (!alive()) return;
-    await wait(350, alive);
+    await wait(300, alive);
     if (!alive()) return;
     const loupe = $('btnLoupe');
     if (loupe && !S.loupeOn) loupe.click();
     renderCard();
     positionAll();
-    await wait(2600, alive);
+    await wait(AUTO_READ_MS, alive);
     if (!alive()) return;
 
-    // Step 6 — weaving map exports + production estimator
+    // Beat 4 — weaving map exports + production estimator
     await goStep(6, { auto: true });
     if (!alive()) return;
     fillEstimatorDemo();
     renderCard();
     positionAll();
-    await wait(5200, alive);
+    await wait(5000, alive);
     if (!alive()) return;
 
     finishAutoDemo();
