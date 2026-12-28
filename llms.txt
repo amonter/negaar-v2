@@ -5,10 +5,18 @@
 > All `/data/*.json` files are static, versioned, and safe to fetch directly.
 
 ## Provenance contract (read first)
+- **Documented heritage traditions** (`data/heritage-dataset.json`, 12 records) carry bilingual metadata, exact botanical-dye hex palettes, motif grammar, planning KPSI ranges and per-tradition `documented_references` (Parsons, O'Bannon, UNESCO ICH, museum records, Afghan artisan-guild documentation, NEGAAR verified records). KPSI figures are design planning ranges or documented individual-object measurements — never verified specifications for an entire tradition.
 - **Verified reference records** (45 total) have `record_type: "verified_reference"`, `is_synthetic: false`, a direct `source_url` returning HTTP 200 whose content supports the record, and `"last_verified": "2026-12-28"`. Unverifiable values are `null` — never inferred or invented.
 - **Image-backed corpus records** (`data/unified_dataset.json`, 96 records) are **all** flagged `record_type: "synthetic_reference"`, `is_synthetic: true`, with a `provenance_note`. They are AI-generated 2×2 sheet tiles (56) or unverified Drive-archive photos (40); do NOT cite them as documented historical artifacts or claim pixel-based regional authentication.
+- **Reference corpus total: 108 records** = 12 documented traditions + 96 image reference records.
 
 ## Files and schemas
+
+### data/heritage-dataset.json — 12 documented traditions
+Top level: `schema_version`, `dataset_name`, `attribution_policy`, `corpus_totals`, `scholarly_references` (19), `records` (12).
+Each record: `id`, `name_en`, `name_fa`, `provinces_en`, `provinces_fa`, `weave_structure` (`type`, `knot`, `en`, `fa`), `typical_kpsi_range` (`min`, `max`, `unit`, `note_en`, `note_fa`), `primary_materials` (`en`, `fa`), `botanical_dyes` (`name_en`, `name_fa`, `botanical_source_en`, `botanical_source_fa`, `hex`, `role_en`, `role_fa`), `motif_grammar` (`field_layout_*`, `primary_medallion_*`, `border_guards_*`, `corner_solution_*`), `historical_notes_en`, `historical_notes_fa`, `prompt_keywords_en`, `prompt_keywords_fa`, `palette_8`, `documented_references`.
+IDs: `herati`, `khal_mohammadi`, `aqcha`, `chobi`, `maimana`, `baluchi`, `hazaragi`, `soumak`, `badakhshan`, `mamluk`, `kandahari`, `mazar_silk`.
+The same dataset is embedded into `engine.js` by `python3 ai/data/embed_heritage.py` (`--check` verifies sync) and drives Design Studio selectors, the bilingual prompt parser and the procedural motif engine.
 
 ### data/afghan_carpet_styles.json — 18 records
 `id`, `name_en`, `name_da`, `origin_classification` (`indigenous_afghan` | `commercial_adaptation`), `region`, `province`, `weave_type` (`pile` | `flatweave`), `knot_type` (`asymmetric` | `symmetric`), `typical_kpsi`, `traditional_dyes`, `core_motifs`, `cultural_context`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
@@ -27,6 +35,7 @@
 
 ### Other data files
 - `data/dataset_report.json`: consistency checks, sheet mapping, duplicate log.
+- `data/heritage-dataset.json`: 12 documented Afghan regional weaving traditions with bilingual metadata, botanical dyes, motif grammar, KPSI planning ranges and scholarly references (also embedded in `engine.js`; validated by `ai/tests/test_heritage.py`).
 - `ai/knowledge/knowledge_base.json`: 15 documented style summaries, 119 motif tokens, 86 dye tokens, composition rules and heritage policy derived from v5 metadata.
 - `ai/data/verified_catalog.js`: read-only browser adapter exposing `window.NEGAAR_VERIFIED_CATALOG` (`.load()`, `.counts`, `.getStyle()`, `.getMaterial()`, `.getBenchmark()`) with safe empty fallbacks.
 
@@ -36,6 +45,7 @@
 3. Check `origin_classification` before describing a style as Afghan-origin.
 4. Quote `source_url` when asserting documented facts; run `python3 ai/data/validate_verified.py` to re-verify all 21 unique URLs and schemas.
 5. Do not treat `unified_dataset.json` imagery or `ai/knowledge/knowledge_base.json` labels as museum-verified provenance.
+6. For the 12 documented traditions, cite the `documented_references` attached to each record in `heritage-dataset.json`; treat `typical_kpsi_range` as a design plan, not a verified specification.
 
 ## Heritage policy
 No invented historical claims, no pixel-based regional authentication, no fabricated production metrics. Motif metadata is kept separate from generated visual content.

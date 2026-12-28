@@ -65,28 +65,64 @@
   $('langFa').addEventListener('click', () => { S.lang = 'fa'; localStorage.setItem('negaar-lang', 'fa'); applyLang(); });
 
   /* ================= selects ================= */
-  const STYLES = [
-    ['', 'auto'], ['gul', 'gul'], ['filpai', 'filpai'], ['boteh', 'boteh'],
-    ['lachak', 'lachak'], ['herati', 'herati'], ['baluchi', 'baluchi'], ['geometric', 'geometric'],
+  const HERITAGE = (typeof HERITAGE_RECORDS !== 'undefined') ? HERITAGE_RECORDS : [];
+  const TRAD_STYLES = HERITAGE.map((r) => [r.id, r.id]);
+  const LEGACY_STYLES = [
+    ['gul', 'gul'], ['filpai', 'filpai'], ['boteh', 'boteh'],
+    ['lachak', 'lachak'], ['geometric', 'geometric'],
     ['modern', 'modern'], ['kilim', 'kilim'], ['bam', 'bam'], ['floral', 'floral'],
   ];
+  const STYLES = [['', 'auto']].concat(TRAD_STYLES, LEGACY_STYLES);
+  const TRAD_PALETTE_KEYS = HERITAGE.map((r) => r.id);
+  const LEGACY_PALETTE_KEYS = ['traditional', 'gulred', 'sistani', 'modern', 'moderncool', 'pastel', 'custom'];
   const PAL_LABELS = {
+    herati: 'paletteHerati', khal_mohammadi: 'paletteKhalMohammadi', aqcha: 'paletteAqcha',
+    chobi: 'paletteChobi', maimana: 'paletteMaimana', baluchi: 'paletteBaluchi',
+    hazaragi: 'paletteHazaragi', soumak: 'paletteSoumak', badakhshan: 'paletteBadakhshan',
+    mamluk: 'paletteMamluk', kandahari: 'paletteKandahari', mazar_silk: 'paletteMazarSilk',
     traditional: 'paletteTraditional', gulred: 'paletteGulRed', sistani: 'paletteSistani',
-    baluchi: 'paletteBaluchi', modern: 'paletteModern', moderncool: 'paletteModern2',
-    pastel: 'palettePastel', custom: 'paletteCustom',
+    modern: 'paletteModern', moderncool: 'paletteModern2', pastel: 'palettePastel',
+    custom: 'paletteCustom',
   };
   const SIZES = [[40, 60], [80, 120], [80, 300], [120, 180], [200, 300], [250, 350], [300, 400], ['custom']];
+  let paletteTouched = false;
+
+  function legacyStyleLabel(v, t) {
+    const d = t['d_' + v] || v;
+    return d.split('—')[0].split(':')[0];
+  }
+  /* Selecting a documented tradition (or typing its name) syncs the matching
+     botanical dye palette until the user picks a palette manually. */
+  function applyTraditionPalette(styleId) {
+    if (paletteTouched || !styleId || !isHeritagePalette(styleId)) return false;
+    if (S.paletteKind === styleId) return false;
+    S.paletteKind = styleId;
+    S.colors = (PALETTES[styleId] || PALETTES.traditional).slice();
+    if ($('inPalette')) $('inPalette').value = styleId;
+    renderSwatches();
+    return true;
+  }
 
   function buildSelects() {
     const t = T();
+    const fa = S.lang === 'fa';
     const st = $('inStyle');
-    st.innerHTML = STYLES.map(([v, k]) =>
-      `<option value="${v}">${v ? t['d_' + v].split('—')[0].split(':')[0] : (t.autoStyle || 'Engine picks the best fit')}</option>`).join('');
+    const autoOpt = `<option value="">${t.autoStyle || 'Engine picks the best fit'}</option>`;
+    const tradOpts = HERITAGE.map((r) =>
+      `<option value="${r.id}">${fa ? r.name_fa : r.name_en}</option>`).join('');
+    const legacyOpts = LEGACY_STYLES.map(([v]) =>
+      `<option value="${v}">${legacyStyleLabel(v, t)}</option>`).join('');
+    st.innerHTML = autoOpt +
+      `<optgroup label="${t.styleGroupTraditions || 'Documented Afghan traditions'}">${tradOpts}</optgroup>` +
+      `<optgroup label="${t.styleGroupLegacy || 'Classic studio motifs'}">${legacyOpts}</optgroup>`;
     st.value = S.style;
 
     const pa = $('inPalette');
-    pa.innerHTML = Object.keys(PAL_LABELS).map((k) =>
-      `<option value="${k}">${t[PAL_LABELS[k]]}</option>`).join('');
+    const palOpts = (keys) => keys.map((k) =>
+      `<option value="${k}">${t[PAL_LABELS[k]] || k}</option>`).join('');
+    pa.innerHTML =
+      `<optgroup label="${t.paletteGroupTraditions || 'Botanical dye palettes'}">${palOpts(TRAD_PALETTE_KEYS)}</optgroup>` +
+      `<optgroup label="${t.paletteGroupLegacy || 'Classic palettes'}">${palOpts(LEGACY_PALETTE_KEYS)}</optgroup>`;
     pa.value = S.paletteKind;
 
     const sz = $('inSize');
@@ -132,7 +168,7 @@
       b.style.background = c;
       b.dataset.name = c.toUpperCase();
       b.title = c.toUpperCase();
-      b.addEventListener('click', () => colorPicker(c, (hex) => { S.colors[i] = hex; renderSwatches(); toast(hex.toUpperCase()); }));
+      b.addEventListener('click', () => colorPicker(c, (hex) => { paletteTouched = true; S.colors[i] = hex; renderSwatches(); toast(hex.toUpperCase()); }));
       box.appendChild(b);
     });
   }
@@ -170,8 +206,9 @@
     if (parsed.style && parsed.style !== S.style) {
       S.style = parsed.style;
       $('inStyle').value = parsed.style;
+      applyTraditionPalette(parsed.style);
     }
-    if (parsed.colors.length) {
+    if (parsed.colors.length && !isHeritagePalette(S.paletteKind)) {
       const cols = S.colors.slice();
       parsed.colors.forEach((fam, i) => {
         const arr = SHADES[fam];
@@ -181,8 +218,12 @@
       renderSwatches();
     }
   });
-  $('inStyle').addEventListener('change', (e) => { S.style = e.target.value; });
+  $('inStyle').addEventListener('change', (e) => {
+    S.style = e.target.value;
+    applyTraditionPalette(S.style);
+  });
   $('inPalette').addEventListener('change', (e) => {
+    paletteTouched = true;
     S.paletteKind = e.target.value;
     S.colors = (PALETTES[S.paletteKind] || PALETTES.traditional).slice();
     renderSwatches();
@@ -308,7 +349,8 @@
     S.designs.forEach((d, i) => {
       const card = document.createElement('div');
       card.className = 'card';
-      const trad = ['gul', 'filpai', 'boteh', 'lachak', 'herati', 'baluchi', 'geometric'].includes(d.style);
+      const trad = ['gul', 'filpai', 'boteh', 'lachak', 'herati', 'baluchi', 'geometric'].includes(d.style) ||
+        !!(typeof heritageStyle === 'function' && heritageStyle(d.style));
       card.innerHTML = `
         <canvas></canvas>
         <div class="card-body">
@@ -1056,6 +1098,7 @@
       S.densityKpsi = r.densityKpsi != null ? r.densityKpsi : null;
       S.style = r.style || '';
       S.paletteKind = r.paletteKind || 'traditional';
+      paletteTouched = true;
       if (r.border) S.border = { ...S.border, ...r.border };
       $('inDesc').value = r.desc || '';
       recipeDesign = generateDesign({
