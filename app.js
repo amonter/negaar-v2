@@ -59,6 +59,8 @@
     if ($('btnRestore')) $('btnRestore').textContent = T().restoreDesign;
     if (S.map) openMap(S.map, { keepView: true });
     renderTextileToggle();
+    /* Re-render visible result cards so dynamic pattern subtitles follow the UI language. */
+    if (S.designs.length && $('results') && !$('results').hidden) renderCards();
   }
 
   $('langEn').addEventListener('click', () => { S.lang = 'en'; localStorage.setItem('negaar-lang', 'en'); applyLang(); });
@@ -307,16 +309,27 @@
          neither crash the page nor wipe the designs already on screen.
          Previous results stay until at least one new design is ready. */
       const prevDesigns = S.designs;
-      const { designs, errors } = generateDesignList((i) => ({
-        seed: (Date.now() + i * 104729 + Math.floor(Math.random() * 1e9)) >>> 0,
-        sizeCm: S.sizeCm,
-        complexity: S.complexity,
-        paletteKind: S.paletteKind,
-        desc,
-        style: parsed.style || S.style || null,
-        densityKpsi: S.densityKpsi,
-        border: { ...S.border },
-      }), S.count);
+      /* Distinct random seed for every card: enforce uniqueness inside the
+         batch; generateDesignList additionally rejects duplicate knot matrices. */
+      const batchBase = ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0);
+      const usedSeeds = new Set();
+      const { designs, errors } = generateDesignList((i) => {
+        let seed;
+        do {
+          seed = (batchBase + i * 104729 + Math.floor(Math.random() * 0x3fffffff)) >>> 0;
+        } while (usedSeeds.has(seed));
+        usedSeeds.add(seed);
+        return {
+          seed,
+          sizeCm: S.sizeCm,
+          complexity: S.complexity,
+          paletteKind: S.paletteKind,
+          desc,
+          style: parsed.style || S.style || null,
+          densityKpsi: S.densityKpsi,
+          border: { ...S.border },
+        };
+      }, S.count);
       // user-edited colors override the generated palette (legacy behavior)
       designs.forEach((d) => {
         d.palette = S.colors.map((c, j) => (S.paletteKind === 'custom' ? c : (j < 3 && parsed.colors.length ? d.palette[j] : c)));
@@ -351,6 +364,10 @@
       card.className = 'card';
       const trad = ['gul', 'filpai', 'boteh', 'lachak', 'herati', 'baluchi', 'geometric'].includes(d.style) ||
         !!(typeof heritageStyle === 'function' && heritageStyle(d.style));
+      const dynSummary = d.patternSummary && (d.patternSummary[S.lang] || d.patternSummary.en);
+      const cardSummary = dynSummary || T()['d_' + d.style] || '';
+      const meterLine = `${d.sizeCm[0]}×${d.sizeCm[1]} cm • ${d.W}×${d.H} ${T().phKnots}`
+        + (d.densityKpsi != null ? ` • ~${d.kpsi} ${T().plannedKpsi}` : '');
       card.innerHTML = `
         <canvas></canvas>
         <div class="card-body">
@@ -358,8 +375,8 @@
             <span class="badge ${trad ? '' : 'mod'}">${d.style}</span>
             ${d.fromRefine ? '<span class="badge fav">✦ ' + T().refineGo + '</span>' : ''}
           </div>
-          <p class="card-desc">${T()['d_' + d.style] || ''}</p>
-          <p class="card-desc">${d.sizeCm[0]}×${d.sizeCm[1]} cm • ${d.W}×${d.H} ${T().phKnots}</p>
+          <p class="card-desc"></p>
+          <p class="card-desc"></p>
           <div class="card-actions">
             <button type="button" class="primary mkmap">${T().makeMap}</button>
             <button type="button" class="btn2 redraw" title="${T().redraw}">↻</button>
@@ -369,13 +386,19 @@
             <button type="button" class="btn2 refinego">${T().refineGo}</button>
           </div>
         </div>`;
+      const descEls = card.querySelectorAll('.card-desc');
+      if (descEls[0]) descEls[0].textContent = cardSummary;
+      if (descEls[1]) descEls[1].textContent = meterLine;
       const cv = card.querySelector('canvas');
       /* P0/micro-weave: render the fine micro-knot preview twin (logical map grid stays exact) */
       try { renderCard(cv, getPreviewDesign(d), { textile: S.textilePreview }); } catch (_) { /* card shows without preview */ }
       cv.addEventListener('click', () => openMap(d));
       card.querySelector('.mkmap').addEventListener('click', () => openMap(d));
       card.querySelector('.redraw').addEventListener('click', () => {
-        const seed = (d.seed + 104729 + Math.floor(Math.random() * 1e9)) >>> 0;
+        let seed = (d.seed + 104729 + Math.floor(Math.random() * 1e9)) >>> 0;
+        for (let t = 0; t < 10 && S.designs.some((x, j) => j !== i && x.seed === seed); t++) {
+          seed = (seed + 0x9E3779B1) >>> 0;
+        }
         const r = safeGenerateDesign({ ...d, seed });
         if (!r.ok) { toast(T().genError); return; }   // current design stays
         const nd = r.design;
@@ -389,7 +412,10 @@
         const note = inp.value.trim();
         /* TASK02: refinement failures keep the current design on screen */
         try {
-          const nd = refineDesign(d, note, 1 + Math.floor(Math.random() * 3));
+          let nd = refineDesign(d, note, 1 + Math.floor(Math.random() * 3));
+          for (let t = 0; t < 8 && S.designs.some((x, j) => j !== i && x.seed === nd.seed); t++) {
+            nd = refineDesign(d, note, 1 + Math.floor(Math.random() * 5));
+          }
           nd.fromRefine = true;
           S.designs[i] = nd;
           renderCards();
@@ -537,8 +563,10 @@
     const cell = mapCellFor(d);
     S.mapCell = cell;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    renderWeavingMap($('mapCanvas'), { W: d.W, H: d.H, palette: S.mapColors, grid: d.grid },
-                     cell, { dpr });
+    renderWeavingMap($('mapCanvas'), {
+      W: d.W, H: d.H, palette: S.mapColors, grid: d.grid,
+      style: d.style, sizeCm: d.sizeCm, kpsi: d.kpsi, densityKpsi: d.densityKpsi,
+    }, cell, { dpr });
     renderLegend(d.grid);
     const lbl = $('zoomLbl');
     if (lbl) lbl.textContent = (S.mapZoom === 'fit' ? T().zoomFit + ' · ' : '') +
@@ -898,9 +926,10 @@
     for (let i = 0; i < view.length; i++) counts[view[i]]++;
     const total = view.length;
     const box = $('legend');
+    const fmtN = (n) => n.toLocaleString(S.lang === 'fa' ? 'fa-AF' : 'en-US');
     box.innerHTML = counts.map((n, i) => n
       ? `<div class="legend-item"><span class="legend-dot" style="background:${S.mapColors[i]}"></span>
-         <span>${i + 1} — ${S.mapColors[i].toUpperCase()}</span><small>${Math.round(n / total * 100)}%</small></div>`
+         <span>${i + 1} — ${S.mapColors[i].toUpperCase()}</span><small>${fmtN(n)} · ${Math.round(n / total * 100)}%</small></div>`
       : '').join('');
   }
 
@@ -928,7 +957,8 @@
     // Safe browser canvas bounds (never drop a knot: only cap pixel scale).
     const maxCellW = Math.floor(15000 / d.W), maxCellH = Math.floor(15000 / d.H);
     cell = clamp(cell, 1, Math.max(1, Math.min(24, maxCellW, maxCellH)));
-    const st = { W: d.W, H: d.H, palette: S.mapColors, grid: d.grid };
+    const st = { W: d.W, H: d.H, palette: S.mapColors, grid: d.grid, style: d.style,
+                 sizeCm: d.sizeCm, kpsi: d.kpsi, densityKpsi: d.densityKpsi };
     const cv = document.createElement('canvas');
     renderWeavingMap(cv, st, cell, { legend: true });
     cv.toBlob((blob) => {

@@ -318,30 +318,43 @@ function buildPalette(kind, desc, rng) {
 }
 
 /* -------- weave plan: cm -> knot grid --------
-   TASK02: visual detail (complexity) and real knot density are separate
-   knobs. When `densityKpsi` is given, it drives the grid dimensions and the
-   reported kpsi is recomputed from the FINAL (possibly clamped) grid — a
-   plan, never a verified weaving specification. densityKpsi == null keeps
-   the exact legacy behavior (complexity-driven, legacy-reported kpsi). */
+   Physical sizing from real knot density: KPSI = knots per square inch, so
+   the linear knot pitch is sqrt(KPSI) knots per inch. For a 200×300 cm
+   carpet at 60 KPSI: 78.74×118.11 in × 7.746 = 610×915 knots (≈558k knots).
+   Detail/complexity never alters knot density when a density is selected.
+   If an extreme custom size/density exceeds the safe browser matrix limit,
+   BOTH axes are scaled proportionally (preserving the exact aspect ratio)
+   and the reported kpsi is recomputed from the final grid — never faked. */
+const MAX_KNOT_AXIS = 1600;
 function weavePlan(sizeCm, complexity, rng, densityKpsi) {
-  /* Exact physical knot resolution: 1 matrix cell = 1 knot.
-     No 180-knot cap — dimensions × planned density determine the true matrix.
-     Upper bound 1200 knots/axis protects browser memory at extreme sizes. */
-  if (densityKpsi == null) {
-    const kpsi = 25 + 95 * complexity;               // knots per inch²
-    const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(kpsi)), 16, 1200);
-    const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(kpsi)), 16, 1200);
-    return { W, H, kpsi: Math.round(kpsi) };
+  const wCm = clamp(+((sizeCm && sizeCm[0]) || 80), 1, 1000);
+  const hCm = clamp(+((sizeCm && sizeCm[1]) || 120), 1, 1000);
+  const wIn = wCm / 2.54, hIn = hCm / 2.54;
+  const explicit = densityKpsi != null;
+  const requestedKpsi = explicit
+    ? clamp(+densityKpsi || 25, 10, 400)
+    : (25 + 95 * complexity);
+  const linear = Math.sqrt(requestedKpsi);
+  let W = Math.max(16, Math.round(wIn * linear));
+  let H = Math.max(16, Math.round(hIn * linear));
+  let capped = false;
+  const longest = Math.max(W, H);
+  if (longest > MAX_KNOT_AXIS) {
+    const s = MAX_KNOT_AXIS / longest;
+    W = Math.max(16, Math.round(W * s));
+    H = Math.max(16, Math.round(H * s));
+    capped = true;
   }
-  const k = clamp(+densityKpsi || 25, 10, 400);      // planned kpsi (10..400)
-  const W = clamp(Math.round((sizeCm[0] / 2.54) * Math.sqrt(k)), 16, 1200);
-  const H = clamp(Math.round((sizeCm[1] / 2.54) * Math.sqrt(k)), 16, 1200);
-  /* true density implied by the final knot count: knots / (w_cm × h_cm in in²) */
-  const wIn = sizeCm[0] / 2.54, hIn = sizeCm[1] / 2.54;
-  const kpsiTrue = (wIn > 0 && hIn > 0)
-    ? Math.round((W * H) / (wIn * hIn))
-    : Math.round(k);
-  return { W, H, kpsi: kpsiTrue };
+  W = clamp(W, 16, MAX_KNOT_AXIS);
+  H = clamp(H, 16, MAX_KNOT_AXIS);
+  /* true density implied by the final grid: knots / (width_in × height_in) */
+  const impliedKpsi = (wIn > 0 && hIn > 0) ? (W * H) / (wIn * hIn) : requestedKpsi;
+  return {
+    W, H,
+    kpsi: Math.round(capped ? impliedKpsi : requestedKpsi),
+    requestedKpsi: Math.round(requestedKpsi),
+    capped,
+  };
 }
 
 /* -------- border thickness layout -------- */
@@ -444,17 +457,64 @@ function safeGenerateDesign(opts) {
   }
 }
 
+/* Fast FNV-1a fingerprint of the exact knot matrix + style + palette:
+   used only to guarantee no duplicate cards within a batch. */
+function designSignature(design) {
+  let h = 2166136261 >>> 0;
+  const g = design.grid || [];
+  const n = g.length;
+  /* stride sampling for huge matrices (still includes palette + dimensions) */
+  const stride = n > 250000 ? 7 : 1;
+  for (let i = 0; i < n; i += stride) {
+    h ^= (g[i] + 1);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const pal = design.palette || [];
+  for (let i = 0; i < pal.length; i++) {
+    for (let k = 0; k < pal[i].length; k++) {
+      h ^= pal[i].charCodeAt(k);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+  }
+  for (let k = 0; k < (design.style || '').length; k++) {
+    h ^= design.style.charCodeAt(k);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return `${design.W}x${design.H}:${h >>> 0}`;
+}
+
 function generateDesignList(makeOpts, count) {
   const n = clamp(Math.floor(+count || 0), 1, 12);
   const designs = [];
   const errors = [];
+  const usedSeeds = new Set();
+  const usedSignatures = new Set();
   for (let i = 0; i < n; i++) {
-    let opts = null;
-    try { opts = makeOpts(i); }
+    let baseOpts = null;
+    try { baseOpts = makeOpts(i); }
     catch (e) { errors.push({ index: i, error: (e && e.message) || 'bad options' }); continue; }
-    const r = safeGenerateDesign(opts);
-    if (r.ok) designs.push(r.design);
-    else errors.push({ index: i, error: r.error });
+    let seed = (baseOpts && baseOpts.seed != null ? +baseOpts.seed : (Date.now() + i * 104729)) >>> 0;
+    let accepted = null;
+    let lastError = null;
+    /* Enforce zero duplicate seeds AND zero duplicate knot matrices. Distinct
+       seeds normally vary each composition organically; the retry loop is a
+       deterministic safety net for near-degenerate styles/palettes. */
+    for (let attempt = 0; attempt < 10; attempt++) {
+      while (usedSeeds.has(seed)) seed = (seed + 0x9E3779B1) >>> 0;
+      const opts = Object.assign({}, baseOpts, { seed });
+      const r = safeGenerateDesign(opts);
+      if (!r.ok) { lastError = r.error || 'generation failed'; break; }
+      const sig = designSignature(r.design);
+      if (!usedSignatures.has(sig)) {
+        usedSeeds.add(seed);
+        usedSignatures.add(sig);
+        accepted = r.design;
+        break;
+      }
+      seed = (seed + 0x9E3779B1) >>> 0;
+    }
+    if (accepted) designs.push(accepted);
+    else errors.push({ index: i, error: lastError || 'duplicate design after retries' });
   }
   return { designs, errors };
 }
@@ -507,6 +567,10 @@ function parseSavedDesign(raw) {
       fromRefine: !!o.fromRefine,
       border: (o.border && o.border.metrics) ? o.border : null,
       densityKpsi: (+o.densityKpsi > 0) ? +o.densityKpsi : null,
+      knots: (+o.knots > 0) ? +o.knots : W * H,
+      weaveKind: (o.weaveKind === 'flat' || o.weaveKind === 'pile') ? o.weaveKind : null,
+      patternMeta: (o.patternMeta && typeof o.patternMeta === 'object') ? o.patternMeta : null,
+      patternSummary: (o.patternSummary && typeof o.patternSummary === 'object') ? o.patternSummary : null,
       grid,
     };
   } catch (_) {
