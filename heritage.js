@@ -139,37 +139,40 @@
   function renderMapSvg() {
     const map = DATA.map;
     const tf = t();
+    const active = centerById(state.activeCenter);
+    const provinces = map.provinces.map((p) =>
+      `<path class="map-province" data-province="${esc(p.id)}" d="${p.d}"></path>`
+    ).join('');
     const regions = map.centers.map((c) =>
       `<path class="map-region${c.id === state.activeCenter ? ' active' : ''}" data-center="${c.id}" d="${map.regions[c.id]}"></path>`
     ).join('');
-    const boundaries = map.boundaries.map((d) => `<path class="map-boundary" d="${d}"></path>`).join('');
     $('mapSvg').innerHTML =
       `<title id="mapSvgTitle">${esc(tf.mapSvgLabel)}</title>` +
       `<defs>` +
         `<radialGradient id="mapFill" cx="44%" cy="36%" r="78%">` +
           `<stop offset="0" stop-color="#19305B"/><stop offset="0.55" stop-color="#0F1A3A"/><stop offset="1" stop-color="#091226"/>` +
         `</radialGradient>` +
+        `<radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">` +
+          `<stop offset="0" stop-color="#F4E3B2" stop-opacity=".58"/><stop offset="0.45" stop-color="#D4AF37" stop-opacity=".24"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>` +
+        `</radialGradient>` +
         `<linearGradient id="mapGold" x1="0" y1="0" x2="1" y2="1">` +
           `<stop offset="0" stop-color="#F3D98E"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#A17A1F"/>` +
         `</linearGradient>` +
+        `<clipPath id="mapClip"><path d="${map.countryPath}"></path></clipPath>` +
       `</defs>` +
-      `<g class="map-graticule" aria-hidden="true">` +
-        `<path d="M80 140 C260 118 620 118 830 140"/><path d="M60 250 C260 228 640 228 850 250"/>` +
-        `<path d="M60 360 C260 340 620 344 830 370"/><path d="M110 460 C300 452 600 458 780 478"/>` +
-        `<path d="M220 60 C208 200 212 380 250 520"/><path d="M420 40 C410 200 414 380 444 528"/>` +
-        `<path d="M620 40 C610 180 610 340 600 480"/>` +
-      `</g>` +
       `<path class="map-country" d="${map.countryPath}"></path>` +
-      `<path class="map-country-inner" d="${map.countryPath}"></path>` +
+      `<g class="map-graticule" clip-path="url(#mapClip)" aria-hidden="true"><path d="${map.graticulePath}"></path></g>` +
+      `<g class="map-route-layer" clip-path="url(#mapClip)" aria-hidden="true"><path class="map-route" d="${map.routePath}"></path></g>` +
+      `<g class="map-provinces" aria-hidden="true">${provinces}</g>` +
+      `<circle class="map-region-glow" id="mapRegionGlow" cx="${active.x}" cy="${active.y}" r="112" fill="url(#mapGlow)" aria-hidden="true"></circle>` +
       `<g class="map-regions">${regions}</g>` +
-      `<g class="map-boundaries" aria-hidden="true">${boundaries}</g>` +
-      `<path class="map-route" d="${map.routePath}" aria-hidden="true"></path>` +
-      `<g class="map-compass" transform="translate(812 472)" aria-hidden="true">` +
+      `<path class="map-country-border" d="${map.countryPath}"></path>` +
+      `<g class="map-compass" transform="translate(812 478)" aria-hidden="true">` +
         `<circle r="22"/><circle r="14" opacity=".5"/>` +
         `<path d="M0 -20 L4 -4 L20 0 L4 4 L0 20 L-4 4 L-20 0 L-4 -4 Z" fill="url(#mapGold)" stroke="none"/>` +
         `<text x="0" y="-27" text-anchor="middle">N</text>` +
       `</g>` +
-      `<text class="map-label" x="704" y="432" text-anchor="middle">${state.lang === 'fa' ? 'افغانستان' : 'AFGHANISTAN'}</text>`;
+      `<text class="map-label" x="692" y="488" text-anchor="middle">${state.lang === 'fa' ? 'افغانستان' : 'AFGHANISTAN'}</text>`;
   }
 
   function renderPins() {
@@ -229,6 +232,9 @@
       b.setAttribute('aria-pressed', String(on));
     });
     $('mapSvg').querySelectorAll('.map-region').forEach((p) => p.classList.toggle('active', p.dataset.center === id));
+    const active = centerById(id);
+    const glow = $('mapRegionGlow');
+    if (glow) { glow.setAttribute('cx', active.x); glow.setAttribute('cy', active.y); }
     $('centerChips').querySelectorAll('.ht-center-chip').forEach((b) => {
       const on = b.dataset.center === id;
       b.classList.toggle('active', on);

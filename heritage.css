@@ -206,23 +206,29 @@ html[dir="rtl"] .ht-hero-lead{font-size:16px;line-height:2.05}
 .ht-map-coords{font-size:10px;letter-spacing:.16em;color:var(--muted-2);font-weight:600}
 .ht-map-stage{position:relative;width:100%;margin:0 auto;flex:1;display:flex;align-items:center}
 .ht-map-stage svg{width:100%;height:auto;overflow:visible}
-#mapSvg .map-graticule{fill:none;stroke:rgba(212,175,55,.09);stroke-width:.8}
-#mapSvg .map-country{fill:#0F1A3A;stroke:var(--gold);stroke-width:2.4;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
-#mapSvg .map-country-inner{fill:url(#mapFill);stroke:none}
+#mapSvg .map-graticule{fill:none;stroke:rgba(212,175,55,.12);stroke-width:.55;vector-effect:non-scaling-stroke;pointer-events:none}
+#mapSvg .map-country{fill:url(#mapFill);stroke:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+#mapSvg .map-country-border{fill:none;stroke:#D4AF37;stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;filter:drop-shadow(0 0 7px rgba(212,175,55,.24))}
+#mapSvg .map-route-layer{pointer-events:none}
+#mapSvg .map-route{fill:none;stroke:rgba(231,201,122,.44);stroke-width:1.25;stroke-dasharray:1.5 6.5;stroke-linecap:round;animation:htRoute 26s linear infinite;vector-effect:non-scaling-stroke}
+#mapSvg .map-province{
+  fill:rgba(15,26,58,.34);stroke:rgba(212,175,55,.32);stroke-width:0.6;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;pointer-events:none;transition:fill .35s var(--ease);
+}
+#mapSvg .map-region-glow{opacity:.95;pointer-events:none;mix-blend-mode:screen;transition:opacity .35s var(--ease)}
 #mapSvg .map-region{
-  fill:rgba(212,175,55,0.015);stroke:rgba(212,175,55,.16);stroke-width:1;stroke-linejoin:round;
-  transition:fill .45s var(--ease),stroke .45s var(--ease),filter .45s var(--ease);cursor:pointer;
+  fill:rgba(212,175,55,0);stroke:transparent;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  transition:fill .45s var(--ease),stroke .45s var(--ease),filter .45s var(--ease);cursor:pointer;pointer-events:all;
 }
-#mapSvg .map-region:hover{fill:rgba(212,175,55,.08)}
+#mapSvg .map-region:hover{fill:rgba(212,175,55,.10);stroke:rgba(212,175,55,.6)}
 #mapSvg .map-region.active{
-  fill:rgba(212,175,55,.24);stroke:var(--gold);stroke-width:1.9;
-  filter:drop-shadow(0 0 14px rgba(212,175,55,.55));
+  fill:rgba(212,175,55,.26);stroke:#D4AF37;stroke-width:1.5;
+  filter:drop-shadow(0 0 12px rgba(212,175,55,.58));
 }
-#mapSvg .map-boundary{fill:none;stroke:rgba(212,175,55,.26);stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round}
-#mapSvg .map-route{fill:none;stroke:rgba(231,201,122,.52);stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round;animation:htRoute 26s linear infinite}
 #mapSvg .map-compass{fill:none;stroke:rgba(212,175,55,.5);stroke-width:1}
 #mapSvg .map-compass text{fill:var(--gold-2);font-size:10px;font-family:var(--ui);font-weight:700;letter-spacing:.12em}
 #mapSvg .map-label{fill:rgba(247,243,235,.52);font-family:var(--serif);font-size:11px;letter-spacing:.28em;font-weight:600}
+html[dir="rtl"] #mapSvg .map-label{font-family:var(--fa);letter-spacing:.06em}
 .ht-pin-layer{position:absolute;inset:0;pointer-events:none}
 .ht-pin{
   pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
@@ -260,6 +266,7 @@ html[dir="rtl"] .ht-pin-label{font-family:var(--fa);font-size:10.5px;letter-spac
 .ht-pin.label-right .ht-pin-label{left:calc(100% + 10px);top:50%;transform:translateY(-50%)}
 .ht-pin.label-top .ht-pin-label{bottom:calc(100% + 9px);left:50%;transform:translateX(-50%)}
 .ht-pin.label-bottom .ht-pin-label{top:calc(100% + 9px);left:50%;transform:translateX(-50%)}
+.ht-pin.label-bottom-right .ht-pin-label{top:calc(100% + 9px);left:4px;transform:none}
 .ht-pin.active .ht-pin-label,.ht-pin:hover .ht-pin-label{
   border-color:rgba(212,175,55,.75);background:rgba(15,26,58,.94);color:#FFF6DD;
 }
@@ -634,8 +641,9 @@ html[dir="rtl"] .ht-dye-hex{text-align:right}
   .ht-map-coords{display:none}
   .ht-map-hint{font-size:10.5px}
   .ht-map-stage{padding:0}
-  .ht-pin{width:29px;height:29px;font-size:10px}
-  .ht-pin::before{inset:-5px}
+  .ht-pin{width:23px;height:23px;font-size:8.5px}
+  .ht-pin::before{inset:-4px}
+  .ht-pin.active{transform:translate(-50%,-50%) scale(1.1)}
   .ht-pin-label{display:none}
   .ht-center-chips{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 0 4px;scrollbar-width:none}
   .ht-center-chips::-webkit-scrollbar{display:none}

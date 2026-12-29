@@ -82,7 +82,7 @@ class HeritageTreasuryTests(unittest.TestCase):
         for cid in expected:
             self.assertIn(f"id: '{cid}'", self.data, f"centre {cid}")
             self.assertIn(f"{cid}: 'M", self.data, f"region polygon {cid}")
-            self.assertIn(f"data-center=", self.js)
+            self.assertIn("data-center=", self.js)
         for phrase in (
             "Faryab / Maimana & Andkhoy",
             "Jowzjan / Aqcha & Qarqin",
@@ -92,9 +92,30 @@ class HeritageTreasuryTests(unittest.TestCase):
             "Nimroz, Farah & Adraskan",
         ):
             self.assertIn(phrase, self.data)
-        self.assertIn("map-country", self.js)
+        self.assertIn("map-country-border", self.js)
+        self.assertIn("map-province", self.js)
+        self.assertIn("map-region-glow", self.js)
         self.assertIn("map-route", self.js)
-        self.assertIn("map-boundary", self.js)
+
+    def test_authentic_geographic_map(self):
+        # GADM 4.1 admin-0/admin-1 geometry, projected with Albers Equal-Area Conic.
+        self.assertIn("GADM 4.1", self.data)
+        self.assertIn("Albers Equal-Area Conic", self.data)
+        self.assertIn("graticulePath", self.data)
+        self.assertIn("provinces: [", self.data)
+        for province in ("Badakhshan", "Bamyan", "Daykundi", "Panjshir", "Kandahar", "Hirat", "Nimroz"):
+            self.assertIn(f"name: '{province}'", self.data)
+        # Provincial fills/strokes and crisp national border in CSS.
+        self.assertIn(".map-province", self.css)
+        self.assertIn("stroke-width:0.6", self.css)
+        self.assertIn("vector-effect:non-scaling-stroke", self.css)
+        self.assertIn("stroke:#D4AF37", self.css)
+        # Real lat/lon-anchored pins plus clamped graticule/viewport rendering.
+        for token in ("mapClip", 'clip-path="url(#mapClip)"', "mapRegionGlow", "state.activeCenter"):
+            self.assertIn(token, self.js)
+        # Collision-safe label slots (dense northern cluster uses bottom-right for Balkh).
+        self.assertIn("labelPos: 'bottom-right'", self.data)
+        self.assertIn(".ht-pin.label-bottom-right .ht-pin-label", self.css)
 
     def test_spotlight_and_jump(self):
         for field in ("significance_en", "significance_fa", "wool_en", "wool_fa", "dossierId"):
@@ -254,6 +275,18 @@ class HeritageTreasuryTests(unittest.TestCase):
         const out = {
           centers: d.map.centers.length,
           regions: Object.keys(d.map.regions).length,
+          provinces: d.map.provinces.length,
+          provinceIds: d.map.provinces.map(p => p.id),
+          countryLen: d.map.countryPath.length,
+          graticuleLen: d.map.graticulePath.length,
+          pinsGeo: d.map.centers.every(c => Number.isFinite(c.lat) && Number.isFinite(c.lon) && Number.isFinite(c.x) && Number.isFinite(c.y)),
+          pinsInView: d.map.centers.every(c => c.x > 110 && c.x < 790 && c.y > 80 && c.y < 440),
+          badakhshanBBox: (() => {
+            const p = d.map.provinces.find(x => x.id === 'badakhshan');
+            const nums = (p.d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+            const xs = nums.filter((_, i) => i % 2 === 0), ys = nums.filter((_, i) => i % 2 === 1);
+            return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+          })(),
           timeline: d.timeline.length,
           motifs: d.motifs.length,
           dossiers: d.dossiers.length,
@@ -280,6 +313,18 @@ class HeritageTreasuryTests(unittest.TestCase):
         r = json.loads(proc.stdout)
         self.assertEqual(r["centers"], 8)
         self.assertEqual(r["regions"], 8)
+        self.assertEqual(r["provinces"], 34)
+        self.assertEqual(len(set(r["provinceIds"])), 34)
+        self.assertIn("badakhshan", r["provinceIds"])
+        self.assertIn("panjshir", r["provinceIds"])
+        self.assertIn("daykundi", r["provinceIds"])
+        self.assertGreater(r["countryLen"], 5000)
+        self.assertGreater(r["graticuleLen"], 1000)
+        self.assertTrue(r["pinsGeo"])
+        self.assertTrue(r["pinsInView"])
+        # Wakhan Corridor: Badakhshan reaches the far north-east of the 900x560 viewbox.
+        self.assertGreater(r["badakhshanBBox"]["maxX"], 760)
+        self.assertLess(r["badakhshanBBox"]["minY"], 80)
         self.assertEqual(r["timeline"], 4)
         self.assertEqual(r["motifs"], 5)
         self.assertEqual(r["dossiers"], 8)
