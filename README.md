@@ -5,7 +5,11 @@ Afghan Carpet Design Studio + modular AI platform.
 - Repo: https://github.com/amonter/negaar-v2
 
 ## Static application
-Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (210 keys per language).
+Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `heritage.html` (bilingual Afghan Heritage Treasury interactive museum and archive), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (211 keys per language).
+
+### Afghan Heritage Treasury (`heritage.html`)
+- Interactive museum-grade exhibition: custom SVG map of Afghanistan with **8 glowing weaving-centre pins** and regional spotlight (history, wool/fibre profile, botanical dye signature, jump-to-dossier); **4-era timeline ribbon**; **verbatim bilingual curatorial essay** (complete Dari original and faithful English translation); **5-item interactive motif decoder**; and **8 filterable museum dossiers** with a Curator's Deep-Dive modal (provenance, weave structure, knot type, materials, botanical dye swatches with hex, references and a link to explore that tradition in Design Studio).
+- Data lives in `heritage-data.js`; presentation and interactions in `heritage.css` / `heritage.js`. English and Dari RTL, desktop and mobile, zero dependencies beyond Google Fonts.
 
 ### Graphics architecture
 - `patterns.js`: reusable motif primitive library + **21 generators**: all **12 documented Afghan traditions** (Herati Lachak-Toranj, Khal Mohammadi, Aqcha & Daulatabad Turkmen, Chobi/Ziegler, Maimana Kilim, Baluchi Prayer & Mihrab, Hazaragi & Bamiyan, Qarqin & Andkhoy Soumak/Suzani, Badakhshan & Panjshir, Mamluk Geometric Revival, Kandahari & Southern Tribal, Mazar-i-Sharif Pure Silk & Fine Kurk) plus 9 classic studio motifs (Gul, Filpai, Boteh, Lachak, Geometric, Modern, Kilim, Bam, Floral).
@@ -22,6 +26,7 @@ Pure static site, no build step: `index.html` (landing with real generated galle
 - Reference corpus total: **108 reference records** = 12 documented traditions + 96 image reference records (56 v5 labeled tiles + 40 archive images, all flagged `synthetic_reference`).
 
 ### Core studio capabilities
+- **Heritage Treasury** (`heritage.html`): bilingual interactive exhibition with an SVG map of 8 Afghan weaving centres, 4-era timeline ribbon, verbatim Dari/English curatorial essay, 5-motif symbolism decoder and 8 filterable museum dossiers with curator modals (`heritage-data.js`, `heritage.css`, `heritage.js`).
 - **Authentic geometry**: Herati (Mahi-to-hos), subdivided octagonal Guls, Baluchi Mihrab/hooked diamonds, Filpai elephant-foot, Lachak-Toranj, multi-band hashieh/zanjireh borders with corner solutions.
 - **Woven textile renderer**: per-knot wool bevels & fiber grain, natural sheen, selvedges (`shirazeh`) and fringes; toggleable to flat weaving-grid mode.
 - **Exact 1-cell-per-knot weaving map**: master matrix = dimensions × planned kpsi (no 180 cap), fast bounded preview, exact full-res PNG (with 10×10 guides, row/column numbers, color legend) and chunked exact CSV, 1:1 Loupe inspection.
