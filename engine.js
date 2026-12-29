@@ -368,7 +368,8 @@ function borderDepthFromMetrics(m) {
   if (!m || !m.metrics) return null;
   const T = m.metrics.T, M = m.metrics.M;
   if (!(T > 0) || !(M >= 0)) return null;
-  return clamp(2 + T + M + 1, 3, 24);
+  const O = (m.metrics.outer != null ? m.metrics.outer : 2);
+  return clamp(O + T + M + 1, 3, 24);
 }
 
 function classifyRoles(grid, W, H, metrics) {

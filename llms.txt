@@ -35,6 +35,7 @@ The same dataset is embedded into `engine.js` by `python3 ai/data/embed_heritage
 
 ### Other data files
 - `data/dataset_report.json`: consistency checks, sheet mapping, duplicate log.
+- `render.js` (renderer note): previews are generated on a fine micro-knot twin grid (`previewGridDims`, target 360×540, minimum short side 280) with per-pixel pile shading, abrash, braided fringes and a 3-tier border; the logical design grid (`W`, `H`, `grid`) is unchanged and remains the exact 1-cell-per-knot source for Weaving Map PNG/CSV exports.
 - `data/heritage-dataset.json`: 12 documented Afghan regional weaving traditions with bilingual metadata, botanical dyes, motif grammar, KPSI planning ranges and scholarly references (also embedded in `engine.js`; validated by `ai/tests/test_heritage.py`).
 - `ai/knowledge/knowledge_base.json`: 15 documented style summaries, 119 motif tokens, 86 dye tokens, composition rules and heritage policy derived from v5 metadata.
 - `ai/data/verified_catalog.js`: read-only browser adapter exposing `window.NEGAAR_VERIFIED_CATALOG` (`.load()`, `.counts`, `.getStyle()`, `.getMaterial()`, `.getBenchmark()`) with safe empty fallbacks.
