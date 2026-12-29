@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afghan Heritage Treasury · گنجینه هنر افغانستان — NEGAAR Carpet AI</title>
+<meta name="description" content="Afghan Heritage Treasury — an interactive museum of Afghan carpet traditions: map of eight weaving centres, timeline of four eras, curatorial essay, motif symbolism decoder and eight documented dossiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="heritage.css">
+<script>try{var l=localStorage.getItem('negaar-lang');if(l==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';}}catch(e){}</script>
+</head>
+<body class="ht-page" id="top">
+<a class="ht-skip" id="skipLink" href="#main">Skip to content</a>
+
+<header class="ht-nav-wrap">
+  <nav class="ht-nav" aria-label="Primary">
+    <a class="ht-brand" href="/" aria-label="NEGAAR Carpet AI — Home">
+      <img src="/assets/negaar-medallion.svg" alt="" aria-hidden="true">
+      <span class="ht-brand-text">NEGAAR<small>CARPET AI · HERITAGE</small></span>
+    </a>
+    <div class="ht-nav-links">
+      <a href="/" id="navHome"></a>
+      <a class="active" href="/heritage.html" id="navHeritage" aria-current="page"></a>
+      <a href="/studio.html" id="navStudio"></a>
+      <a href="/#showcase" id="navSamples"></a>
+    </div>
+    <div class="ht-nav-actions">
+      <a class="ht-nav-cta" href="/studio.html" id="navOpenStudio"></a>
+      <div class="ht-lang" role="group" aria-label="Language">
+        <button type="button" id="hLangEn" lang="en">EN</button>
+        <button type="button" id="hLangFa" lang="fa">دری</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="ht-hero" aria-labelledby="heroTitle">
+    <div class="ht-hero-glow" aria-hidden="true"></div>
+    <div class="ht-wrap ht-hero-inner">
+      <div class="ht-hero-medallion" aria-hidden="true"><img src="/assets/negaar-medallion.svg" alt=""></div>
+      <p class="ht-eyebrow" id="heroEyebrow"></p>
+      <h1 class="ht-hero-title" id="heroTitle"></h1>
+      <p class="ht-hero-lead" id="heroLead"></p>
+      <div class="ht-hero-ctas">
+        <a class="ht-btn ht-btn-gold" href="#heritage-map" id="heroCtaMap"></a>
+        <a class="ht-btn ht-btn-ghost" href="#essay" id="heroCtaEssay"></a>
+      </div>
+      <div class="ht-hero-thread" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION A · INTERACTIVE HERITAGE MAP ============ -->
+  <section class="ht-section" id="heritage-map" aria-labelledby="mapTitle">
+    <div class="ht-wrap">
+      <header class="ht-sec-head">
+        <p class="ht-eyebrow" id="mapEyebrow"></p>
+        <h2 class="ht-sec-title" id="mapTitle"></h2>
+        <p class="ht-sec-sub" id="mapSub"></p>
+      </header>
+      <div class="ht-map-layout">
+        <div class="ht-map-card ht-glass">
+          <div class="ht-map-topline">
+            <span class="ht-map-hint"><span class="ht-pulse-dot" aria-hidden="true"></span><span id="mapHint"></span></span>
+            <span class="ht-map-coords" aria-hidden="true">34.5°N · 66.0°E</span>
+          </div>
+          <div class="ht-map-stage" id="mapStage">
+            <svg id="mapSvg" viewBox="0 0 900 560" role="img" aria-labelledby="mapSvgTitle"></svg>
+            <div class="ht-pin-layer" id="pinLayer"></div>
+          </div>
+          <div class="ht-center-chips" id="centerChips" role="group"></div>
+        </div>
+        <aside class="ht-spotlight ht-glass" id="regionSpotlight" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION B · TIMELINE RIBBON ============ -->
+  <section class="ht-section ht-section-alt" id="timeline" aria-labelledby="timelineTitle">
+    <div class="ht-wrap">
+      <header class="ht-sec-head">
+        <p class="ht-eyebrow" id="timelineEyebrow"></p>
+        <h2 class="ht-sec-title" id="timelineTitle"></h2>
+        <p class="ht-sec-sub" id="timelineSub"></p>
+      </header>
+      <div class="ht-timeline-shell">
+        <div class="ht-timeline-rail" aria-hidden="true"><span class="ht-timeline-progress" id="timelineProgress"></span></div>
+        <div class="ht-timeline-track" id="timelineTrack" role="tablist"></div>
+        <div class="ht-timeline-detail ht-glass" id="timelineDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION C · CURATORIAL ESSAY ============ -->
+  <section class="ht-section" id="essay" aria-labelledby="essayTitle">
+    <div class="ht-wrap ht-narrow">
+      <header class="ht-sec-head">
+        <p class="ht-eyebrow" id="essayEyebrow"></p>
+        <h2 class="ht-sec-title" id="essayTitle"></h2>
+        <p class="ht-sec-sub" id="essaySub"></p>
+      </header>
+      <article class="ht-essay ht-glass" id="essayBody"></article>
+      <p class="ht-essay-note" id="essayLangNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION D · MOTIF DECODER ============ -->
+  <section class="ht-section ht-section-alt" id="motifs" aria-labelledby="motifTitle">
+    <div class="ht-wrap">
+      <header class="ht-sec-head">
+        <p class="ht-eyebrow" id="motifEyebrow"></p>
+        <h2 class="ht-sec-title" id="motifTitle"></h2>
+        <p class="ht-sec-sub" id="motifSub"></p>
+      </header>
+      <div class="ht-motif-bar" id="motifBar" role="tablist"></div>
+      <div class="ht-motif-detail ht-glass" id="motifDetail" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION E · MUSEUM ARCHIVE ============ -->
+  <section class="ht-section" id="archive" aria-labelledby="archiveTitle">
+    <div class="ht-wrap">
+      <header class="ht-sec-head">
+        <p class="ht-eyebrow" id="archiveEyebrow"></p>
+        <h2 class="ht-sec-title" id="archiveTitle"></h2>
+        <p class="ht-sec-sub" id="archiveSub"></p>
+      </header>
+      <div class="ht-filter-row">
+        <div class="ht-filters" id="dossierFilters" role="group"></div>
+        <span class="ht-archive-count" id="archiveCount"></span>
+      </div>
+      <div class="ht-dossier-grid" id="dossierGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION F · DEDICATION & ATTRIBUTION ============ -->
+  <section class="ht-dedication" id="dedication" aria-labelledby="dedicationTitle">
+    <div class="ht-wrap ht-narrow">
+      <div class="ht-dedication-inner ht-glass">
+        <div class="ht-dedication-orn" aria-hidden="true">◆</div>
+        <p class="ht-eyebrow" id="dedicationEyebrow"></p>
+        <h2 class="ht-dedication-title" id="dedicationTitle"></h2>
+        <p class="ht-dedication-text" id="dedicationText"></p>
+        <div class="ht-dedication-orn" aria-hidden="true">◆</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ht-section ht-attribution" id="attribution" aria-labelledby="sourcesTitle">
+    <div class="ht-wrap ht-narrow">
+      <h2 class="ht-sources-title" id="sourcesTitle"></h2>
+      <p class="ht-sources-text" id="sourcesText"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="ht-footer">
+  <div class="ht-wrap ht-footer-inner">
+    <a class="ht-footer-brand" href="/">
+      <img src="/assets/negaar-medallion.svg" alt="" aria-hidden="true">
+      <span>NEGAAR<small>CARPET AI</small></span>
+    </a>
+    <p class="ht-footer-note" id="footerNote"></p>
+    <div class="ht-footer-links">
+      <a href="/" id="footerHome"></a>
+      <a href="/heritage.html" id="footerHeritage"></a>
+      <a href="/studio.html" id="footerStudio"></a>
+      <a href="/data/heritage-dataset.json" id="footerData"></a>
+      <a href="/llms.txt" id="footerGuide"></a>
+      <a href="#top" id="footerTop"></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CURATOR'S DEEP-DIVE MODAL ============ -->
+<div class="ht-modal" id="dossierModal" hidden>
+  <div class="ht-modal-backdrop" data-modal-close></div>
+  <div class="ht-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSub" tabindex="-1">
+    <button type="button" class="ht-modal-close" id="modalClose" data-modal-close aria-label="Close"></button>
+    <div class="ht-modal-scroll" id="modalScroll"></div>
+  </div>
+</div>
+
+<script src="heritage-data.js"></script>
+<script src="heritage.js"></script>
+</body>
+</html>
