@@ -370,8 +370,8 @@
           </div>
         </div>`;
       const cv = card.querySelector('canvas');
-      /* P0: realistic woven textile preview (selvedges + fringes) */
-      try { renderCard(cv, d, { textile: S.textilePreview }); } catch (_) { /* card shows without preview */ }
+      /* P0/micro-weave: render the fine micro-knot preview twin (logical map grid stays exact) */
+      try { renderCard(cv, getPreviewDesign(d), { textile: S.textilePreview }); } catch (_) { /* card shows without preview */ }
       cv.addEventListener('click', () => openMap(d));
       card.querySelector('.mkmap').addEventListener('click', () => openMap(d));
       card.querySelector('.redraw').addEventListener('click', () => {
@@ -517,7 +517,9 @@
   function renderPreviewCard() {
     const cv = $('previewCardCanvas');
     if (!cv || !S.map) return;
-    const d = { ...S.map, palette: S.mapColors };
+    /* Micro-weave preview twin, recoloured with the map's current yarn palette */
+    const p = getPreviewDesign(S.map);
+    const d = Object.assign({}, p, { palette: S.mapColors });
     renderCard(cv, d, { textile: S.textilePreview });
   }
 

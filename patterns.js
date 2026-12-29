@@ -238,22 +238,29 @@ function treeOfLife(ctx, cx, y0, h, trunkC, leafC, bloomC) {
   rosette(ctx, cx, y0 + 2, Math.max(2, Math.round(H * 0.08)), bloomC, leafC);
 }
 
-/* Stepped Mihrab (prayer arch) silhouette with latch-hook outline. */
+/* Stepped Mihrab (prayer arch) silhouette: a fine pointed ogee-curved arch
+   with micro-stepped shoulders so it stays crisp at high preview resolution. */
 function mihrabArch(ctx, cx, y0, width, height, c, fillC, stepC) {
   const half = Math.max(3, Math.round(width / 2));
-  const apex = Math.round(height * 0.42);
+  const apex = Math.max(2, Math.round(height * 0.46));
   const H = Math.round(height);
+  const stair = Math.max(1, Math.round(Math.max(2, half) / 46));
   for (let y = 0; y < H; y++) {
     let hw;
     if (y < apex) {
-      const k = Math.floor(y / Math.max(2, Math.round(apex / 5))); // stepped shoulders
-      hw = Math.max(2, Math.round(half * (0.25 + 0.15 * k)));
+      const t = y / apex;
+      const curve = Math.pow(t, 0.62);
+      hw = Math.max(2, Math.round((half * (0.14 + 0.86 * curve)) / stair) * stair);
     } else hw = half;
     const py = Math.round(y0 + y);
     for (let dx = -hw; dx <= hw; dx++) {
       const edge = Math.abs(dx) >= hw - 1 || y < 2;
-      ctx.set(cx + dx, py, edge ? c : (fillC == null ? -1 : fillC));
-      if (stepC != null && y > 3 && (y % 6 === 0) && Math.abs(dx) === hw - 2) ctx.set(cx + dx, py, stepC);
+      if (edge) ctx.set(cx + dx, py, c);
+      else if (fillC != null) ctx.set(cx + dx, py, fillC);
+      if (stepC != null && y > 4 && Math.abs(dx) === hw - Math.max(2, Math.round(half * 0.10)) &&
+          (y % Math.max(5, Math.round(H / 16)) === 0)) {
+        ctx.set(cx + dx, py, stepC);
+      }
     }
   }
 }
@@ -535,12 +542,11 @@ function genBaluchi(m, rng) {
   const cx = W / 2;
   const aw = W * (0.66 + rng() * 0.06), ah = H * 0.72;
   const y0 = H * 0.11;
-  // Outer mihrab silhouette (ivory outline, stepped shoulders, dark latch accents)
-  mihrabArch(ctx, cx, y0, aw, ah, 2, 0, 5);
-  // Inner sanctuary in aubergine with a turquoise-slate guard outline and nested inner arch
-  mihrabArch(ctx, cx, y0 + H * 0.035, aw * 0.82, ah * 0.90, 4, 1, 3);
-  mihrabArch(ctx, cx, y0 + H * 0.075, aw * 0.68, ah * 0.82, 2, 1, 3);
-  const iy0 = y0 + H * 0.035, ih = ah * 0.90;
+  // Layered solid Mihrab arch: ivory outer frame → slate band → camel-rimmed aubergine sanctuary
+  mihrabArch(ctx, cx, y0, aw, ah, 2, 2, null);
+  mihrabArch(ctx, cx, y0 + H * 0.018, aw * 0.93, ah * 0.96, 4, 4, null);
+  mihrabArch(ctx, cx, y0 + H * 0.045, aw * 0.85, ah * 0.91, 7, 1, null);
+  const iy0 = y0 + H * 0.045, ih = ah * 0.91;
   const baseY = Math.round(iy0 + ih * 0.70);
   // Prayer-rug base bar
   const halfBar = Math.round(aw * 0.34);
@@ -572,7 +578,7 @@ function genBaluchi(m, rng) {
   if (variant === 'double') {
     // flanking smaller prayer arches in the field margins
     for (const s of [-1, 1]) {
-      mihrabArch(ctx, Math.round(cx + s * aw * 0.56), Math.round(y0 + ah * 0.56), aw * 0.20, ah * 0.26, 2, 0, 3);
+      mihrabArch(ctx, Math.round(cx + s * aw * 0.56), Math.round(y0 + ah * 0.56), aw * 0.20, ah * 0.26, 2, 0, null);
       stepDiamond(ctx, Math.round(cx + s * aw * 0.56), Math.round(y0 + ah * 0.70), 2, 2, 3);
     }
   } else if (variant === 'lattice') {

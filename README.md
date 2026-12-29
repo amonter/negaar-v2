@@ -9,7 +9,8 @@ Pure static site, no build step: `index.html` (landing with real generated galle
 
 ### Graphics architecture
 - `patterns.js`: reusable motif primitive library + **21 generators**: all **12 documented Afghan traditions** (Herati Lachak-Toranj, Khal Mohammadi, Aqcha & Daulatabad Turkmen, Chobi/Ziegler, Maimana Kilim, Baluchi Prayer & Mihrab, Hazaragi & Bamiyan, Qarqin & Andkhoy Soumak/Suzani, Badakhshan & Panjshir, Mamluk Geometric Revival, Kandahari & Southern Tribal, Mazar-i-Sharif Pure Silk & Fine Kurk) plus 9 classic studio motifs (Gul, Filpai, Boteh, Lachak, Geometric, Modern, Kilim, Bam, Floral).
-- `render.js`: `drawBorders` (Zanjira guards + style-aware Hashiya + corner turns), `renderCard` (photorealistic woven pile preview with irregular per-dye **abrash** bands, kilim end-webs, twisted fringes, selvedges, soft shadow; ~640px + HiDPI), `renderWeavingMap` (crisp exact 1-cell-per-knot technical map with HiDPI, legend, guides), `exportCsv`.
+- `render.js`: `drawBorders` (**3-tier border architecture**: outer guard stripe, wide main border with Herati vine / Qocham ram's-horn / geometric interlocking motifs, inner guard diamond chain, mitred corner blocks), `renderCard` (micro-weave preview renderer: **360×540 micro-knot grid** for 2:3 carpets, 280+ short-side minimum, per-pixel pile shading into ImageData, irregular per-dye **abrash**, braided cotton fringes, woven selvedges, kilim end-webs, soft shadow; ~640px + HiDPI), `renderWeavingMap` (crisp exact 1-cell-per-knot technical map with HiDPI, legend, guides), `exportCsv`. Previews use `getPreviewDesign()` / `makePreviewDesign()` micro-knot twins; logical design grids stay exact for the 1:1 map and PNG/CSV exports.
+- Homepage Showcase images (`assets/gallery-1..6.jpg`) are rendered with the same micro-weave engine and exact gallery recipes.
 - 100% client-side, deterministic from seed, no build step, no cloud dependency.
 
 ### 12 documented Afghan traditions (`data/heritage-dataset.json`)
