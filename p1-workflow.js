@@ -204,7 +204,7 @@
       const chip = document.createElement('div');
       chip.className = 'cw-chip';
       chip.innerHTML = `<span class="cw-name">${escapeHtml(it.name)}</span>` +
-        `<span style="font-size:11px;color:var(--text-dim)">${it.project.design ? it.project.design.sizeCm.join('×') + ' cm' : ''}</span>`;
+        `<span style="font-size:11px;color:var(--text-dim)">${it.project.design ? '<span class="ltr-inline">' + it.project.design.sizeCm.join(' × ') + ' cm</span>' : ''}</span>`;
       const tools = document.createElement('div');
       tools.className = 'cw-tools';
       const actions = [
@@ -288,36 +288,36 @@
     const yarnType = { wool: T().estWool, silk: T().estSilk, wool_silk: T().estWoolSilk }[$('estYarn').value];
 
     const rows = [
-      [T().estTotalKnots, knots.toLocaleString()],
-      [T().estGrid, `${W} × ${H}`],
+      [T().estTotalKnots, `<span class="ltr-inline">${knots.toLocaleString()}</span>`],
+      [T().estGrid, `<span class="ltr-inline">${W} × ${H}</span>`],
       [T().estYarnType, yarnType],
-      [T().estDays, (knots / perDay).toFixed(1) + ' ' + T().estWeaverDays + ' (' + (knots / perDay / 6).toFixed(1) + ' ' + T().estWeeks + ')'],
+      [T().estDays, `<span class="ltr-inline">${(knots / perDay).toFixed(1)}</span> ${T().estWeaverDays} (<span class="ltr-inline">${(knots / perDay / 6).toFixed(1)}</span> ${T().estWeeks})`],
     ];
     if (isFinite(gPer1k) && gPer1k > 0) {
       const totalGrams = knots / 1000 * gPer1k;
-      rows.push([T().estYarnWeight, (totalGrams / 1000).toFixed(2) + ' kg']);
+      rows.push([T().estYarnWeight, `<span class="ltr-inline">${(totalGrams / 1000).toFixed(2)} kg</span>`]);
       // exact per-color distribution from the knot matrix
       const counts = new Array(8).fill(0);
       for (let i = 0; i < d.grid.length; i++) counts[d.grid[i]]++;
       const perColor = counts.map((n, i) => ({ i, n, hex: S.mapColors[i] }))
         .filter((x) => x.n > 0)
         .sort((a, b) => b.n - a.n)
-        .map((x) => `<span style="display:inline-block;margin:2px 6px 2px 0"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.hex};vertical-align:middle"></span> ${x.i + 1}: ${(x.n / 1000 * gPer1k / 1000).toFixed(2)} kg</span>`)
+        .map((x) => `<span style="display:inline-block;margin:2px 6px 2px 0"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.hex};vertical-align:middle"></span> <span class="ltr-inline">${x.i + 1}: ${(x.n / 1000 * gPer1k / 1000).toFixed(2)} kg</span></span>`)
         .join('');
       rows.push([T().estYarnByColor, perColor]);
       if (isFinite(yarnRate) && yarnRate >= 0) {
-        rows.push([T().estMaterialCost, (totalGrams / 1000 * yarnRate).toFixed(2) + ' ' + cur]);
+        rows.push([T().estMaterialCost, `<span class="ltr-inline">${(totalGrams / 1000 * yarnRate).toFixed(2)} ${cur}</span>`]);
       }
     } else {
       rows.push([T().estYarnWeight, T().estEnterGrams]);
     }
     if (isFinite(laborRate) && laborRate >= 0) {
-      rows.push([T().estLaborCost, (knots / perDay * laborRate).toFixed(2) + ' ' + cur]);
+      rows.push([T().estLaborCost, `<span class="ltr-inline">${(knots / perDay * laborRate).toFixed(2)} ${cur}</span>`]);
     }
     const material = (isFinite(gPer1k) && gPer1k > 0 && isFinite(yarnRate) && yarnRate >= 0)
       ? (knots / 1000 * gPer1k / 1000 * yarnRate) : 0;
     const labor = (isFinite(laborRate) && laborRate >= 0) ? (knots / perDay * laborRate) : 0;
-    if (material || labor) rows.push([T().estTotalCost, (material + labor).toFixed(2) + ' ' + cur]);
+    if (material || labor) rows.push([T().estTotalCost, `<span class="ltr-inline">${(material + labor).toFixed(2)} ${cur}</span>`]);
     out.innerHTML = rows.map(([k, v]) =>
       `<div class="legend-item" style="flex-wrap:wrap"><span style="color:var(--text-dim)">${k}</span><small>${v}</small></div>`).join('');
   }

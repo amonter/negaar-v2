@@ -1722,6 +1722,24 @@ const STYLE_TITLES = {
   mazar_silk: { en: 'Mazar-i-Sharif Silk & Kurk', fa: 'ابریشم و کرک مزار شریف' },
 };
 
+/* Localized short pattern badges (Dari override for the studio badge row). */
+const STYLE_BADGE_LABELS = {
+  filpai: { en: 'Filpai', fa: 'فیل‌پای' },
+  kilim: { en: 'Kilim', fa: 'گلیم' },
+  lachak: { en: 'Lachak-Toranj', fa: 'لچک‌ترنج' },
+};
+function styleLabel(style, lang) {
+  const s = String(style || '');
+  const badge = STYLE_BADGE_LABELS[s];
+  if (lang === 'fa') {
+    if (badge) return badge.fa;
+    const t = STYLE_TITLES[s];
+    return (t && t.fa) || s;
+  }
+  if (badge) return badge.en;
+  return s;
+}
+
 const STYLE_DEFAULT_META = {
   herati: { field: 'heratiLattice', medallion: 'scallopedToranj', corners: 'fourLachak', accent: 'sarToranj' },
   lachak: { field: 'afshanField', medallion: 'layeredScallopedToranj', corners: 'fourLachak', accent: 'sarToranj' },

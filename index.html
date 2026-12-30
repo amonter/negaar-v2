@@ -76,9 +76,9 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
 </head>
 <body>
 <div class="container" id="top">
-  <nav>
+  <nav id="siteNav">
     <a class="logo" href="/">NEGAAR<span>Carpet AI</span></a>
-    <div class="nav-links">
+    <div class="nav-links" id="desktopNav">
       <a href="#top" class="active" data-i18n-l="navHome">Home</a>
       <a href="#about" data-i18n-l="navAbout">About</a>
       <a href="#workflow" data-i18n-l="navFeatures">Features</a>
@@ -86,21 +86,36 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
       <a href="#showcase" data-i18n-l="navShowcase">Samples</a>
       <a href="#contact" data-i18n-l="navContact">Contact</a>
       <a href="/studio.html" class="btn btn-outline" style="padding:9px 18px;font-size:13px" data-i18n-l="openStudio">Open Studio</a>
+    </div>
+    <div class="nav-tools">
       <div class="lang-mini" role="group" aria-label="Language">
         <button type="button" id="lEn" class="active">EN</button>
         <button type="button" id="lFa" lang="fa">دری</button>
       </div>
-      <button type="button" id="tTheme" class="theme-btn" aria-label="Toggle theme" data-i18n-l="themeAria">◐</button>
-      <a class="git-link" href="https://github.com/amonter/negaar-v2" target="_blank" rel="noopener">GitHub ↗</a>
+      <button type="button" id="tTheme" class="theme-btn" aria-label="Toggle theme" data-i18n-aria="themeAria">◐</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer" data-nav-toggle data-nav-backdrop="navBackdrop"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <div class="nav-backdrop" id="navBackdrop" data-nav-close hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu" hidden>
+    <div class="mobile-drawer-head">
+      <button type="button" class="drawer-close" data-nav-close aria-label="Close">✕</button>
+    </div>
+    <a href="#top" class="active" data-i18n-d="navHome">Home</a>
+    <a href="#about" data-i18n-d="navAbout">About</a>
+    <a href="#workflow" data-i18n-d="navFeatures">Features</a>
+    <a href="/heritage.html" data-i18n-d="navHeritage">Heritage Treasury</a>
+    <a href="#showcase" data-i18n-d="navShowcase">Samples</a>
+    <a href="#contact" data-i18n-d="navContact">Contact</a>
+    <a href="/studio.html" class="btn btn-gold" data-i18n-d="openStudio">Open Studio</a>
+  </aside>
 
   <section class="hero">
     <div>
       <span class="eyebrow" data-i18n-l="eyebrow">✦ Afghan Heritage · Carpet Design &amp; Weaving Maps</span>
       <h1 data-i18n-l="heroTitleHtml">Every carpet starts with a story. <em>Now design yours.</em></h1>
       <p data-i18n-l="heroP">Describe an Afghan carpet in English or Dari — choose pattern, palette, size and knot density. NEGAAR generates original designs and converts them into a knot-by-knot weaving map.</p>
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div class="hero-ctas" style="display:flex;gap:16px;flex-wrap:wrap">
         <a href="/studio.html" class="btn btn-gold" data-i18n-l="ctaStudio">Open Design Studio</a>
         <a href="#showcase" class="btn btn-outline" data-i18n-l="ctaShowcase">See Generated Designs</a>
       </div>
@@ -139,7 +154,7 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
       <div class="step"><div class="num">3</div><b data-i18n-l="s3t">Customize</b><p data-i18n-l="s3p">Refine motifs, adjust borders and yarn colors, save colorways and designs.</p></div>
       <div class="step"><div class="num">4</div><b data-i18n-l="s4t">Weaving Map</b><p data-i18n-l="s4p">Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.</p></div>
     </div>
-    <p class="corpus" id="about" data-i18n-l="corpus">Reference corpus: 108 reference records — 12 documented Afghan weaving traditions with scholarly sources, plus 96 image records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.</p>
+    <p class="corpus" id="about" data-i18n-l="corpus">Reference corpus: 12 documented Afghan weaving traditions and 100+ scholarly reference patterns, drawn only from documented sources — NEGAAR does not claim automated regional authentication from pixels.</p>
   </section>
 
   <section class="section">
@@ -163,6 +178,7 @@ footer{border-top:1px solid #E6DCC8;margin-top:72px;padding:36px 0;display:flex;
     <div class="footer-brand"><a class="logo" href="/">NEGAAR<span>Carpet AI</span></a></div>
     <span>© 2026 NEGAAR Carpet AI — V2 Studio</span>
     <span data-i18n-l="footRight">Offline design engine · English &amp; Dari</span>
+    <a class="git-link footer-git" href="https://github.com/amonter/negaar-v2" target="_blank" rel="noopener">GitHub ↗</a>
   </footer>
 </div>
 
@@ -187,7 +203,7 @@ const LANDING_I18N = {
     s2t:'Generate', s2p:'Create multiple distinct designs with the built-in offline design engine.',
     s3t:'Customize', s3p:'Refine motifs, adjust borders and yarn colors, save colorways and designs.',
     s4t:'Weaving Map', s4p:'Export an exact 1-knot-per-cell PNG or CSV, and estimate production costs.',
-    corpus:'Reference corpus: 108 reference records — 12 documented Afghan weaving traditions with scholarly sources, plus 96 image records (56 verified v5 labeled tiles + 40 archived images). Regional and motif metadata comes only from documented sources — NEGAAR does not claim automated regional authentication from pixels.',
+    corpus:'Reference corpus: 12 documented Afghan weaving traditions and 100+ scholarly reference patterns, drawn only from documented sources — NEGAAR does not claim automated regional authentication from pixels.',
     bandTitle:'Crafted for Afghan weavers, designers & workshops.', bandP:'Turn an idea into a precise, countable plan — with no account or upload required.',
     heritageCaption:'Afghan Heritage · Powered by AI',
     footRight:'Offline design engine · English & Dari'
@@ -199,22 +215,22 @@ const LANDING_I18N = {
     eyebrow:'✦ میراث افغانی · طراحی قالی و نقشهٔ بافت',
     heroTitleHtml:'هر قالی با داستانی آغاز می‌شود. <em>اکنون طرح خود را بسازید.</em>',
     heroP:'قالی افغانی خود را به دری یا انگلیسی توصیف کنید — نقش، رنگ، اندازه و تراکم گره را انتخاب نمایید. نیگار طرح‌های اصل می‌سازد و آن‌ها را به نقشهٔ بافت گره‌به‌گره تبدیل می‌کند.',
-    ctaStudio:'باز کردن استودیوی طراحی', ctaShowcase:'دیدن طرح‌های ساخته‌شده',
+    ctaStudio:'ورود به استودیوی طراحی', ctaShowcase:'دیدن طرح‌های ساخته‌شده',
     badgeNum:'۱ گره', badgeTxt:'در هر خانهٔ نقشه',
     showcaseTitle:'نمایشگاه طرح‌های ساخته‌شده',
-    showcaseSub:'هر طرح پایین با انجن آفلاین ارتقایافتهٔ نیگار ساخته شده است (هندسهٔ چندلایهٔ نقوش + بافت پشمی). روی هر کارت بزنید تا دستورالعمل دقیق آن در استودیو بار شود.',
-    loadRecipe:'بارگذاری همین دستورالعمل در استودیو',
+    showcaseSub:'هر طرح پایین با موتور طراحی داخلی ارتقایافتهٔ نیگار ساخته شده است (هندسهٔ چندلایهٔ نقوش + بافت پشمی). روی هر کارت بزنید تا این طرح در استودیو ویرایش شود.',
+    loadRecipe:'ویرایش این طرح در استودیو',
     startTitle:'از یک ایده آغاز کنید', startP:'ایدهٔ قالی خود را به دری یا انگلیسی بنویسید و در استودیو ادامه دهید.',
     startPh:'مثال: قالی هراتی سرخ با حاشیهٔ سرمه‌ای، ۱۲۰ × ۱۸۰ سم', startBtn:'ساختن طرح‌ها',
     flowTitle:'از ایده تا نقشهٔ بافت', flowSub:'جریان کاری کاربردی برای بافندگان، طراحان و کارگاه‌ها.',
     s1t:'توصیف', s1p:'ایده خود را به دری یا انگلیسی بنویسید و اندازه، رنگ و تراکم گره را تعیین کنید.',
-    s2t:'ساختن', s2p:'چندین طرح متفاوت با انجن طراحی آفلاین داخلی بسازید.',
+    s2t:'ساختن', s2p:'چندین طرح متفاوت با موتور طراحی داخلی بسازید.',
     s3t:'ویرایش', s3p:'نقوش، حاشیه‌ها و رنگ‌ها را تغییر دهید و طرح‌ها را ذخیره کنید.',
     s4t:'نقشهٔ بافت', s4p:'خروجی دقیق PNG یا CSV با یک گره در هر خانه بگیرید و هزینهٔ تولید را برآورد کنید.',
-    corpus:'مجموعهٔ مرجع: ۱۰۸ رکورد مرجع — ۱۲ سنت مستند قالی‌بافی افغانستان با منابع علمی، به همراه ۹۶ رکورد تصویری (۵۶ تصویر برچسب‌خوردهٔ v5 + ۴۰ تصویر آرشیوی). اطلاعات منطقه و نقش تنها از منابع مستند گرفته می‌شود — نیگار ادعای تشخیص خودکار منطقه از روی پیکسل‌ها را ندارد.',
+    corpus:'مجموعهٔ مرجع: ۱۲ سنت مستند قالی‌بافی افغانستان و بیش از ۱۰۰ نقش مرجع علمی — تنها از منابع مستند؛ نیگار ادعای تشخیص خودکار منطقه از روی پیکسل‌ها را ندارد.',
     bandTitle:'ساخته‌شده برای بافندگان، طراحان و کارگاه‌های افغانی.', bandP:'ایده را به یک نقشهٔ دقیق و قابل‌شماردن تبدیل کنید — بی‌نیاز از حساب یا بارگذاری.',
-    heritageCaption:'میراث افغانی · قدرت‌یافته با هوش مصنوعی',
-    footRight:'انجن طراحی آفلاین · انگلیسی و دری'
+    heritageCaption:'میراث افغانی · با پشتوانه هوش مصنوعی',
+    footRight:'موتور طراحی داخلی · انگلیسی و دری'
   }
 };
 const GALLERY = [
@@ -239,6 +255,14 @@ function renderLanding() {
     else if (el.tagName === 'INPUT') el.placeholder = t[k];
     else el.textContent = t[k];
   });
+  document.querySelectorAll('[data-i18n-d]').forEach(el => {
+    const k = el.getAttribute('data-i18n-d');
+    if (t[k] != null) el.textContent = t[k];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const k = el.getAttribute('data-i18n-aria');
+    if (t[k] != null) el.setAttribute('aria-label', t[k]);
+  });
   const box = document.getElementById('galleryCards');
   box.innerHTML = GALLERY.map(g => {
     const recipe = encodeURIComponent(JSON.stringify({
@@ -247,7 +271,7 @@ function renderLanding() {
     }));
     return `<div class="gcard"><img src="${g.img}" alt="${lang==='fa'?g.fa:g.en}">` +
       `<div class="gbody"><b>${lang==='fa'?g.fa:g.en}</b>` +
-      `<span>${lang==='fa'?'ساخته‌شده با انجن آفلاین نیگار · ۱۲۰ × ۱۸۰ سم':'Rendered by NEGAAR offline engine · 120 × 180 cm'}</span>` +
+      `<span>${lang==='fa'?'ساخته‌شده با موتور طراحی داخلی نیگار · ':'Rendered by NEGAAR built-in design engine · '}<span class="ltr-inline">${lang==='fa'?'۱۲۰ × ۱۸۰ سم':'120 × 180 cm'}</span></span>` +
       `<a class="btn" href="/studio.html?recipe=${recipe}">${t.loadRecipe}</a></div></div>`;
   }).join('');
 }
@@ -256,6 +280,7 @@ document.getElementById('lFa').addEventListener('click', () => { lang='fa'; loca
 renderLanding();
 </script>
 <script src="luxury-theme.js"></script>
+<script src="mobile-nav.js"></script>
 <script src="ai/data/verified_catalog.js"></script>
 </body>
 </html>

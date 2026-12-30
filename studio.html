@@ -230,29 +230,33 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 </head>
 <body>
 <div class="shell">
-  <aside class="sidebar">
+  <aside class="sidebar" id="studioSidebar">
     <a class="brand" href="/">NEGAAR<span>Carpet AI</span></a>
-    <nav class="nav">
-      <a href="/">Home</a>
+    <nav class="nav" id="studioNav">
+      <a href="/" data-i18n="navHome">Home</a>
       <a class="active" id="navStudio" href="#design" data-i18n="tabDesign">Design Studio</a>
       <a id="navMap" href="#map" data-i18n="tabMap">Weaving Map</a>
-      <a href="/#samples">Samples</a>
-      <a href="/#workflow">How it works</a>
+      <a href="/#samples" data-i18n="navSamples">Samples</a>
+      <a href="/#workflow" data-i18n="navHow">How it works</a>
       <a href="/heritage.html" data-i18n="navHeritage">Heritage Treasury</a>
     </nav>
     <img src="/assets/sidebar-heritage.jpg" alt="Afghan carpet heritage">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="langEn" class="lang-btn">English</button>
-      <button type="button" id="langFa" class="lang-btn" lang="fa">دری</button>
+    <div class="sidebar-foot">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="lang-btn">EN</button>
+        <button type="button" id="langFa" class="lang-btn" lang="fa">دری</button>
+      </div>
+      <button type="button" id="tTheme" class="theme-btn" aria-label="Switch light / dark theme" title="Theme">◐</button>
     </div>
+    <button type="button" class="nav-toggle studio-nav-toggle" id="studioNavToggle" aria-label="Menu" aria-expanded="false" aria-controls="studioNav" data-nav-toggle data-nav-backdrop="studioNavBackdrop"><span></span><span></span><span></span></button>
   </aside>
+  <div class="nav-backdrop" id="studioNavBackdrop" data-nav-close hidden></div>
 
   <main class="main">
     <div class="topbar">
       <span class="pill" data-i18n="engineBadge">● Offline design engine</span>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
         <button type="button" id="btnTour" class="tour-trigger" aria-label="Interactive Tour">✨ Interactive Tour</button>
-        <button type="button" id="tTheme" class="theme-btn" aria-label="Switch light / dark theme" title="Theme">◐</button>
         <div class="avatar">AM</div>
       </div>
     </div>
@@ -434,7 +438,7 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
             <div class="row">
               <div class="field grow">
                 <label for="estGramsPer1k" data-i18n="estGramsPer1k">Yarn grams per 1,000 knots</label>
-                <input type="number" id="estGramsPer1k" min="1" max="500" step="1" placeholder="Workshop value">
+                <input type="number" id="estGramsPer1k" min="1" max="500" step="1" placeholder="Workshop value" data-i18n-ph="estPhWorkshop">
               </div>
               <div class="field grow">
                 <label for="estKnotsPerDay" data-i18n="estKnotsPerDay">Knots per weaver-day</label>
@@ -444,11 +448,11 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
             <div class="row">
               <div class="field grow">
                 <label for="estYarnRate" data-i18n="estYarnRate">Yarn price per kg</label>
-                <input type="number" id="estYarnRate" min="0" step="0.01" placeholder="Enter rate">
+                <input type="number" id="estYarnRate" min="0" step="0.01" placeholder="Enter rate" data-i18n-ph="estPhRate">
               </div>
               <div class="field grow">
                 <label for="estLaborRate" data-i18n="estLaborRate">Labor per weaver-day</label>
-                <input type="number" id="estLaborRate" min="0" step="0.01" placeholder="Enter rate">
+                <input type="number" id="estLaborRate" min="0" step="0.01" placeholder="Enter rate" data-i18n-ph="estPhRate">
               </div>
             </div>
             <div id="estOutput" class="legend" style="max-height:none"></div>
@@ -471,7 +475,7 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
               <button type="button" id="btnBack" class="btn2" data-i18n="back">← Back to designs</button>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;margin-bottom:14px">
+          <div class="map-preview-wrap" style="display:flex;justify-content:center;margin-bottom:14px">
             <canvas id="previewCardCanvas" style="max-width:100%;max-height:320px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></canvas>
           </div>
           <div class="map-canvas-wrap" id="mapScroll">
@@ -485,6 +489,10 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
         </div>
       </div>
     </section>
+    <footer class="studio-foot">
+      <span>© 2026 NEGAAR Carpet AI · Design Studio</span>
+      <a class="git-link" href="https://github.com/amonter/negaar-v2" target="_blank" rel="noopener">GitHub ↗</a>
+    </footer>
   </main>
 </div>
 
@@ -497,6 +505,7 @@ button.primary.big{width:100%;padding:16px;font-size:16px}
 <script src="ai-studio-bridge.js"></script>
 <script src="p1-workflow.js"></script>
 <script src="luxury-theme.js"></script>
+<script src="mobile-nav.js"></script>
 <script src="ai/data/verified_catalog.js"></script>
 <script src="studio-tour.js"></script>
 </body>

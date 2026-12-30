@@ -5,7 +5,7 @@ Afghan Carpet Design Studio + modular AI platform.
 - Repo: https://github.com/amonter/negaar-v2
 
 ## Static application
-Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `heritage.html` (bilingual Afghan Heritage Treasury interactive museum and archive), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (211 keys per language).
+Pure static site, no build step: `index.html` (landing with real generated gallery), `studio.html` (AI Design Studio + weaving map + production tools), `heritage.html` (bilingual Afghan Heritage Treasury interactive museum and archive), `app.js`, `engine.js`, `patterns.js`, `render.js`, `i18n.js`, `ai-studio-bridge.js`, `p1-workflow.js`. Bilingual English / Dari with RTL (216 keys per language).
 
 ### Afghan Heritage Treasury (`heritage.html`)
 - Interactive museum-grade exhibition: custom SVG map of Afghanistan with **8 glowing weaving-centre pins** and regional spotlight (history, wool/fibre profile, botanical dye signature, jump-to-dossier); **4-era timeline ribbon**; **verbatim bilingual curatorial essay** (complete Dari original and faithful English translation); **5-item interactive motif decoder**; and **8 filterable museum dossiers** with a Curator's Deep-Dive modal (provenance, weave structure, knot type, materials, botanical dye swatches with hex, references and a link to explore that tradition in Design Studio).

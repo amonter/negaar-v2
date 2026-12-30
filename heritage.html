@@ -32,9 +32,21 @@
         <button type="button" id="hLangEn" lang="en">EN</button>
         <button type="button" id="hLangFa" lang="fa">دری</button>
       </div>
+      <button type="button" class="ht-nav-toggle" id="heritageNavToggle" aria-label="Menu" aria-expanded="false" aria-controls="heritageDrawer" data-nav-toggle data-nav-backdrop="heritageNavBackdrop"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
+<div class="nav-backdrop ht-nav-backdrop" id="heritageNavBackdrop" data-nav-close hidden></div>
+<aside class="mobile-drawer ht-drawer" id="heritageDrawer" aria-label="Menu" hidden>
+  <div class="mobile-drawer-head">
+    <button type="button" class="drawer-close" data-nav-close aria-label="Close">✕</button>
+  </div>
+  <a href="/" data-ht-i18n="navHome"></a>
+  <a class="active" href="/heritage.html" aria-current="page" data-ht-i18n="navHeritage"></a>
+  <a href="/studio.html" data-ht-i18n="navStudio"></a>
+  <a href="/#showcase" data-ht-i18n="navSamples"></a>
+  <a class="ht-btn ht-btn-gold" href="/studio.html" data-ht-i18n="navOpenStudio"></a>
+</aside>
 
 <main id="main">
   <!-- ============ HERO ============ -->
@@ -171,6 +183,7 @@
       <a href="/data/heritage-dataset.json" id="footerData"></a>
       <a href="/llms.txt" id="footerGuide"></a>
       <a href="#top" id="footerTop"></a>
+      <a class="ht-git-link" href="https://github.com/amonter/negaar-v2" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </footer>
@@ -186,5 +199,6 @@
 
 <script src="heritage-data.js"></script>
 <script src="heritage.js"></script>
+<script src="mobile-nav.js"></script>
 </body>
 </html>

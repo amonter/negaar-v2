@@ -49,7 +49,7 @@ class HeritageTreasuryTests(unittest.TestCase):
         self.assertIn('data-i18n="navHeritage"', self.studio)
         self.assertIn('navHeritage: "Heritage Treasury"', self.i18n)
         self.assertIn('navHeritage: "گنجینه هنر"', self.i18n)
-        self.assertIn("211 keys per language", self.readme)
+        self.assertIn("216 keys per language", self.readme)
 
     def test_i18n_key_parity(self):
         en = self.i18n.split("fa: {", 1)[0]
@@ -59,7 +59,7 @@ class HeritageTreasuryTests(unittest.TestCase):
         fa_keys = set(key_re.findall(fa))
         self.assertEqual(en_keys, fa_keys, "EN/FA i18n key mismatch")
         self.assertIn("navHeritage", en_keys)
-        self.assertEqual(len(en_keys), 211)
+        self.assertEqual(len(en_keys), 216)
 
     # ---------- palette & design tokens ----------
     def test_luxury_palette_tokens(self):

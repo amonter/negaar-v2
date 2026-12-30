@@ -366,13 +366,15 @@
         !!(typeof heritageStyle === 'function' && heritageStyle(d.style));
       const dynSummary = d.patternSummary && (d.patternSummary[S.lang] || d.patternSummary.en);
       const cardSummary = dynSummary || T()['d_' + d.style] || '';
-      const meterLine = `${d.sizeCm[0]}×${d.sizeCm[1]} cm • ${d.W}×${d.H} ${T().phKnots}`
-        + (d.densityKpsi != null ? ` • ~${d.kpsi} ${T().plannedKpsi}` : '');
+      const badgeLabel = typeof styleLabel === 'function' ? styleLabel(d.style, S.lang) : d.style;
+      const meterLine = `<span class="ltr-inline">${d.sizeCm[0]} × ${d.sizeCm[1]} cm</span>`
+        + ` • <span class="ltr-inline">${d.W} × ${d.H}</span> ${T().phKnots}`
+        + (d.densityKpsi != null ? ` • <span class="ltr-inline">~${d.kpsi}</span> ${T().plannedKpsi}` : '');
       card.innerHTML = `
         <canvas></canvas>
         <div class="card-body">
           <div class="card-name">${nameFor(i)}
-            <span class="badge ${trad ? '' : 'mod'}">${d.style}</span>
+            <span class="badge ${trad ? '' : 'mod'}">${badgeLabel}</span>
             ${d.fromRefine ? '<span class="badge fav">✦ ' + T().refineGo + '</span>' : ''}
           </div>
           <p class="card-desc"></p>
@@ -388,7 +390,7 @@
         </div>`;
       const descEls = card.querySelectorAll('.card-desc');
       if (descEls[0]) descEls[0].textContent = cardSummary;
-      if (descEls[1]) descEls[1].textContent = meterLine;
+      if (descEls[1]) descEls[1].innerHTML = meterLine;
       const cv = card.querySelector('canvas');
       /* P0/micro-weave: render the fine micro-knot preview twin (logical map grid stays exact) */
       try { renderCard(cv, getPreviewDesign(d), { textile: S.textilePreview }); } catch (_) { /* card shows without preview */ }
@@ -523,14 +525,18 @@
     $('mapEmpty').hidden = true;
     $('mapWrap').hidden = false;
     const t = T();
-    $('mapTitle').textContent = `${t.mapReady} — ${d.sizeCm[0]}×${d.sizeCm[1]} cm`;
+    $('mapTitle').innerHTML = `${t.mapReady} — <span class="ltr-inline">${d.sizeCm[0]} × ${d.sizeCm[1]} cm</span>`;
     /* TASK02: be honest about what is shown — the master knot grid is the
        technical data; a smaller view is a PREVIEW of it, never a replacement.
        A configured density is labeled as a PLAN (~), never a verified spec. */
     const smaller = S.mapW < d.W || S.mapH < d.H;
-    $('mapSub').textContent = `${t.gridLbl}: ${S.mapW}×${S.mapH} ${t.phKnots} • ${t.patternLab}: ${d.style}`
-      + (smaller ? ` • ${t.previewOf} ${d.W}×${d.H}` : '')
-      + (d.densityKpsi != null ? ` • ~${d.kpsi} ${t.plannedKpsi}` : '');
+    const subParts = [
+      `${t.gridLbl}: <span class="ltr-inline">${S.mapW} × ${S.mapH}</span> ${t.phKnots}`,
+      `${t.patternLab}: ${d.style}`,
+    ];
+    if (smaller) subParts.push(`${t.previewOf} <span class="ltr-inline">${d.W} × ${d.H}</span>`);
+    if (d.densityKpsi != null) subParts.push(`<span class="ltr-inline">~${d.kpsi}</span> ${t.plannedKpsi}`);
+    $('mapSub').innerHTML = subParts.join(' • ');
     $('inMapW').value = S.mapW;
     $('inMapH').value = S.mapH;
     renderMapColors();
@@ -569,8 +575,9 @@
     }, cell, { dpr });
     renderLegend(d.grid);
     const lbl = $('zoomLbl');
-    if (lbl) lbl.textContent = (S.mapZoom === 'fit' ? T().zoomFit + ' · ' : '') +
-      `${cell}px/${T().knotLbl.toLowerCase()} · ${d.W}×${d.H}`;
+    if (lbl) lbl.innerHTML = (S.mapZoom === 'fit' ? `<span class="ltr-inline">${T().zoomFit}</span> · ` : '')
+      + `<span class="ltr-inline">${cell}px</span>/${T().knotLbl.toLowerCase()} · `
+      + `<span class="ltr-inline">${d.W} × ${d.H}</span>`;
     if (S.loupeOn) drawLoupe();
   }
 
@@ -611,7 +618,9 @@
     const lbl = $('loupeInfo');
     if (lbl) {
       const code = ky * d.W + kx < d.grid.length ? d.grid[ky * d.W + kx] : 0;
-      lbl.textContent = `${T().knotLbl} (${kx + 1}, ${ky + 1}) · ${T().colorCode} ${code + 1} · ${(S.mapColors[code] || '').toUpperCase()}`;
+      lbl.innerHTML = `${T().knotLbl} (<span class="ltr-inline">${kx + 1}, ${ky + 1}</span>)`
+        + ` · ${T().colorCode} <span class="ltr-inline">${code + 1}</span>`
+        + ` · <span class="ltr-inline">${(S.mapColors[code] || '').toUpperCase()}</span>`;
     }
   }
 
@@ -929,7 +938,7 @@
     const fmtN = (n) => n.toLocaleString(S.lang === 'fa' ? 'fa-AF' : 'en-US');
     box.innerHTML = counts.map((n, i) => n
       ? `<div class="legend-item"><span class="legend-dot" style="background:${S.mapColors[i]}"></span>
-         <span>${i + 1} — ${S.mapColors[i].toUpperCase()}</span><small>${fmtN(n)} · ${Math.round(n / total * 100)}%</small></div>`
+         <span><span class="ltr-inline">${i + 1} — ${S.mapColors[i].toUpperCase()}</span></span><small><span class="ltr-inline">${fmtN(n)} · ${Math.round(n / total * 100)}%</span></small></div>`
       : '').join('');
   }
 
@@ -940,8 +949,12 @@
     $('inMapW').value = d2.W; $('inMapH').value = d2.H;
     setZoom('fit');
     const t = T();
-    $('mapSub').textContent = `${t.gridLbl}: ${d2.W}×${d2.H} ${t.phKnots} (${t.exactMaster}) • ${t.patternLab}: ${d2.style}`
-      + (d2.densityKpsi != null ? ` • ~${d2.kpsi} ${t.plannedKpsi}` : '');
+    const parts = [
+      `${t.gridLbl}: <span class="ltr-inline">${d2.W} × ${d2.H}</span> ${t.phKnots} (${t.exactMaster})`,
+      `${t.patternLab}: ${d2.style}`,
+    ];
+    if (d2.densityKpsi != null) parts.push(`<span class="ltr-inline">~${d2.kpsi}</span> ${t.plannedKpsi}`);
+    $('mapSub').innerHTML = parts.join(' • ');
     toast(t.toastApplied);
   });
 

@@ -109,13 +109,22 @@
     const t = fa()
       ? { title: 'حافظهٔ استودیو', save: 'ذخیرهٔ تنظیمات', presets: 'تنظیمات ذخیره‌شده', hist: 'تاریخچه', fav: 'برگزیده', none: 'هنوز چیزی ذخیره نشده' }
       : { title: 'Studio Memory', save: 'Save preset', presets: 'Presets', hist: 'History', fav: 'Favorites', none: 'Nothing saved yet' };
-    const presetButtons = BRIDGE.presets.map((p, i) =>
-      `<button type="button" class="btn2 cw-btn" data-preset="${i}">${(p.desc || p.style || 'Preset ' + (i + 1)).slice(0, 32)}</button>`).join(' ');
+    box.style.direction = fa() ? 'rtl' : 'ltr';
+    box.style.textAlign = fa() ? 'right' : 'left';
+    const patternLabel = (style) => {
+      const s = String(style || '').trim();
+      if (!s) return '';
+      return typeof styleLabel === 'function' ? styleLabel(s.toLowerCase(), fa() ? 'fa' : 'en') : s;
+    };
+    const presetButtons = BRIDGE.presets.map((p, i) => {
+      const label = p.desc || patternLabel(p.style) || ('Preset ' + (i + 1));
+      return `<button type="button" class="btn2 cw-btn" data-preset="${i}">${label.slice(0, 32)}</button>`;
+    }).join(' ');
     const histRows = BRIDGE.history.slice(0, 5).map((h) =>
-      `<div style="font-size:12px;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--line)">` +
-      `<b style="color:var(--gold)">${h.spec.design_class}</b> · ${h.spec.layout.size_cm.join('×')} cm · ~${h.spec.weaving_constraints.planned_kpsi} kpsi</div>`).join('');
+      `<div style="font-size:12px;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--line);text-align:${fa() ? 'right' : 'left'}">` +
+      `<b style="color:var(--gold)">${patternLabel(h.spec.design_class) || h.spec.design_class}</b> · <span class="ltr-inline">${h.spec.layout.size_cm.join(' × ')} cm</span> · <span class="ltr-inline">~${h.spec.weaving_constraints.planned_kpsi} kpsi</span></div>`).join('');
     box.innerHTML =
-      `<h3 style="font-size:16px;color:#fff;margin-bottom:12px">✦ ${t.title}</h3>` +
+      `<h3 style="font-size:16px;color:#fff;margin-bottom:12px;text-align:inherit">✦ ${t.title}</h3>` +
       `<div class="cw-actions"><button type="button" id="btnSavePreset" class="btn2 cw-btn">${t.save}</button>` +
       `<span style="font-size:11px;color:var(--text-dim)">${BRIDGE.apiOnline ? ((I18N[document.documentElement.lang] || {}).apiConnected || 'API connected') : ((I18N[document.documentElement.lang] || {}).offlineEngine || 'Offline engine')}</span></div>` +
       `<div style="margin-top:12px"><div class="cw-title">${t.presets}</div><div class="cw-chips">${presetButtons || `<span class="muted" style="font-size:12px">${t.none}</span>`}</div></div>` +

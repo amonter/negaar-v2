@@ -93,6 +93,10 @@
     $('navStudio').textContent = tf.navStudio;
     $('navSamples').textContent = tf.navSamples;
     $('navOpenStudio').textContent = tf.navOpenStudio;
+    document.querySelectorAll('[data-ht-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-ht-i18n');
+      if (tf[k] != null) el.textContent = tf[k];
+    });
     $('heroEyebrow').textContent = tf.heroEyebrow;
     $('heroTitle').innerHTML = tf.heroTitleHtml;
     $('heroLead').textContent = tf.heroLead;
