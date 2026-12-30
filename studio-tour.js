@@ -1,5 +1,5 @@
-/* NEGAAR AI V2 — International-grade interactive Studio walkthrough & 15-second
-   Auto-Pilot demo. Additive UX layer: no generation logic, data, exports, or
+/* NEGAAR AI V2 — International-grade interactive Studio walkthrough & guided
+   auto-demo. Additive UX layer: no generation logic, data, exports, or
    cost formulas are modified. Works fully offline in EN + Dari (RTL).
 */
 (function () {
@@ -11,10 +11,12 @@
   const $ = (id) => document.getElementById(id);
   const SEEN_KEY = 'negaar_masterclass_seen';
   const EASE_MS = 700;
-  /* Auto-demo pacing: comfortable reading hold on the early beats, and a
-     strict ceiling on waiting for synthesis so step 4 can never stall. */
-  const AUTO_READ_MS = 2500;
-  const AUTO_GEN_MAX_MS = 2800;
+  /* Auto-demo pacing: 4.0–4.5s of comfortable reading time AFTER each scene
+     has finished rendering. Total guided run lands around 24–28 seconds. */
+  const AUTO_STEP_MS = 4100;
+  const AUTO_FINALE_MS = 4200;
+  const AUTO_SETTLE_MS = 150;
+  const AUTO_MAX_GEN_MS = 8000;
   const GUIDE_GEN_MAX_MS = 3200;
 
   /* ================= bilingual copy ================= */
@@ -26,22 +28,37 @@
       pill: '✨ Interactive Tour',
       eyebrow: 'NEGAAR MASTERCLASS',
       headlineHtml: 'From Creative Idea to <em>Loom-Ready Masterpiece</em>',
-      lead: 'Six guided steps take you from describing a carpet to a loom-ready 1:1 knot map — in about a minute. Or sit back and watch the 15-second live auto-demo.',
-      autoCta: '✨ Run 15-Second Auto-Demo',
+      lead: 'Six guided steps take you from describing a carpet to a loom-ready 1:1 knot map — in about a minute. Or sit back and watch the guided auto-demo, which finishes with a tour of the Afghan Heritage Treasury.',
+      autoCta: 'Watch Guided Auto-Demo',
       guideCta: 'Start Interactive Guide (6 Steps)',
       dismiss: 'Enter Studio Directly',
       meta: 'English & Dari · Works offline · No account needed',
-      autoPill: 'Auto-Demo Playing • Click anywhere to take control',
+      autoPill: 'Guided Auto-Demo Playing • Click outside the card to take control',
+      autoPaused: 'Auto-Demo Paused • Press Resume or Skip Tour',
+      pause: '⏸ Pause',
+      resume: '▶️ Resume',
+      nextStep: '⏭ Next',
+      finishArrow: '⏭ Finish',
       back: 'Back',
       next: 'Next',
-      skip: 'Skip',
+      skip: 'Skip Tour',
+      close: 'Close',
       finish: 'Finish',
       stepOf: (i, n) => `Step ${i} of ${n}`,
       loupeOn: '🔍 Hide 1:1 Loupe',
       loupeOff: '🔍 Toggle 1:1 Loupe',
       samplePrompt: 'Royal Herati (Mahi) rosette with fish-leaf vine, natural madder crimson, indigo navy, and saffron dyes',
-      toastDemoDone: 'Auto-demo complete — your Herati carpet and weaving map are ready.',
+      toastDemoDone: 'Guided auto-demo complete — your Herati carpet, weaving map and Heritage Treasury await.',
       toastGuideDone: 'Your canvas is ready — describe your own carpet.',
+      heritage: {
+        eyebrow: 'AFGHAN HERITAGE TREASURY',
+        badge: 'Grand Finale',
+        title: 'Explore the Afghan Heritage Treasury',
+        body: 'The Treasury is an interactive museum of Afghan weaving memory: 12 documented regional traditions, an interactive map of Afghanistan’s historic weaving centres, and botanical dye dossiers with scholarly sources.',
+        bullets: ['12 documented regional traditions', 'Interactive map of Afghanistan', 'Botanical dye dossiers'],
+        cta: 'Explore Heritage Treasury →',
+        note: 'Opens in the Heritage Treasury page · English & Dari'
+      },
       steps: [
         {
           title: 'The Vision',
@@ -78,22 +95,37 @@
       pill: '✨ راهنمای تعاملی',
       eyebrow: 'مسترکلاس نیگار',
       headlineHtml: 'از ایده خلاقانه تا <em>نقشه بافت اصیل</em>',
-      lead: 'شش گام راهنما شما را از توصیف قالی تا نقشهٔ بافت ۱:۱ آمادهٔ دار بافندگی می‌برد — در حدود یک دقیقه. یا بنشینید و دموی زندهٔ ۱۵ ثانیه‌ای را تماشا کنید.',
-      autoCta: '✨ اجرای دموی زنده ۱۵ ثانیه‌ای',
+      lead: 'شش گام راهنما شما را از توصیف قالی تا نقشهٔ بافت ۱:۱ آمادهٔ دار بافندگی می‌برد — در حدود یک دقیقه. یا بنشینید و دموی خودکار را تماشا کنید که با معرفی گنجینه هنر افغانستان پایان می‌یابد.',
+      autoCta: 'تماشای دموی خودکار',
       guideCta: 'شروع راهنمای تعاملی (۶ مرحله)',
       dismiss: 'ورود مستقیم به استودیو',
       meta: 'انگلیسی و دری · آفلاین · بی‌نیاز از حساب',
-      autoPill: 'دموی زنده در حال اجرا • برای کنترل کلیک کنید',
+      autoPill: 'دموی خودکار در حال اجرا • برای کنترل بیرون کارت کلیک کنید',
+      autoPaused: 'دموی خودکار متوقف شد • ادامه یا رد کردن تور',
+      pause: '⏸ توقف',
+      resume: '▶️ ادامه',
+      nextStep: '⏭ بعدی',
+      finishArrow: '⏭ پایان',
       back: 'قبلی',
       next: 'بعدی',
-      skip: 'رد کردن',
+      skip: 'رد کردن تور',
+      close: 'بستن',
       finish: 'پایان',
       stepOf: (i, n) => `مرحله ${faNum(i)} از ${faNum(n)}`,
       loupeOn: '🔍 پنهان کردن ذره‌بین ۱:۱',
       loupeOff: '🔍 نمایش ذره‌بین ۱:۱',
       samplePrompt: 'گل‌آرایی سلطنتی هراتی (ماهی) با برگ‌های ماهی‌وار، روناس سرخ، نیلی سیر و زعفران',
-      toastDemoDone: 'دمو کامل شد — قالی هراتی و نقشهٔ بافت شما آماده است.',
+      toastDemoDone: 'دموی خودکار کامل شد — قالی هراتی، نقشهٔ بافت و گنجینه هنر افغانستان در انتظار شماست.',
       toastGuideDone: 'بوم شما آماده است — قالی خود را توصیف کنید.',
+      heritage: {
+        eyebrow: 'گنجینه هنر افغانستان',
+        badge: 'بخش پایانی',
+        title: 'کاوش گنجینه هنر افغانستان',
+        body: 'گنجینه هنر افغانستان یک موزهٔ تعاملی از حافظهٔ بافندگی است: ۱۲ سنت مستند منطقه‌ای، نقشهٔ تعاملی مراکز تاریخی بافندگی افغانستان و پرونده‌های رنگ‌های گیاهی با منابع علمی را کاوش کنید.',
+        bullets: ['۱۲ سنت مستند منطقه‌ای', 'نقشهٔ تعاملی افغانستان', 'پرونده‌های رنگ‌های گیاهی'],
+        cta: 'مشاهده گنجینه هنر افغانستان ←',
+        note: 'در صفحهٔ گنجینه هنر باز می‌شود · انگلیسی و دری'
+      },
       steps: [
         {
           title: 'چشم‌انداز',
@@ -136,12 +168,16 @@
   const state = {
     active: false,
     autoPlaying: false,
+    paused: false,
     step: 0,
     renderedStep: 0,
     seq: 0,
     autoRun: 0,
+    autoBeat: 0,
+    autoBeatToken: 0,
     modalOpen: false,
   };
+  let activeBeatCtrl = null;
 
   /* ================= DOM scaffolding ================= */
   const overlay = document.createElement('div');
@@ -232,6 +268,229 @@
     });
   }
 
+  /* ================= guided auto-demo timer & beat controller ================= */
+  function updateTimerBar(fraction) {
+    const fill = card.querySelector('#tourTimerFill');
+    const wrap = card.querySelector('#tourTimer');
+    const f = clamp(fraction, 0, 1);
+    if (fill) fill.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+    if (wrap) wrap.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+  }
+
+  function refreshAutoControls() {
+    const btn = card.querySelector('#tourPause');
+    if (!btn) return;
+    const t = T();
+    btn.textContent = state.paused ? t.resume : t.pause;
+    btn.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
+    card.classList.toggle('tour-paused', !!state.paused);
+  }
+
+  /* One controller owns every timer / frame handle for a single demo beat.
+     cancel() clears every interval, timeout and animation frame immediately,
+     so skipping, pausing, restarting or closing can never leak timers. */
+  function createBeatController(runId, token) {
+    let cancelled = false;
+    let cancelReason = '';
+    const timeouts = new Set();
+    const intervals = new Set();
+    const waiters = new Set();
+    const frames = new Set();
+
+    const ctrl = {
+      _countdown: null,
+      get cancelled() { return cancelled || runId !== state.autoRun || token !== state.autoBeatToken; },
+      get reason() { return cancelReason; },
+      ok(alive) { return !this.cancelled && (!alive || alive()); },
+      wait(ms) {
+        return new Promise((resolve) => {
+          if (ctrl.cancelled) return resolve(false);
+          const entry = { id: 0, finish: null };
+          const done = (value) => {
+            if (entry.done) return;
+            entry.done = true;
+            if (entry.id) { clearTimeout(entry.id); timeouts.delete(entry.id); entry.id = 0; }
+            waiters.delete(entry);
+            resolve(value);
+          };
+          entry.finish = done;
+          waiters.add(entry);
+          entry.id = setTimeout(() => {
+            timeouts.delete(entry.id);
+            entry.id = 0;
+            done(true);
+          }, Math.max(1, ms));
+          timeouts.add(entry.id);
+        });
+      },
+      async waitFor(cond, timeout, interval) {
+        const start = Date.now();
+        const step = interval || 80;
+        while (!ctrl.cancelled) {
+          let ok = false;
+          try { ok = !!cond(); } catch (_) { ok = false; }
+          if (ok) return true;
+          const elapsed = Date.now() - start;
+          if (elapsed >= timeout) return false;
+          const cont = await ctrl.wait(Math.min(step, timeout - elapsed));
+          if (!cont) return false;
+        }
+        return false;
+      },
+      raf() {
+        return new Promise((resolve) => {
+          if (ctrl.cancelled) return resolve(false);
+          const entry = { id: 0, resolve };
+          entry.id = requestAnimationFrame(() => {
+            frames.delete(entry);
+            resolve(!ctrl.cancelled);
+          });
+          frames.add(entry);
+        });
+      },
+      async raf2() {
+        const a = await ctrl.raf();
+        if (!a) return false;
+        return await ctrl.raf();
+      },
+      pause() { if (ctrl._countdown) ctrl._countdown.pause(); },
+      resume() { if (ctrl._countdown) ctrl._countdown.resume(); },
+      cancel(reason) {
+        if (cancelled) return;
+        cancelled = true;
+        cancelReason = reason || 'cancelled';
+        if (ctrl._countdown) ctrl._countdown.stop(cancelReason);
+        Array.from(timeouts).forEach((id) => clearTimeout(id));
+        timeouts.clear();
+        Array.from(intervals).forEach((id) => clearInterval(id));
+        intervals.clear();
+        Array.from(frames).forEach((entry) => {
+          cancelAnimationFrame(entry.id);
+          frames.delete(entry);
+          entry.resolve(false);
+        });
+        Array.from(waiters).forEach((entry) => { if (entry.finish) entry.finish(false); });
+        waiters.clear();
+      },
+      countdown(total) {
+        return new Promise((resolve) => {
+          if (ctrl.cancelled) return resolve('cancelled');
+          const cd = {
+            total: Math.max(1, total),
+            remaining: Math.max(1, total),
+            intervalId: 0,
+            last: 0,
+            finished: false,
+            resolve,
+          };
+          const finish = (reason) => {
+            if (cd.finished) return;
+            cd.finished = true;
+            if (cd.intervalId) {
+              clearInterval(cd.intervalId);
+              intervals.delete(cd.intervalId);
+              cd.intervalId = 0;
+            }
+            if (ctrl._countdown === cd) ctrl._countdown = null;
+            updateTimerBar(reason === 'done' ? 0 : Math.max(0, cd.remaining / cd.total));
+            cd.resolve(reason);
+          };
+          cd.tick = () => {
+            if (cd.finished) return;
+            if (ctrl.cancelled) return finish(ctrl.reason || 'cancelled');
+            if (state.paused) return;
+            const now = performance.now();
+            cd.remaining -= Math.max(0, now - cd.last);
+            cd.last = now;
+            if (cd.remaining <= 0) return finish('done');
+            updateTimerBar(cd.remaining / cd.total);
+          };
+          cd.start = () => {
+            if (cd.finished || cd.intervalId) return;
+            cd.last = performance.now();
+            cd.intervalId = setInterval(cd.tick, 50);
+            intervals.add(cd.intervalId);
+          };
+          cd.pause = () => {
+            if (cd.finished || !cd.intervalId) return;
+            const now = performance.now();
+            cd.remaining = Math.max(0, cd.remaining - (now - cd.last));
+            cd.last = now;
+            clearInterval(cd.intervalId);
+            intervals.delete(cd.intervalId);
+            cd.intervalId = 0;
+            updateTimerBar(cd.remaining / cd.total);
+          };
+          cd.resume = () => {
+            if (cd.finished || state.paused) return;
+            cd.start();
+          };
+          cd.stop = (reason) => {
+            if (cd.intervalId) {
+              clearInterval(cd.intervalId);
+              intervals.delete(cd.intervalId);
+              cd.intervalId = 0;
+            }
+            finish(reason || 'cancelled');
+          };
+          ctrl._countdown = cd;
+          updateTimerBar(1);
+          if (!state.paused) cd.start();
+        });
+      }
+    };
+    return ctrl;
+  }
+
+  async function waitScrollSettle(ctrl, maxMs) {
+    const start = performance.now();
+    let lastY = window.scrollY;
+    let stableFrom = performance.now();
+    while (performance.now() - start < maxMs) {
+      const cont = await ctrl.wait(45);
+      if (!cont) return false;
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 1) {
+        if (performance.now() - stableFrom >= 90) return true;
+      } else {
+        lastY = y;
+        stableFrom = performance.now();
+      }
+    }
+    return true;
+  }
+
+  /* Finish all heavy generation / canvas work, let two full paint frames pass,
+     smooth-scroll the scene to centre, then allow a short settle buffer before
+     the reading countdown even starts. */
+  async function autoSyncPaint(ctrl, target, alive) {
+    const painted = await ctrl.raf2();
+    if (!painted || !ctrl.ok(alive)) return false;
+    if (target && typeof target.scrollIntoView === 'function') {
+      try {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (_) {}
+      const settledScroll = await waitScrollSettle(ctrl, 380);
+      if (!settledScroll || !ctrl.ok(alive)) return false;
+    }
+    const settled = await ctrl.wait(AUTO_SETTLE_MS);
+    if (!settled || !ctrl.ok(alive)) return false;
+    positionAll();
+    startTracking(260);
+    return true;
+  }
+
+  function autoBeatTarget(beat) {
+    if (beat.kind === 'sample') {
+      const e = $('inDesc');
+      return e && e.closest ? (e.closest('.field') || e) : e;
+    }
+    if (beat.kind === 'generate') return document.querySelector('#results .card') || $('btnGenerate');
+    if (beat.kind === 'map') return $('previewCardCanvas') || $('mapCanvas');
+    if (beat.kind === 'estimator') return $('estimatorTitle') || document.querySelector('.map-side');
+    return null;
+  }
+
   /* ================= welcome modal ================= */
   function renderModal() {
     const t = T();
@@ -320,9 +579,11 @@
                 () => { const e = $('paletteSwatches'); return e && e.closest('.field'); },
                 () => { const e = $('inDensity'); return e && e.closest('.field'); }]
     },
-    { id: 4, targets: ['#btnGenerate'], pad: 10 },
+    { id: 4, pad: 10, targets: [() => document.querySelector('#results .card') || $('btnGenerate')] },
     { id: 5, targets: ['#previewCardCanvas'], pad: 10 },
-    { id: 6, targets: ['.map-side'], pad: 8 }
+    { id: 6, targets: ['.map-side'], pad: 8 },
+    { id: 7, pad: 8, centerCard: true, noScroll: true,
+      targets: [() => document.querySelector('#studioNav a[href="/heritage.html"]')] }
   ];
 
   function visible(el) {
@@ -359,48 +620,118 @@
   function renderCard() {
     if (!state.active) return;
     const t = T();
-    const idx = clamp(state.step, 1, 6);
+    const idx = clamp(state.step, 1, 7);
+    const finale = idx === 7;
+    const auto = !!state.autoPlaying;
     state.renderedStep = idx;
-    const d = t.steps[idx - 1];
+    const d = finale ? t.heritage : t.steps[idx - 1];
+    card.classList.toggle('tour-auto-active', auto);
+    card.classList.toggle('tour-paused', auto && !!state.paused);
+
     let actionHtml = '';
-    if (d.act) {
+    if (finale) {
+      actionHtml =
+        '<div class="tour-actions tour-heritage-actions">' +
+          '<a class="tour-action tour-heritage-cta" id="tourHeritageCta" href="/heritage.html">' + esc(t.heritage.cta) + '</a>' +
+        '</div>' +
+        '<p class="tour-heritage-note">' + esc(t.heritage.note) + '</p>';
+    } else if (d.act && !auto) {
       const label = d.act === 'loupe' ? (S.loupeOn ? t.loupeOn : t.loupeOff) : d.action;
       const ghost = d.act === 'regen' || d.act === 'loupe' ? ' tour-action-ghost' : '';
       actionHtml = '<div class="tour-actions"><button type="button" class="tour-action' + ghost +
         '" data-act="' + d.act + '">' + esc(label) + '</button></div>';
     }
+
+    const segTotal = finale ? 7 : 6;
     let segs = '';
-    for (let i = 1; i <= 6; i++) {
-      segs += '<span class="tour-seg ' + (i < idx ? 'done' : (i === idx ? 'active' : '')) + '"></span>';
+    for (let i = 1; i <= segTotal; i++) {
+      const cls = finale ? (i === 7 ? 'active' : 'done') : (i < idx ? 'done' : (i === idx ? 'active' : ''));
+      segs += '<span class="tour-seg ' + cls + '"></span>';
     }
     const backArrow = isRTL() ? '→' : '←';
     const nextArrow = isRTL() ? '←' : '→';
     const nextLabel = idx === 6 ? t.finish : t.next;
+
+    let contentHtml;
+    if (finale) {
+      contentHtml =
+        '<div class="tour-heritage-media"><img src="/assets/sidebar-heritage.jpg" alt="" loading="lazy"></div>' +
+        '<div class="tour-heritage-eyebrow">' + esc(t.heritage.eyebrow) + '</div>' +
+        '<h3 class="tour-title">' + esc(d.title) + '</h3>' +
+        '<p class="tour-body">' + esc(d.body) + '</p>' +
+        '<ul class="tour-heritage-list">' +
+          d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') +
+        '</ul>' +
+        actionHtml;
+    } else {
+      contentHtml =
+        '<h3 class="tour-title">' + esc(d.title) + '</h3>' +
+        '<p class="tour-body">' + esc(d.body) + '</p>' +
+        actionHtml;
+    }
+
+    let footerHtml;
+    if (auto) {
+      const autoNextLabel = finale ? t.finishArrow : t.nextStep;
+      const pauseLabel = state.paused ? t.resume : t.pause;
+      footerHtml =
+        '<div class="tour-footer tour-footer-auto">' +
+          '<button type="button" class="tour-link" id="tourSkip">' + esc(t.skip) + '</button>' +
+          '<div class="tour-nav tour-auto-nav">' +
+            '<button type="button" class="tour-btn tour-btn-pause" id="tourPause" aria-pressed="' + (state.paused ? 'true' : 'false') + '">' + esc(pauseLabel) + '</button>' +
+            '<button type="button" class="tour-btn tour-btn-next" id="tourNext">' + esc(autoNextLabel) + '</button>' +
+          '</div>' +
+        '</div>';
+    } else if (finale) {
+      footerHtml =
+        '<div class="tour-footer">' +
+          '<button type="button" class="tour-link" id="tourSkip">' + esc(t.close) + '</button>' +
+          '<div class="tour-nav">' +
+            '<button type="button" class="tour-btn tour-btn-next" id="tourNext">' + esc(t.finishArrow) + '</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      footerHtml =
+        '<div class="tour-footer">' +
+          '<button type="button" class="tour-link" id="tourSkip">' + esc(t.skip) + '</button>' +
+          '<div class="tour-nav">' +
+            '<button type="button" class="tour-btn" id="tourBack"' + (idx === 1 ? ' disabled' : '') + '>' + backArrow + ' ' + esc(t.back) + '</button>' +
+            '<button type="button" class="tour-btn tour-btn-next" id="tourNext">' + esc(nextLabel) + ' ' + nextArrow + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+
     card.innerHTML =
+      '<div class="tour-timer" id="tourTimer" role="progressbar" aria-label="Step time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="tour-timer-fill" id="tourTimerFill"></div></div>' +
       '<div class="tour-card-top">' +
-        '<div class="tour-progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="' + idx + '">' + segs + '</div>' +
-        '<span class="tour-badge">' + esc(t.stepOf(idx, 6)) + '</span>' +
+        '<div class="tour-progress" role="progressbar" aria-valuemin="1" aria-valuemax="' + segTotal + '" aria-valuenow="' + idx + '">' + segs + '</div>' +
+        '<span class="tour-badge">' + esc(finale ? t.heritage.badge : t.stepOf(idx, 6)) + '</span>' +
       '</div>' +
-      '<h3 class="tour-title">' + esc(d.title) + '</h3>' +
-      '<p class="tour-body">' + esc(d.body) + '</p>' +
-      actionHtml +
-      '<div class="tour-footer"' + (state.autoPlaying ? ' hidden' : '') + '>' +
-        '<button type="button" class="tour-link" id="tourSkip">' + esc(t.skip) + '</button>' +
-        '<div class="tour-nav">' +
-          '<button type="button" class="tour-btn" id="tourBack"' + (idx === 1 ? ' disabled' : '') + '>' + backArrow + ' ' + esc(t.back) + '</button>' +
-          '<button type="button" class="tour-btn tour-btn-next" id="tourNext">' + esc(nextLabel) + ' ' + nextArrow + '</button>' +
-        '</div>' +
-      '</div>';
+      contentHtml +
+      footerHtml;
 
     const back = card.querySelector('#tourBack');
     const next = card.querySelector('#tourNext');
     const skip = card.querySelector('#tourSkip');
+    const pause = card.querySelector('#tourPause');
     if (back) back.addEventListener('click', () => { if (state.step > 1) goStep(state.step - 1); });
     if (next) next.addEventListener('click', () => {
+      if (state.autoPlaying) { advanceAutoBeat(); return; }
+      if (finale) { closeTour(true); return; }
       if (state.step >= 6) finishGuide();
       else goStep(state.step + 1);
     });
-    if (skip) skip.addEventListener('click', () => closeTour());
+    if (skip) skip.addEventListener('click', () => {
+      if (state.autoPlaying) markSeen();
+      closeTour(true);
+    });
+    if (pause) pause.addEventListener('click', () => toggleAutoPause());
+
+    const cta = card.querySelector('#tourHeritageCta');
+    if (cta) cta.addEventListener('click', () => {
+      markSeen();
+      closeTour(true);
+    });
 
     card.querySelectorAll('[data-act]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -425,11 +756,18 @@
         }
       });
     });
+
+    if (auto) {
+      refreshAutoControls();
+      const cd = activeBeatCtrl && activeBeatCtrl._countdown;
+      updateTimerBar(cd && !cd.finished ? cd.remaining / cd.total : 1);
+    }
   }
 
   function renderAutoPill() {
     const el = $('tourAutoPillText');
-    if (el) el.textContent = T().autoPill;
+    if (el) el.textContent = state.paused ? T().autoPaused : T().autoPill;
+    autoPill.classList.toggle('paused', !!state.paused);
   }
   function showAutoPill(show) {
     autoPill.hidden = !show;
@@ -712,20 +1050,21 @@
       let ok;
       if (state.autoPlaying) {
         // Auto-demo never triggers a second synthesis here — just briefly await the one already running.
-        ok = await waitFor(() => S.designs && S.designs.length, AUTO_GEN_MAX_MS, still);
+        ok = await waitFor(() => S.designs && S.designs.length, AUTO_MAX_GEN_MS, still);
       } else {
         ok = await ensureGenerated(opts);
       }
       if (!ok) return false;
     }
-    if (document.getElementById('mapWrap').hidden || !S.map) {
+    const viewMap = $('view-map');
+    if (!viewMap || viewMap.hidden || $('mapWrap').hidden || !S.map) {
       const firstMap = document.querySelector('#results .card .mkmap');
       if (firstMap) firstMap.click();
     }
     return waitFor(() => {
       const w = $('mapWrap');
       return w && !w.hidden && W_isVisible();
-    }, state.autoPlaying ? AUTO_GEN_MAX_MS : 5000, opts && opts.continueWhen);
+    }, state.autoPlaying ? AUTO_MAX_GEN_MS : 5000, opts && opts.continueWhen);
   }
   function W_isVisible() {
     const c = $('previewCardCanvas');
@@ -748,7 +1087,7 @@
   /* ================= tour flow ================= */
   async function goStep(n, opts) {
     opts = opts || {};
-    n = clamp(n, 1, 6);
+    n = clamp(n, 1, 7);
     const seq = ++state.seq;
     state.step = n;
     const isAuto = state.autoPlaying;
@@ -763,11 +1102,15 @@
     renderCard();
     card.hidden = false;
     overlay.hidden = false;
-    const smooth = scrollToTarget();
-    positionAll();
-    startTracking(smooth ? EASE_MS + 350 : 320);
+    if (!opts.deferScroll) {
+      const smooth = scrollToTarget();
+      positionAll();
+      startTracking(smooth ? EASE_MS + 350 : 320);
+    } else {
+      positionAll();
+    }
 
-    if (n >= 5) {
+    if (n === 5 || n === 6) {
       await ensureWeavingMap({ continueWhen: still, force: false });
       if (!still()) return;
       if (n === 6) {
@@ -775,9 +1118,11 @@
         const side = document.querySelector('.map-side');
         if (side) side.scrollTop = side.scrollHeight;
       }
-      const smooth2 = scrollToTarget();
-      positionAll();
-      startTracking(smooth2 ? EASE_MS + 350 : 320);
+      if (!opts.deferScroll) {
+        const smooth2 = scrollToTarget();
+        positionAll();
+        startTracking(smooth2 ? EASE_MS + 350 : 320);
+      }
     }
 
     if (n === 4 && !isAuto && (!S.designs || !S.designs.length)) {
@@ -792,9 +1137,39 @@
     }
   }
 
+  function cleanupAuto() {
+    state.paused = false;
+    state.autoBeatToken = (state.autoBeatToken || 0) + 1;
+    if (activeBeatCtrl) {
+      activeBeatCtrl.cancel('stop');
+      activeBeatCtrl = null;
+    }
+  }
+
+  function toggleAutoPause() {
+    if (!state.autoPlaying) return;
+    state.paused = !state.paused;
+    if (activeBeatCtrl) {
+      if (state.paused) activeBeatCtrl.pause();
+      else activeBeatCtrl.resume();
+    }
+    refreshAutoControls();
+    renderAutoPill();
+  }
+
+  function advanceAutoBeat() {
+    if (!state.autoPlaying) return;
+    state.paused = false;
+    state.seq++;
+    if (activeBeatCtrl) activeBeatCtrl.cancel('next');
+    refreshAutoControls();
+    renderAutoPill();
+  }
+
   async function startGuide() {
     state.autoPlaying = false;
     state.autoRun++;
+    cleanupAuto();
     state.active = true;
     showAutoPill(false);
     card.hidden = false;
@@ -807,77 +1182,96 @@
     state.autoPlaying = false;
     state.autoRun++;
     state.seq++;
+    cleanupAuto();
     // keep state aligned with whatever card content is actually on screen
     if (state.renderedStep) state.step = state.renderedStep;
     showAutoPill(false);
-    const footer = card.querySelector('.tour-footer');
-    if (footer) footer.hidden = false;
     stopTracking();
+    renderCard();
     positionAll();
+  }
+
+  const AUTO_BEATS = [
+    { step: 2, kind: 'sample' },
+    { step: 4, kind: 'generate' },
+    { step: 5, kind: 'map' },
+    { step: 6, kind: 'estimator' },
+    { step: 7, kind: 'heritage' }
+  ];
+
+  async function runAutoBeat(beat, ctrl, alive) {
+    await goStep(beat.step, { auto: true, deferScroll: true });
+    if (!ctrl.ok(alive)) return false;
+
+    if (beat.kind === 'sample') {
+      await fillHeratiSample(1200, () => !ctrl.cancelled && alive());
+      if (!ctrl.ok(alive)) return false;
+    } else if (beat.kind === 'generate') {
+      // Let the step card paint first, then run the heavy synthesis and wait
+      // until every result canvas is generated before the reading timer starts.
+      const pre = await ctrl.raf();
+      if (!pre || !ctrl.ok(alive)) return false;
+      triggerGenerate();
+      await ctrl.waitFor(cardsReady, AUTO_MAX_GEN_MS);
+      if (!ctrl.ok(alive)) return false;
+    } else if (beat.kind === 'map') {
+      const loupe = $('btnLoupe');
+      if (loupe && !S.loupeOn) loupe.click();
+      renderCard();
+      if (!ctrl.ok(alive)) return false;
+      positionAll();
+    } else if (beat.kind === 'estimator') {
+      fillEstimatorDemo();
+      renderCard();
+      if (!ctrl.ok(alive)) return false;
+      positionAll();
+    }
+
+    const target = beat.kind === 'heritage' ? null : autoBeatTarget(beat);
+    if (!await autoSyncPaint(ctrl, target, alive)) return false;
+    if (!ctrl.ok(alive)) return false;
+    const duration = beat.kind === 'heritage' ? AUTO_FINALE_MS : AUTO_STEP_MS;
+    const result = await ctrl.countdown(duration);
+    return result === 'done';
   }
 
   async function startAutoDemo() {
     if (state.active) closeTour();
     state.active = true;
     state.autoPlaying = true;
+    state.paused = false;
+    state.autoBeat = 0;
+    state.autoBeatToken = (state.autoBeatToken || 0) + 1;
     const run = ++state.autoRun;
-    const alive = () => run === state.autoRun;
+    const alive = () => run === state.autoRun && state.active && state.autoPlaying;
     overlay.hidden = false;
     card.hidden = false;
     showAutoPill(true);
     if (state.modalOpen) closeWelcome();
-    if (!alive()) return;
 
-    // Beat 1 — describe + authentic sample injection (~2.5s reading hold)
-    await goStep(2, { auto: true });
-    if (!alive()) return;
-    await fillHeratiSample(1600, alive);
-    if (!alive()) return;
-    await wait(AUTO_READ_MS, alive);
-    if (!alive()) return;
-
-    // Beat 2 — live synthesis: let the frame paint, trigger generation, then wait with a
-    // strict maxWait (never blocks on a slow phone) and always continue to step 5.
-    await goStep(4, { auto: true });
-    if (!alive()) return;
-    const t4 = Date.now();
-    await nextFrame(alive);
-    if (!alive()) return;
-    triggerGenerate();
-    await waitFor(cardsReady, AUTO_GEN_MAX_MS, alive);
-    if (!alive()) return;
-    const remaining4 = AUTO_READ_MS - (Date.now() - t4);
-    if (remaining4 > 0) await wait(remaining4, alive);
-    if (!alive()) return;
-
-    // Beat 3 — weaving map + knot-level loupe
-    await goStep(5, { auto: true });
-    if (!alive()) return;
-    await wait(300, alive);
-    if (!alive()) return;
-    const loupe = $('btnLoupe');
-    if (loupe && !S.loupeOn) loupe.click();
-    renderCard();
-    positionAll();
-    await wait(AUTO_READ_MS, alive);
-    if (!alive()) return;
-
-    // Beat 4 — weaving map exports + production estimator
-    await goStep(6, { auto: true });
-    if (!alive()) return;
-    fillEstimatorDemo();
-    renderCard();
-    positionAll();
-    await wait(5000, alive);
-    if (!alive()) return;
-
-    finishAutoDemo();
+    for (let i = 0; i < AUTO_BEATS.length; i++) {
+      if (!alive()) return;
+      state.autoBeat = i;
+      const ctrl = createBeatController(run, ++state.autoBeatToken);
+      activeBeatCtrl = ctrl;
+      try {
+        await runAutoBeat(AUTO_BEATS[i], ctrl, alive);
+      } catch (_) {
+        // Keep the guided demo resilient: move to the next beat instead of
+        // surfacing an unhandled rejection to international guests.
+      }
+      if (activeBeatCtrl === ctrl) activeBeatCtrl = null;
+      ctrl.cancel('dispose');
+      if (!alive()) return;
+    }
+    if (alive()) finishAutoDemo();
   }
 
   function finishAutoDemo() {
     if (!state.autoPlaying) return;
     state.autoPlaying = false;
     state.autoRun++;
+    cleanupAuto();
     markSeen();
     closeTour(true);
     toast(T().toastDemoDone);
@@ -899,18 +1293,24 @@
   function closeTour(silent) {
     state.active = false;
     state.autoPlaying = false;
+    state.paused = false;
     state.seq++;
     state.autoRun++;
+    cleanupAuto();
     overlay.hidden = true;
     card.hidden = true;
+    card.classList.remove('tour-auto-active', 'tour-paused');
     showAutoPill(false);
     stopTracking();
     document.body.classList.remove('tour-modal-open');
   }
 
-  /* click anywhere during auto-demo → take manual control (no DOM rebuild) */
-  document.addEventListener('pointerdown', () => {
-    if (state.autoPlaying) stopAuto();
+  /* click outside the tour card during auto-demo → take manual control */
+  document.addEventListener('pointerdown', (e) => {
+    if (!state.autoPlaying) return;
+    const target = e.target;
+    if (target && target.closest && target.closest('.tour-card, #tourAutoPill')) return;
+    stopAuto();
   }, true);
 
   /* ================= keyboard shortcuts ================= */
@@ -944,7 +1344,10 @@
       renderCard();
       positionAll();
     }
-    if (state.autoPlaying) renderAutoPill();
+    if (state.autoPlaying) {
+      refreshAutoControls();
+      renderAutoPill();
+    }
   }
   try {
     const obs = new MutationObserver(() => refreshLanguage());
@@ -973,6 +1376,8 @@
       openWelcome();
     },
     isActive() { return state.active; },
+    isAutoPlaying() { return state.autoPlaying; },
+    isPaused() { return state.paused; },
     getStep() { return state.step; }
   };
 })();
