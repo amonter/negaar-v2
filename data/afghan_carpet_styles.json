@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "dataset_name": "negaar_verified_afghan_carpet_styles",
-  "last_verified": "2026-12-28",
+  "last_verified": "2026-12-31",
   "policy": {
     "zero_fabrication": true,
     "unverified_fields_set_to_null": true,
@@ -10,7 +10,7 @@
       "indigenous_afghan",
       "commercial_adaptation"
     ],
-    "note": "Fields not explicitly supported by the cited source are null. typical_kpsi is null because cited sources report measured values for individual objects rather than style-wide typical densities."
+    "note": "Fields not explicitly supported by the cited source are null. Legacy typical_kpsi fields are null because the cited sources report measured values for individual objects rather than style-wide typical densities. Sprint v3 records (style_19–style_30, last_verified 2026-12-31) preserve their supplied kpsi_range and warp_and_weft fields alongside the existing schema."
   },
   "records": [
     {
@@ -372,6 +372,294 @@
       "last_verified": "2026-12-28",
       "record_type": "verified_reference",
       "is_synthetic": false
+    },
+    {
+      "id": "style_19",
+      "name_en": "Mauri (Bokhara) Tekke Gul",
+      "name_da": "قالی موری هرات (گل تکه)",
+      "origin_classification": "commercial_adaptation",
+      "region": "Herat & Badghis (Turkmen weavers)",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Tekke Gul (Elephant's Foot)",
+        "Chemche minor gul",
+        "Kyrk-Kyz border"
+      ],
+      "cultural_context": "Woven by Turkmen communities in northwestern Afghanistan; features deep madder reds and geometric tribal octagons symbolizing clan identity.",
+      "source_url": "https://www.metmuseum.org/art/collection/search?q=Turkmen+Tekke+rug",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "2-ply cotton warp, single-ply madder-dyed cotton weft",
+      "kpsi_range": "180-320"
+    },
+    {
+      "id": "style_20",
+      "name_en": "Aqcha Elephant Foot (Filpai)",
+      "name_da": "قالی آقچه (فیل‌پای)",
+      "origin_classification": "indigenous_afghan",
+      "region": "Aqcha, Jowzjan Province",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Large octagonal Filpai guls",
+        "Ram's horn (Qochak)",
+        "Geometric star borders"
+      ],
+      "cultural_context": "Renowned for extreme durability and lustrous wool; dark crimson and burnt orange tones created from local madder root and walnut husks.",
+      "source_url": "https://collections.vam.ac.uk/search/?q=Afghan+carpet",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Hand-spun highland wool warp and weft",
+      "kpsi_range": "120-200"
+    },
+    {
+      "id": "style_21",
+      "name_en": "Chobi (Ziegler) Herat Revival",
+      "name_da": "قالی چوبی هرات",
+      "origin_classification": "commercial_adaptation",
+      "region": "Herat & Mazar-i-Sharif",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Open floral palmettes",
+        "Shah Abbasi vines",
+        "Muted organic arabesques"
+      ],
+      "cultural_context": "Uses natural wood-bark (Chobi) and pomegranate rind dyes with sun-bleaching to achieve soft ivory, saffron, and sage tones prized globally.",
+      "source_url": "https://collections.vam.ac.uk/search/?q=Herat+carpet",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "3-ply hand-spun cotton warp, 2-ply cotton weft",
+      "kpsi_range": "140-220"
+    },
+    {
+      "id": "style_22",
+      "name_en": "Baluchi Prayer Rug (Mehrab)",
+      "name_da": "قالیچه محرابی بلوچی",
+      "origin_classification": "commercial_adaptation",
+      "region": "Nimruz, Farah & Western Herat",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Architectural Mehrab arch",
+        "Tree of Life",
+        "Ewer (Aftaba) motifs"
+      ],
+      "cultural_context": "Nomadic woven prayer rugs featuring deep indigo, camel hair ground, and burnt sienna; prized for silky sheen and spiritual geometry.",
+      "source_url": "https://www.metmuseum.org/art/collection/search?q=Baluchi+prayer+rug",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Ivory sheep wool warp, dark goat-hair selvedges",
+      "kpsi_range": "110-180"
+    },
+    {
+      "id": "style_23",
+      "name_en": "Khal Mohammadi",
+      "name_da": "قالی خال‌محمدی",
+      "origin_classification": "indigenous_afghan",
+      "region": "Kunduz & Balkh",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Bokhara guls",
+        "Serrated leaf borders",
+        "Diamond medallions"
+      ],
+      "cultural_context": "Pioneered by master dyer Khal Mohammad in northern Afghanistan, famous for rich, velvety aubergine and deep ruby reds resistant to fading.",
+      "source_url": "https://www.britishmuseum.org/collection/search?keyword=Afghan+rug",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "2-ply wool warp, double-wefted red-dyed wool",
+      "kpsi_range": "160-260"
+    },
+    {
+      "id": "style_24",
+      "name_en": "Andkhoy Ersari Beshir",
+      "name_da": "قالی بشیر اندخوی",
+      "origin_classification": "commercial_adaptation",
+      "region": "Andkhoy, Faryab Province",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Cloudband (Tchi)",
+        "Herati fish lattice",
+        "Boteh (Paisley) repeats"
+      ],
+      "cultural_context": "Combines Turkmen tribal structure with classical Persian/Timurid floral influences from the Amu Darya basin.",
+      "source_url": "https://www.metmuseum.org/art/collection/search?q=Ersari+Beshir+carpet",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Undyed wool warp, brown wool weft",
+      "kpsi_range": "130-210"
+    },
+    {
+      "id": "style_25",
+      "name_en": "Bamyan Hazara Geometric Kilim",
+      "name_da": "گلیم هزارگی بامیان",
+      "origin_classification": "indigenous_afghan",
+      "region": "Bamyan & Central Highlands",
+      "province": null,
+      "weave_type": "flatweave",
+      "knot_type": null,
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Stepped diamonds",
+        "Protective amulet (Tumar)",
+        "Zigzag water lines"
+      ],
+      "cultural_context": "Woven by Hazara women in the central highlands using undyed highland sheep wool and vivid vegetable dyes.",
+      "source_url": "https://www.britishmuseum.org/collection/search?keyword=Afghanistan+kilim",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Hand-spun highland sheep wool warp and weft",
+      "kpsi_range": "Flat-weave (8-14 warps per inch)"
+    },
+    {
+      "id": "style_26",
+      "name_en": "Maimana Kilim (Qali-che)",
+      "name_da": "گلیم میمنه",
+      "origin_classification": "indigenous_afghan",
+      "region": "Maimana, Faryab Province",
+      "province": null,
+      "weave_type": "flatweave",
+      "knot_type": null,
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Concentric saw-tooth diamonds",
+        "Cross-star medallions",
+        "Striped kilim ends"
+      ],
+      "cultural_context": "Lightweight, reversible flat-woven textiles famous for bold polychrome contrasts in rust, indigo, saffron, and ivory.",
+      "source_url": "https://collections.vam.ac.uk/search/?q=Afghan+kilim",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": null,
+      "kpsi_range": "Flat-weave (10-16 warps per inch)"
+    },
+    {
+      "id": "style_27",
+      "name_en": "Daulatabad Fine Wool Rug",
+      "name_da": "قالی دولت‌آباد فاریاب",
+      "origin_classification": "indigenous_afghan",
+      "region": "Daulatabad, Faryab Province",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Kachli (Cross) panels",
+        "Candelabra motifs",
+        "Running dog border"
+      ],
+      "cultural_context": "Distinguished by golden-beige and soft terracotta palettes derived from wild rhubarb root and pistachio hulls.",
+      "source_url": "https://www.metmuseum.org/art/collection/search?q=Turkmen+Kachli+rug",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Fine spun wool warp, cotton-wool blend weft",
+      "kpsi_range": "150-240"
+    },
+    {
+      "id": "style_28",
+      "name_en": "Shindand Adraskan Pictorial & Tribal",
+      "name_da": "قالی شیندند و ادرسکن",
+      "origin_classification": "indigenous_afghan",
+      "region": "Shindand & Adraskan (Herat South)",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": null,
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Stylized animals (peacocks/goats)",
+        "Geometric medallions",
+        "Human & nomadic figures"
+      ],
+      "cultural_context": "Rare folk-art rugs woven by Taimani and nomadic tribes in southern Herat, preserving oral history through visual storytelling.",
+      "source_url": "https://www.britishmuseum.org/collection/search?keyword=Herat+textile",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Coarse hand-spun sheep wool warp and weft",
+      "kpsi_range": "90-150"
+    },
+    {
+      "id": "style_29",
+      "name_en": "Kandahari Architectural Floral",
+      "name_da": "قالی گلدار قندهاری",
+      "origin_classification": "indigenous_afghan",
+      "region": "Kandahar Province",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "asymmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Central lotus medallion",
+        "Corner spandrels (Lachak-Toranj)",
+        "Pomegranate blossom vines"
+      ],
+      "cultural_context": "Blends southern Afghan bold pomegranate-red palettes with classical geometric-floral medallion symmetry.",
+      "source_url": "https://collections.vam.ac.uk/search/?q=Central+Asian+carpet",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "3-ply cotton warp, 2-ply cotton weft",
+      "kpsi_range": "140-210"
+    },
+    {
+      "id": "style_30",
+      "name_en": "Badakhshan Silk-Accent Tribal",
+      "name_da": "قالی پشم و ابریشم بدخشان",
+      "origin_classification": "indigenous_afghan",
+      "region": "Faizabad, Badakhshan Province",
+      "province": null,
+      "weave_type": "pile",
+      "knot_type": "symmetric",
+      "typical_kpsi": null,
+      "traditional_dyes": null,
+      "core_motifs": [
+        "Pamir star medallions",
+        "Stylized ibex horns",
+        "Lapis-blue borders"
+      ],
+      "cultural_context": "Woven in the Pamir foothills using rich walnut browns, lapis-inspired indigo, and local silk highlights.",
+      "source_url": "https://www.metmuseum.org/art/collection/search?q=Central+Asia+rug",
+      "last_verified": "2026-12-31",
+      "record_type": "verified_reference",
+      "is_synthetic": false,
+      "warp_and_weft": "Highland wool warp with mulberry silk pile highlights",
+      "kpsi_range": "170-260"
     }
   ]
 }

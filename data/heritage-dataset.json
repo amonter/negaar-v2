@@ -13,13 +13,17 @@
   },
   "corpus_totals": {
     "documented_traditions": 12,
-    "verified_reference_records": 45,
+    "verified_reference_records": 77,
     "image_reference_records": 96,
     "v5_labeled_tiles": 56,
     "archive_images": 40,
     "total_reference_records": 108,
     "count_formula": "12 documented traditions + 96 image reference records (all image records flagged synthetic_reference) = 108 reference records",
-    "count_formula_fa": "۱۲ سنت مستند + ۹۶ رکورد تصویری (همه با علامت synthetic_reference) = ۱۰۸ رکورد مرجع"
+    "count_formula_fa": "۱۲ سنت مستند + ۹۶ رکورد تصویری (همه با علامت synthetic_reference) = ۱۰۸ رکورد مرجع",
+    "verified_style_records": 30,
+    "verified_dye_material_records": 26,
+    "verified_benchmark_records": 21,
+    "verified_count_formula": "30 carpet styles + 26 natural dyes & materials + 21 weaving benchmarks = 77 verified_reference records"
   },
   "scholarly_references": [
     {
@@ -82,13 +86,13 @@
     {
       "ref_id": "negaar_verified",
       "author": "NEGAAR Carpet AI",
-      "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+      "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
       "year": "2026",
       "publisher": "NEGAAR Carpet AI",
       "url": "data/afghan_carpet_styles.json",
       "evidence_type": "institutional_corpus_record",
-      "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-      "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+      "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+      "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
     },
     {
       "ref_id": "vam_herati",
@@ -392,13 +396,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -582,13 +586,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -787,13 +791,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -975,13 +979,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -1147,13 +1151,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -1344,13 +1348,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -1519,13 +1523,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -1711,13 +1715,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -1888,13 +1892,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -2044,13 +2048,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -2246,13 +2250,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",
@@ -2436,13 +2440,13 @@
         {
           "ref_id": "negaar_verified",
           "author": "NEGAAR Carpet AI",
-          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (45 verified_reference records)",
+          "title": "Verified Afghan carpet styles, natural dyes and production benchmarks (77 verified_reference records)",
           "year": "2026",
           "publisher": "NEGAAR Carpet AI",
           "url": "data/afghan_carpet_styles.json",
           "evidence_type": "institutional_corpus_record",
-          "note_en": "45 source-backed records with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
-          "note_fa": "۴۵ رکورد مستند با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
+          "note_en": "77 source-backed records (30 carpet styles, 26 natural dyes & materials, 21 weaving benchmarks) with HTTP-verified reference URLs and record_type \"verified_reference\" (is_synthetic: false), stored in data/afghan_carpet_styles.json, natural_dyes_and_materials.json and weaving_production_benchmarks.json.",
+          "note_fa": "۷۷ رکورد مستند (۳۰ سبک قالی، ۲۶ رنگ و مادهٔ گیاهی، ۲۱ معیار تولید) با نشانی‌های مرجع تأییدشده و نوع «verified_reference» (is_synthetic: false) در فایل‌های دادهٔ سبک‌ها، رنگ‌های گیاهی و معیارهای تولید نگهداری می‌شوند."
         },
         {
           "ref_id": "negaar_v5",

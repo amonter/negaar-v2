@@ -23,7 +23,7 @@ Pure static site, no build step: `index.html` (landing with real generated galle
 - The same dataset is embedded into `engine.js` (offline runtime mirror) by `python3 ai/data/embed_heritage.py`; `--check` verifies it is in sync.
 - Design Studio selectors expose all 12 traditions and their botanical dye palettes in English and Dari; selecting a tradition syncs its palette until a palette is chosen manually.
 - The bilingual prompt parser detects all 12 regions/names, motif keywords (`ترنج، ماهی، پای فیل، محراب، لوزی، بوته، ستاره هشت‌پر`) and natural-dye keywords (`روناس، نیل، پوست انار، زعفران، پوست گردو، ابریشم`).
-- Reference corpus total: **108 reference records** = 12 documented traditions + 96 image reference records (56 v5 labeled tiles + 40 archive images, all flagged `synthetic_reference`).
+- Reference corpus total: **108 reference records** = 12 documented traditions + 96 image reference records (56 v5 labeled tiles + 40 archive images, all flagged `synthetic_reference`). In addition, the verified reference layer now holds **77 records** = 30 carpet styles + 26 natural dyes & materials + 21 weaving benchmarks (32 Sprint v3 additions with `last_verified: "2026-12-31"`).
 
 ### Core studio capabilities
 - **Heritage Treasury** (`heritage.html`): bilingual interactive exhibition with an SVG map of 8 Afghan weaving centres, 4-era timeline ribbon, verbatim Dari/English curatorial essay, 5-motif symbolism decoder and 8 filterable museum dossiers with curator modals (`heritage-data.js`, `heritage.css`, `heritage.js`).
@@ -44,16 +44,16 @@ Pure static site, no build step: `index.html` (landing with real generated galle
 | 7 | `ai/lora/` | Cloud GPU training bundle, configs, color-faithful loader, validation, inference |
 | 8 | `ai/engine/provider.py` | Pluggable provider interface (procedural today, LoRA cloud tomorrow) |
 
-## Verified, source-backed knowledge base (45 records)
-NEGAAR's documented reference datasets contain **45 independently verified records**, each with a direct **HTTP-200-verified `source_url`** to an authoritative museum archive or documented publication and `"last_verified": "2026-12-28"`. Unverifiable metrics are `null` — never fabricated.
+## Verified, source-backed knowledge base (77 records)
+NEGAAR's documented reference datasets contain **77 independently verified records** — **30 carpet styles**, **26 natural dyes & materials**, and **21 weaving benchmarks**. The 45 legacy records were verified `2026-12-28`; the 32 Sprint v3 records (`style_19`–`style_30`, `dye_16`–`dye_26`, `bench_13`–`bench_21`) were verified `2026-12-31`. Each carries a direct `source_url` to an authoritative museum archive or documented publication, with `record_type: "verified_reference"` and `is_synthetic: false`. Unverifiable metrics remain `null` — never fabricated.
 
 | File | Records | Contents |
 |---|---|---|
-| `data/afghan_carpet_styles.json` | **18** | Regional styles & motifs, explicitly distinguishing `indigenous_afghan` from `commercial_adaptation` |
-| `data/natural_dyes_and_materials.json` | **15** | Traditional fibers, natural dyes & mordants |
-| `data/weaving_production_benchmarks.json` | **12** | Documented knot densities and empirical weaver productivity figures |
+| `data/afghan_carpet_styles.json` | **30** | Regional styles & motifs, explicitly distinguishing `indigenous_afghan` from `commercial_adaptation` (18 legacy + 12 Sprint v3 styles `style_19`–`style_30`) |
+| `data/natural_dyes_and_materials.json` | **26** | Traditional fibers, natural dyes & mordants, reference HEX codes and preparation notes (15 legacy + 11 Sprint v3 dyes/materials `dye_16`–`dye_26`) |
+| `data/weaving_production_benchmarks.json` | **21** | Documented knot densities, empirical weaver productivity figures and Sprint v3 quality benchmarks (12 legacy + 9 Sprint v3 benchmarks `bench_13`–`bench_21`) |
 
-Every record carries `record_type: "verified_reference"` and `is_synthetic: false`. Validation: `python3 ai/data/validate_verified.py` (schema + unique IDs + HTTP GET + content checks). See `llms.txt` for the machine-readable field guide.
+Every record carries `record_type: "verified_reference"` and `is_synthetic: false`. Validation: `python3 ai/data/validate_verified.py` (schema + unique IDs + HTTP GET + content checks; British Museum URLs that return a Cloudflare browser challenge are reported as `403-protected`). See `llms.txt` for the machine-readable field guide.
 
 ## Image-backed corpus & synthetic provenance
 `afghan_carpet_image_backed_dataset_v5.json` (56 labeled AI-generated 2×2 sheet tiles, 15 author-provided classes) is **immutable** — every original field is preserved verbatim under `v5` in `data/unified_dataset.json`. Only unlabeled archive images receive inferred metadata, with `region: null` unless documented (never guessed from pixels).

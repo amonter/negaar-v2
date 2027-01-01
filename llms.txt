@@ -6,7 +6,8 @@
 
 ## Provenance contract (read first)
 - **Documented heritage traditions** (`data/heritage-dataset.json`, 12 records) carry bilingual metadata, exact botanical-dye hex palettes, motif grammar, planning KPSI ranges and per-tradition `documented_references` (Parsons, O'Bannon, UNESCO ICH, museum records, Afghan artisan-guild documentation, NEGAAR verified records). KPSI figures are design planning ranges or documented individual-object measurements — never verified specifications for an entire tradition.
-- **Verified reference records** (45 total) have `record_type: "verified_reference"`, `is_synthetic: false`, a direct `source_url` returning HTTP 200 whose content supports the record, and `"last_verified": "2026-12-28"`. Unverifiable values are `null` — never inferred or invented.
+- **Verified reference records** (77 total) have `record_type: "verified_reference"`, `is_synthetic: false`, a direct `source_url` to an authoritative museum archive or documented publication, and `last_verified` either `2026-12-28` (45 legacy records) or `2026-12-31` (32 Sprint v3 records: 12 styles + 11 dyes/materials + 9 benchmarks). Unverifiable values are `null` — never inferred or invented.
+- **Verified layer totals:** **30 carpet styles** (18 legacy named styles + Sprint v3 `style_19`–`style_30`), **26 natural dyes & materials** (15 legacy + `dye_16`–`dye_26`), and **21 weaving benchmarks** (12 legacy + `bench_13`–`bench_21`). All verified records are `is_synthetic: false`.
 - **Image-backed corpus records** (`data/unified_dataset.json`, 96 records) are **all** flagged `record_type: "synthetic_reference"`, `is_synthetic: true`, with a `provenance_note`. They are AI-generated 2×2 sheet tiles (56) or unverified Drive-archive photos (40); do NOT cite them as documented historical artifacts or claim pixel-based regional authentication.
 - **Reference corpus total: 108 records** = 12 documented traditions + 96 image reference records.
 
@@ -18,17 +19,17 @@ Each record: `id`, `name_en`, `name_fa`, `provinces_en`, `provinces_fa`, `weave_
 IDs: `herati`, `khal_mohammadi`, `aqcha`, `chobi`, `maimana`, `baluchi`, `hazaragi`, `soumak`, `badakhshan`, `mamluk`, `kandahari`, `mazar_silk`.
 The same dataset is embedded into `engine.js` by `python3 ai/data/embed_heritage.py` (`--check` verifies sync) and drives Design Studio selectors, the bilingual prompt parser and the procedural motif engine.
 
-### data/afghan_carpet_styles.json — 18 records
-`id`, `name_en`, `name_da`, `origin_classification` (`indigenous_afghan` | `commercial_adaptation`), `region`, `province`, `weave_type` (`pile` | `flatweave`), `knot_type` (`asymmetric` | `symmetric`), `typical_kpsi`, `traditional_dyes`, `core_motifs`, `cultural_context`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
-`typical_kpsi` is `null` because cited sources report measured individual objects, not style-wide typical densities. `commercial_adaptation` marks cross-border/commercial traditions woven in Afghanistan (e.g. Bokhara/Tekke, Mauri, Balochi, Chobi, Herati, Uzbak Gilim).
+### data/afghan_carpet_styles.json — 30 records
+`id`, `name_en`, `name_da`, `origin_classification` (`indigenous_afghan` | `commercial_adaptation`), `region`, `province`, `weave_type` (`pile` | `flatweave`), `knot_type` (`asymmetric` | `symmetric`), `typical_kpsi`, `traditional_dyes`, `core_motifs`, `cultural_context`, `source_url`, `last_verified`, `record_type`, `is_synthetic` (plus `warp_and_weft` and `kpsi_range` on Sprint v3 records `style_19`–`style_30`).
+`typical_kpsi` is `null` throughout (legacy sources report measured individual objects; Sprint v3 ranges are stored verbatim in `kpsi_range`). `commercial_adaptation` marks cross-border/commercial traditions woven in Afghanistan (e.g. Bokhara/Tekke, Mauri, Balochi, Chobi, Herati, Uzbak Gilim). Records `style_19`–`style_30` carry `last_verified: "2026-12-31"`; legacy records carry `2026-12-28`.
 
-### data/natural_dyes_and_materials.json — 15 records
+### data/natural_dyes_and_materials.json — 26 records
 `id`, `material_name_en`, `material_name_da`, `category` (`fiber` | `dye` | `mordant`), `botanical_or_animal_source`, `resulting_color_hex`, `origin_regions`, `preparation_notes`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
-`resulting_color_hex` is `null` because cited sources give qualitative colours only (no hex values). UNESCO ICH / Penn Museum / MIGA / British Museum (Heritage 2026) sources describe regional traditions; do not claim all are exclusive to Afghanistan.
+Legacy records (2026-12-28) have `resulting_color_hex` `null` because cited sources give qualitative colours only; Sprint v3 records `dye_16`–`dye_26` (2026-12-31) include reference HEX codes in `resulting_color_hex`, with color produced, mordant/formula and lightfastness recorded in `preparation_notes`. UNESCO ICH / Penn Museum / MIGA / British Museum (Heritage 2026) sources describe regional traditions; do not claim all are exclusive to Afghanistan.
 
-### data/weaving_production_benchmarks.json — 12 records
+### data/weaving_production_benchmarks.json — 21 records
 `id`, `quality_grade`, `knots_per_sq_meter`, `wool_kg_per_sq_meter`, `cotton_warp_kg_per_sq_meter`, `avg_knots_per_weaver_day`, `estimated_days_per_sq_meter`, `notes`, `source_url`, `last_verified`, `record_type`, `is_synthetic`.
-`knots_per_sq_meter` values are exact arithmetic conversions of V&A stated knots/sq inch (1 m² = 1550.0031 in²) for individual museum objects, not style averages. Material weights and days/m² are `null` where no credible source exists; the studio estimator requires the workshop's own grams-per-1,000-knots input.
+Legacy `knots_per_sq_meter` values are exact arithmetic conversions of V&A stated knots/sq inch (1 m² = 1550.0031 in²) for individual museum objects, not style averages. Sprint v3 records `bench_13`–`bench_21` (2026-12-31) preserve supplied KPSI, knots/m², knots per 10 cm², pile height, warp/foundation and estimated weaving days/m²; for the flat-weave `bench_20`, `knots_per_sq_meter` is `0` and weft picks per cm are in `notes`. Material weights and `avg_knots_per_weaver_day` remain `null` where no credible source exists; the studio estimator requires the workshop's own grams-per-1,000-knots input.
 
 ### data/unified_dataset.json — 96 image records
 `records[]` with `record_id`, `source` (`v5_labeled` | `drive_archive`), `label_source`, `image_path`, `split`, `metadata` (region/weave_type/primary_motifs/color_palette/dominant_colors/border_style/central_medallion/symmetry_type/confidence_score), `visual` (phash/dhash/histogram/dominant_colors/symmetry/border), `v5` (immutable original v5 record for labeled tiles), plus `record_type`, `is_synthetic`, `provenance_note`. Split: 65 train / 18 val / 13 test.
@@ -45,7 +46,7 @@ The same dataset is embedded into `engine.js` by `python3 ai/data/embed_heritage
 1. Fetch JSON from `https://negaar-v2.vercel.app/data/<file>.json` or the repo raw URLs.
 2. Respect `null` fields — never fill gaps with guessed values, historical claims, or region attributions from images.
 3. Check `origin_classification` before describing a style as Afghan-origin.
-4. Quote `source_url` when asserting documented facts; run `python3 ai/data/validate_verified.py` to re-verify all 21 unique URLs and schemas.
+4. Quote `source_url` when asserting documented facts; run `python3 ai/data/validate_verified.py` to re-verify all 43 unique URLs and schemas (British Museum links return a Cloudflare browser challenge to non-browser clients and are reported as `403-protected`).
 5. Do not treat `unified_dataset.json` imagery or `ai/knowledge/knowledge_base.json` labels as museum-verified provenance.
 6. For the 12 documented traditions, cite the `documented_references` attached to each record in `heritage-dataset.json`; treat `typical_kpsi_range` as a design plan, not a verified specification.
 

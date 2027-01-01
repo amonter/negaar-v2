@@ -131,7 +131,7 @@ class HeritageDatasetTests(unittest.TestCase):
         totals = doc["corpus_totals"]
         self.assertEqual(totals["documented_traditions"], 12)
         self.assertEqual(totals["image_reference_records"], 96)
-        self.assertEqual(totals["verified_reference_records"], 45)
+        self.assertEqual(totals["verified_reference_records"], 77)
         self.assertEqual(totals["total_reference_records"], 108)
         self.assertEqual(totals["v5_labeled_tiles"] + totals["archive_images"], 96)
 
